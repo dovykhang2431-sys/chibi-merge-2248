@@ -1,7 +1,7 @@
 {
   "name": "Chibi Merge 2248",
   "short_name": "Chibi Merge",
-  "description": "Game giải đố nối hình chibi siêu dễ thương với 50 màn chơi, 5 thế giới và lối chơi tiến hóa hấp dẫn.",
+  "description": "A super cute chibi merge puzzle game with 100 levels, 10 worlds and addictive evolution gameplay.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -21,5 +21,6 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "lang": "en"
 }

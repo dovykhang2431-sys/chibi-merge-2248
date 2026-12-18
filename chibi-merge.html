@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Chibi Merge">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
-<title>Chibi Merge 2248 - Giải Đố Nối Hình</title>
+<title>Chibi Merge 2248 - Cute Merge Puzzle</title>
 <style>
   :root {
     --bg1: #ffd6e0;
@@ -63,7 +63,7 @@
   }
   .menu-btn.m-infinity span.ico { font-size: 19px; }
 
-  /* Đồng bộ kích thước & viền nút top-bar và nút Cài Đặt */
+  /* Đồng bộ kích thước & viền nút top-bar và nút Settings */
   .icon-btn {
     width: 36px; height: 36px;
     border-radius: 15px;
@@ -979,49 +979,49 @@
 <div id="bgDecor"></div>
 <canvas id="fxCanvas"></canvas>
 <div id="toastBox"></div>
-<div id="saveIndicator">✓ Đã lưu</div>
+<div id="saveIndicator">✓ Saved</div>
 
 <!-- =========================
      SCREEN 1: HOME SCREEN
      ========================= -->
 <div id="homeScreen" class="screen active">
   <div class="home-top">
-    <div class="res-pill player-pill" id="homePlayerPill" title="Xem Hồ Sơ">🐾 <span id="homePlayerName">Người Chơi</span></div>
-    <div class="res-pill" title="Tổng sao">⭐ <span id="homeStars">0/300</span></div>
-    <div class="res-pill" title="Điểm cao Vô Hạn">♾️ <span id="homeEndlessBest">0</span></div>
-    <div class="res-pill" title="Số xu">🪙 <span id="homeCoins">0</span></div>
-    <div class="res-pill clickable" id="homeHeartsPill" title="Số tim (Bấm để mua thêm)">❤️ <span id="homeHearts">5/5</span></div>
+    <div class="res-pill player-pill" id="homePlayerPill" title="View Profile">🐾 <span id="homePlayerName">Player</span></div>
+    <div class="res-pill" title="Total stars">⭐ <span id="homeStars">0/300</span></div>
+    <div class="res-pill" title="Endless best score">♾️ <span id="homeEndlessBest">0</span></div>
+    <div class="res-pill" title="Coins">🪙 <span id="homeCoins">0</span></div>
+    <div class="res-pill clickable" id="homeHeartsPill" title="Hearts (Tap to buy more)">❤️ <span id="homeHearts">5/5</span></div>
   </div>
 
   <div class="home-hero">
     <h1 class="game-logo">Chibi Merge<br>2248</h1>
-    <div class="game-sub">✨ Giải Đố Nối Hình Siêu Cute ✨</div>
+    <div class="game-sub">✨ Super Cute Merge Puzzle ✨</div>
     <div class="mascot-wrap" id="mascotBox"></div>
-    <button class="chibi-btn btn-play-big" id="btnHomePlay">▶ CHƠI MÀN 1</button>
+    <button class="chibi-btn btn-play-big" id="btnHomePlay">▶ PLAY LEVEL 1</button>
     <div class="home-sub-actions">
-      <button class="chibi-btn btn-mint btn-install-home" onclick="SFX.click(); openProfile()">👤 Hồ Sơ</button>
-      <button class="chibi-btn btn-sky btn-install-home" id="btnHomeInstall">📲 Cài App</button>
+      <button class="chibi-btn btn-mint btn-install-home" onclick="SFX.click(); openProfile()">👤 Profile</button>
+      <button class="chibi-btn btn-sky btn-install-home" id="btnHomeInstall">📲 Install App</button>
     </div>
   </div>
 
   <!-- 7-Day Login Strip -->
   <div class="login-strip">
     <div class="login-strip-head">
-      <span>🎁 Thưởng Đăng Nhập 7 Ngày</span>
-      <span id="loginStreakLabel">Ngày 1/7</span>
+      <span>🎁 7-Day Login Rewards</span>
+      <span id="loginStreakLabel">Day 1/7</span>
     </div>
     <div class="login-days" id="loginDaysGrid"></div>
   </div>
 
   <!-- Home Menu -->
   <div class="home-menu">
-    <button class="chibi-btn menu-btn m-pink" onclick="SFX.click(); openMap()"><span class="ico">🗺️</span>Bản Đồ Màn</button>
-    <button class="chibi-btn menu-btn m-gold" id="btnDailyMenu" onclick="SFX.click(); openDaily()"><span class="ico">📋</span>Nhiệm Vụ</button>
-    <button class="chibi-btn menu-btn m-mint" onclick="SFX.click(); openCodex()"><span class="ico">📖</span>Sổ Tay Chibi</button>
-    <button class="chibi-btn menu-btn m-sky" onclick="SFX.click(); openAchievements()"><span class="ico">🏅</span>Thành Tích</button>
-    <button class="chibi-btn menu-btn m-lav" onclick="SFX.click(); openSettings()"><span class="ico">⚙️</span>Cài Đặt</button>
-    <button class="chibi-btn menu-btn m-peach" onclick="SFX.click(); openTutorial(0)"><span class="ico">❓</span>Hướng Dẫn</button>
-    <button class="chibi-btn menu-btn m-infinity" id="btnInfinityMode" onclick="openInfinityMode();"><span class="ico">♾️</span><span id="btnInfinityLabel">Vô Hạn</span></button>
+    <button class="chibi-btn menu-btn m-pink" onclick="SFX.click(); openMap()"><span class="ico">🗺️</span>Level Map</button>
+    <button class="chibi-btn menu-btn m-gold" id="btnDailyMenu" onclick="SFX.click(); openDaily()"><span class="ico">📋</span>Quests</button>
+    <button class="chibi-btn menu-btn m-mint" onclick="SFX.click(); openCodex()"><span class="ico">📖</span>Chibi Book</button>
+    <button class="chibi-btn menu-btn m-sky" onclick="SFX.click(); openAchievements()"><span class="ico">🏅</span>Achievements</button>
+    <button class="chibi-btn menu-btn m-lav" onclick="SFX.click(); openSettings()"><span class="ico">⚙️</span>Settings</button>
+    <button class="chibi-btn menu-btn m-peach" onclick="SFX.click(); openTutorial(0)"><span class="ico">❓</span>How to Play</button>
+    <button class="chibi-btn menu-btn m-infinity" id="btnInfinityMode" onclick="openInfinityMode();"><span class="ico">♾️</span><span id="btnInfinityLabel">Endless</span></button>
   </div>
 </div>
 
@@ -1030,14 +1030,14 @@
      ========================= -->
 <div id="gameScreen" class="screen">
   <div class="top-bar">
-    <div class="level-badge" id="levelBadge">🌸 Màn 1</div>
+    <div class="level-badge" id="levelBadge">🌸 Level 1</div>
     <div class="mini-coin">🪙 <span id="gameCoins">0</span></div>
     <div class="icon-btns">
-      <button class="chibi-btn icon-btn ic-gold" id="btnHelpGame" title="Hướng dẫn">❓</button>
-      <button class="chibi-btn icon-btn ic-pink" id="btnHome" title="Về Màn Hình Chính">🏠</button>
-      <button class="chibi-btn icon-btn ic-sky" id="btnMap" title="Bản đồ màn">🗺️</button>
-      <button class="chibi-btn icon-btn ic-lav" id="btnPause" title="Tạm dừng">⏸️</button>
-      <button class="chibi-btn icon-btn ic-mint" id="btnRestart" title="Chơi lại">🔄</button>
+      <button class="chibi-btn icon-btn ic-gold" id="btnHelpGame" title="How to play">❓</button>
+      <button class="chibi-btn icon-btn ic-pink" id="btnHome" title="Back to Home">🏠</button>
+      <button class="chibi-btn icon-btn ic-sky" id="btnMap" title="Level map">🗺️</button>
+      <button class="chibi-btn icon-btn ic-lav" id="btnPause" title="Pause">⏸️</button>
+      <button class="chibi-btn icon-btn ic-mint" id="btnRestart" title="Restart">🔄</button>
     </div>
   </div>
 
@@ -1045,29 +1045,29 @@
   <div class="hud" id="gameHud">
     <div class="hud-row">
       <div class="stat-box">
-        <span class="stat-label">Điểm</span>
+        <span class="stat-label">Score</span>
         <span class="stat-val" id="scoreVal">0</span>
       </div>
       <div class="goal-box">
         <div class="goal-icon" id="goalIcon"></div>
-        <div class="goal-text" id="goalText">Mục tiêu</div>
+        <div class="goal-text" id="goalText">Goal</div>
       </div>
       <div class="stat-box">
-        <span class="stat-label" id="movesLabel">Lượt</span>
+        <span class="stat-label" id="movesLabel">Moves</span>
         <span class="stat-val" id="movesVal">13</span>
       </div>
     </div>
     <div class="progress-wrap">
       <div class="progress-col">
         <div class="progress-label-row">
-          <span>Tiến độ mục tiêu</span>
+          <span>Goal progress</span>
           <span id="progressPct">0%</span>
         </div>
         <div class="progress-bar-bg">
           <div class="progress-fill" id="progressFill"></div>
         </div>
       </div>
-      <div class="hud-stars" title="Sao đạt được theo mốc điểm">
+      <div class="hud-stars" title="Stars earned by score">
         <span class="star-marker" id="star1">⭐</span>
         <span class="star-marker" id="star2">⭐</span>
         <span class="star-marker" id="star3">⭐</span>
@@ -1078,7 +1078,7 @@
   <!-- Combo Bar + Mini Mascot + Fixed-position Ice Hint -->
   <div class="combo-bar-wrap" id="comboBarWrap">
     <div class="mini-mascot-box" id="miniMascotBox"></div>
-    <div class="ice-hint-banner" id="iceHintBanner">❄️ Băng 2 lớp: gộp trực tiếp 2 lần cùng loại!</div>
+    <div class="ice-hint-banner" id="iceHintBanner">❄️ 2-layer ice: merge it directly twice!</div>
     <div class="combo-pill" id="comboPill">COMBO x1</div>
     <div class="combo-timer-bg" id="comboTimerBg">
       <div class="combo-timer-fill" id="comboTimerFill"></div>
@@ -1112,13 +1112,13 @@
 <!-- Player Name Prompt Modal -->
 <div class="modal-backdrop" id="nameModal">
   <div class="modal">
-    <h2>🐾 Đặt Tên Người Chơi</h2>
+    <h2>🐾 Name Your Player</h2>
     <div class="modal-body" style="text-align:center;">
-      <p style="font-weight:700;margin:0 0 10px;">Hãy đặt một cái tên thật dễ thương cho hồ sơ của bạn (tối đa 12 ký tự):</p>
-      <input type="text" id="playerNameInput" class="chibi-input" maxlength="12" placeholder="Người Chơi">
+      <p style="font-weight:700;margin:0 0 10px;">Pick a cute name for your profile (max 12 characters):</p>
+      <input type="text" id="playerNameInput" class="chibi-input" maxlength="12" placeholder="Player">
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-primary" onclick="SFX.click(); confirmPlayerName()">✓ Lưu Tên</button>
+      <button class="chibi-btn btn-primary" onclick="SFX.click(); confirmPlayerName()">✓ Save Name</button>
     </div>
   </div>
 </div>
@@ -1126,24 +1126,24 @@
 <!-- Profile Modal -->
 <div class="modal-backdrop" id="profileModal">
   <div class="modal">
-    <h2>👤 Hồ Sơ Người Chơi</h2>
+    <h2>👤 Player Profile</h2>
     <div class="modal-body">
       <div style="text-align:center;background:#fff;border:2px solid #ffe0eb;border-radius:18px;padding:10px;">
-        <div style="font-size:20px;font-weight:900;color:var(--primary-dark);" id="profName">Người Chơi</div>
-        <button class="chibi-btn btn-lav" style="margin-top:6px;padding:5px 12px;font-size:12px;" onclick="SFX.click(); closeModal('profileModal'); openNameModal(true);">✏️ Đổi Tên</button>
+        <div style="font-size:20px;font-weight:900;color:var(--primary-dark);" id="profName">Player</div>
+        <button class="chibi-btn btn-lav" style="margin-top:6px;padding:5px 12px;font-size:12px;" onclick="SFX.click(); closeModal('profileModal'); openNameModal(true);">✏️ Rename</button>
       </div>
       <div class="profile-grid">
-        <div class="profile-stat"><div class="p-lbl">⭐ Tổng Sao</div><div class="p-val" id="profStars">0/300</div></div>
-        <div class="profile-stat"><div class="p-lbl">🏆 Điểm Cao Nhất</div><div class="p-val" id="profHighScore">0</div></div>
-        <div class="profile-stat"><div class="p-lbl">♾️ Vô Hạn Cao Nhất</div><div class="p-val" id="profEndlessBest">0</div></div>
-        <div class="profile-stat"><div class="p-lbl">🗺️ Màn Đã Qua</div><div class="p-val" id="profLevels">0/100</div></div>
-        <div class="profile-stat"><div class="p-lbl">🪙 Tổng Xu</div><div class="p-val" id="profCoins">0</div></div>
-        <div class="profile-stat"><div class="p-lbl">🏅 Thành Tích</div><div class="p-val" id="profAch">0/11</div></div>
-        <div class="profile-stat" style="grid-column:1/-1;"><div class="p-lbl">📖 Chibi Sưu Tầm</div><div class="p-val" id="profCodex">0/10</div></div>
+        <div class="profile-stat"><div class="p-lbl">⭐ Total Stars</div><div class="p-val" id="profStars">0/300</div></div>
+        <div class="profile-stat"><div class="p-lbl">🏆 Best Score</div><div class="p-val" id="profHighScore">0</div></div>
+        <div class="profile-stat"><div class="p-lbl">♾️ Endless Best</div><div class="p-val" id="profEndlessBest">0</div></div>
+        <div class="profile-stat"><div class="p-lbl">🗺️ Levels Cleared</div><div class="p-val" id="profLevels">0/100</div></div>
+        <div class="profile-stat"><div class="p-lbl">🪙 Total Coins</div><div class="p-val" id="profCoins">0</div></div>
+        <div class="profile-stat"><div class="p-lbl">🏅 Achievements</div><div class="p-val" id="profAch">0/11</div></div>
+        <div class="profile-stat" style="grid-column:1/-1;"><div class="p-lbl">📖 Chibi Collected</div><div class="p-val" id="profCodex">0/10</div></div>
       </div>
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('profileModal')">⬅️ Quay Lại</button>
+      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('profileModal')">⬅️ Back</button>
     </div>
   </div>
 </div>
@@ -1151,15 +1151,15 @@
 <!-- Recovery Code Import Modal -->
 <div class="modal-backdrop" id="importCodeModal">
   <div class="modal">
-    <h2>📥 Nhập Mã Khôi Phục</h2>
+    <h2>📥 Import Recovery Code</h2>
     <div class="modal-body">
-      <p style="font-weight:700;margin:0 0 8px;text-align:center;">Dán mã khôi phục từ máy cũ vào ô bên dưới để tiếp tục tiến trình:</p>
-      <textarea id="importCodeInput" class="chibi-textarea" placeholder="Dán mã bắt đầu bằng CM2248:..."></textarea>
+      <p style="font-weight:700;margin:0 0 8px;text-align:center;">Paste your recovery code from your old device below to continue your progress:</p>
+      <textarea id="importCodeInput" class="chibi-textarea" placeholder="Paste the code starting with CM2248:..."></textarea>
       <div class="code-err" id="importCodeErr"></div>
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-secondary" onclick="SFX.click(); closeModal('importCodeModal')">⬅️ Quay Lại</button>
-      <button class="chibi-btn btn-mint" onclick="SFX.click(); applyRecoveryCode()">✓ Khôi Phục</button>
+      <button class="chibi-btn btn-secondary" onclick="SFX.click(); closeModal('importCodeModal')">⬅️ Back</button>
+      <button class="chibi-btn btn-mint" onclick="SFX.click(); applyRecoveryCode()">✓ Restore</button>
     </div>
   </div>
 </div>
@@ -1167,26 +1167,26 @@
 <!-- Install Guide Modal -->
 <div class="modal-backdrop" id="installModal">
   <div class="modal">
-    <h2>📲 Hướng Dẫn Cài App</h2>
+    <h2>📲 Install Guide</h2>
     <div class="modal-body">
       <p style="text-align:center;font-weight:800;margin:0 0 10px;color:#8c5a2b;">
-        Cài <b>Chibi Merge 2248</b> ra màn hình chính để chơi toàn màn hình & không cần mạng!
+        Install <b>Chibi Merge 2248</b> to your home screen to play full-screen, even offline!
       </p>
       <div class="install-section">
-        <h3>🤖 Điện thoại Android (Chrome)</h3>
-        <div class="install-step"><span class="step-ico">1️⃣</span><span>Bấm nút <span class="ico-inline">⋮</span> (3 chấm góc trên-phải Chrome).</span></div>
-        <div class="install-step"><span class="step-ico">2️⃣</span><span>Chọn <b>"Cài đặt ứng dụng"</b> hoặc <b>"Thêm vào Màn hình chính"</b>.</span></div>
-        <div class="install-step"><span class="step-ico">💡</span><span>Nếu không thấy, hãy bấm trực tiếp nút <b>"📲 Cài App"</b> trên màn hình chính của game.</span></div>
+        <h3>🤖 Android Phone (Chrome)</h3>
+        <div class="install-step"><span class="step-ico">1️⃣</span><span>Tap the <span class="ico-inline">⋮</span> button (three dots, top-right in Chrome).</span></div>
+        <div class="install-step"><span class="step-ico">2️⃣</span><span>Choose <b>"Install app"</b> or <b>"Add to Home screen"</b>.</span></div>
+        <div class="install-step"><span class="step-ico">💡</span><span>If you do not see it, tap the <b>"📲 Install App"</b> button on the game home screen.</span></div>
       </div>
       <div class="install-section">
-        <h3>🍎 Điện thoại iPhone (Safari)</h3>
-        <div class="install-step"><span class="step-ico">1️⃣</span><span>Mở game bằng trình duyệt <b>Safari</b>, bấm nút <b>Chia sẻ</b> (biểu tượng <span class="ico-inline">⬆️</span> ở thanh dưới).</span></div>
-        <div class="install-step"><span class="step-ico">2️⃣</span><span>Cuộn xuống chọn <b>"Thêm vào Màn hình chính"</b> (Add to Home Screen).</span></div>
-        <div class="install-step"><span class="step-ico">3️⃣</span><span>Bấm <b>Thêm</b> là xong!</span></div>
+        <h3>🍎 iPhone (Safari)</h3>
+        <div class="install-step"><span class="step-ico">1️⃣</span><span>Open the game in <b>Safari</b> and tap <b>Share</b> (the <span class="ico-inline">⬆️</span> icon in the bottom bar).</span></div>
+        <div class="install-step"><span class="step-ico">2️⃣</span><span>Scroll down and choose <b>"Add to Home Screen"</b>.</span></div>
+        <div class="install-step"><span class="step-ico">3️⃣</span><span>Tap <b>Add</b> and you are done!</span></div>
       </div>
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('installModal')">⬅️ Quay Lại</button>
+      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('installModal')">⬅️ Back</button>
     </div>
   </div>
 </div>
@@ -1194,18 +1194,18 @@
 <!-- Pre-Level Booster Select -->
 <div class="modal-backdrop" id="preLevelModal">
   <div class="modal">
-    <h2 id="preLvTitle">🌸 Màn 1</h2>
+    <h2 id="preLvTitle">🌸 Level 1</h2>
     <div class="modal-body">
       <div id="preLvGoal" style="text-align:center;font-weight:800;color:#8c5a2b;background:#fff9eb;padding:8px;border-radius:14px;border:2px solid #ffe4b5;margin-bottom:8px;"></div>
       <div style="text-align:center;font-size:12px;font-weight:800;color:#a87b8e;line-height:1.35;">
-        Chạm vào thẻ booster để chọn/bỏ chọn (tối đa 2), rồi bấm Bắt Đầu.<br>
-        Số xu hiện có: 🪙 <span id="preLvCoins" style="color:#b86b00;">0</span> xu
+        Tap booster cards to select or deselect them (max 2), then tap Start.<br>
+        Your coins: 🪙 <span id="preLvCoins" style="color:#b86b00;">0</span> coins
       </div>
       <div class="booster-pick-grid" id="boosterPickGrid"></div>
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-secondary" onclick="SFX.click(); closeModal('preLevelModal')">⬅️ Quay Lại</button>
-      <button class="chibi-btn btn-primary" id="btnConfirmPlay">▶ Bắt Đầu!</button>
+      <button class="chibi-btn btn-secondary" onclick="SFX.click(); closeModal('preLevelModal')">⬅️ Back</button>
+      <button class="chibi-btn btn-primary" id="btnConfirmPlay">▶ Start!</button>
     </div>
   </div>
 </div>
@@ -1213,13 +1213,13 @@
 <!-- No Hearts Modal -->
 <div class="modal-backdrop" id="heartModal">
   <div class="modal">
-    <h2>❤️ Hết Tim Rồi!</h2>
+    <h2>❤️ Out of Hearts!</h2>
     <div class="modal-body" style="text-align:center;">
       <p id="heartModalDesc" style="font-weight:700;"></p>
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-secondary" onclick="SFX.click(); closeModal('heartModal')">⬅️ Quay Lại</button>
-      <button class="chibi-btn btn-gold" id="btnBuyHeart">Mua 1 Tim (200 🪙)</button>
+      <button class="chibi-btn btn-secondary" onclick="SFX.click(); closeModal('heartModal')">⬅️ Back</button>
+      <button class="chibi-btn btn-gold" id="btnBuyHeart">Buy 1 Heart (200 🪙)</button>
     </div>
   </div>
 </div>
@@ -1227,11 +1227,11 @@
 <!-- Level Map (5 Worlds / 50 Levels) -->
 <div class="modal-backdrop" id="mapModal">
   <div class="modal">
-    <h2>🗺️ Bản Đồ 10 Thế Giới (100 Màn)</h2>
+    <h2>🗺️ 10 Worlds Map (100 Levels)</h2>
     <div class="map-toast" id="mapToast"></div>
     <div class="modal-body" id="mapWorldsBody"></div>
     <div class="btn-row">
-      <button class="chibi-btn btn-secondary" onclick="SFX.click(); closeMapModal()">⬅️ Quay Lại</button>
+      <button class="chibi-btn btn-secondary" onclick="SFX.click(); closeMapModal()">⬅️ Back</button>
     </div>
   </div>
 </div>
@@ -1239,10 +1239,10 @@
 <!-- Daily Quests -->
 <div class="modal-backdrop" id="dailyModal">
   <div class="modal">
-    <h2>📋 Nhiệm Vụ Ngày</h2>
+    <h2>📋 Daily Quests</h2>
     <div class="modal-body" id="dailyBody"></div>
     <div class="btn-row">
-      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('dailyModal')">⬅️ Quay Lại</button>
+      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('dailyModal')">⬅️ Back</button>
     </div>
   </div>
 </div>
@@ -1250,15 +1250,15 @@
 <!-- Codex -->
 <div class="modal-backdrop" id="codexModal">
   <div class="modal">
-    <h2>📖 Sổ Tay Chibi (<span id="codexCount">0/10</span>)</h2>
+    <h2>📖 Chibi Book (<span id="codexCount">0/10</span>)</h2>
     <div class="modal-body">
       <div style="text-align:center;font-size:12px;font-weight:800;color:#b86b00;margin-bottom:8px;">
-        Mở khóa đủ 10 bé Chibi để nhận thưởng 500 🪙!
+        Unlock all 10 Chibi to earn a 500 🪙 reward!
       </div>
       <div class="codex-grid" id="codexGrid"></div>
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('codexModal')">⬅️ Quay Lại</button>
+      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('codexModal')">⬅️ Back</button>
     </div>
   </div>
 </div>
@@ -1266,10 +1266,10 @@
 <!-- Achievements -->
 <div class="modal-backdrop" id="achModal">
   <div class="modal">
-    <h2>🏅 Thành Tích</h2>
+    <h2>🏅 Achievements</h2>
     <div class="modal-body" id="achBody"></div>
     <div class="btn-row">
-      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('achModal')">⬅️ Quay Lại</button>
+      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('achModal')">⬅️ Back</button>
     </div>
   </div>
 </div>
@@ -1277,48 +1277,48 @@
 <!-- Settings -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal">
-    <h2>⚙️ Cài Đặt</h2>
+    <h2>⚙️ Settings</h2>
     <div class="modal-body">
       <div class="setting-row">
-        <span>👤 <span id="setPlayerName">Người Chơi</span></span>
+        <span>👤 <span id="setPlayerName">Player</span></span>
         <div style="display:flex;gap:5px;">
-          <button class="chibi-btn btn-mint toggle-btn" onclick="SFX.click(); closeModal('settingsModal'); openProfile();">Hồ Sơ</button>
-          <button class="chibi-btn btn-lav toggle-btn" onclick="SFX.click(); closeModal('settingsModal'); openNameModal(true);">Đổi Tên</button>
+          <button class="chibi-btn btn-mint toggle-btn" onclick="SFX.click(); closeModal('settingsModal'); openProfile();">Profile</button>
+          <button class="chibi-btn btn-lav toggle-btn" onclick="SFX.click(); closeModal('settingsModal'); openNameModal(true);">Rename</button>
         </div>
       </div>
       <div class="setting-row">
-        <span>🎵 Nhạc Nền</span>
-        <button class="chibi-btn toggle-btn" id="togMusic" onclick="toggleSetting('music')">BẬT</button>
+        <span>🎵 Music</span>
+        <button class="chibi-btn toggle-btn" id="togMusic" onclick="toggleSetting('music')">ON</button>
       </div>
       <div class="setting-row">
-        <span>🔊 Hiệu Ứng Âm Thanh</span>
-        <button class="chibi-btn toggle-btn" id="togSfx" onclick="toggleSetting('sfx')">BẬT</button>
+        <span>🔊 Sound Effects</span>
+        <button class="chibi-btn toggle-btn" id="togSfx" onclick="toggleSetting('sfx')">ON</button>
       </div>
       <div class="setting-row">
-        <span>📳 Rung Khi Chơi</span>
-        <button class="chibi-btn toggle-btn" id="togVib" onclick="toggleSetting('vib')">BẬT</button>
+        <span>📳 Vibration</span>
+        <button class="chibi-btn toggle-btn" id="togVib" onclick="toggleSetting('vib')">ON</button>
       </div>
       <div class="setting-row">
-        <span>⚡ Hiệu năng</span>
-        <button class="chibi-btn toggle-btn" id="togPerf" onclick="togglePerfMode()">Mượt mà</button>
+        <span>⚡ Performance</span>
+        <button class="chibi-btn toggle-btn" id="togPerf" onclick="togglePerfMode()">Smooth</button>
       </div>
       <div class="setting-block">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-          <span style="font-weight:900;">🔑 Mã Khôi Phục (Đổi máy)</span>
+          <span style="font-weight:900;">🔑 Recovery Code (New Device)</span>
           <span id="recoveryLenLabel" style="font-size:11px;font-weight:800;color:#8c6b7a;"></span>
         </div>
         <div style="display:flex;gap:6px;justify-content:center;">
-          <button class="chibi-btn btn-gold toggle-btn" style="flex:1;" onclick="SFX.click(); copyRecoveryCode()">📋 Sao chép mã</button>
-          <button class="chibi-btn btn-sky toggle-btn" style="flex:1;" onclick="SFX.click(); openImportCodeModal()">📥 Nhập mã</button>
+          <button class="chibi-btn btn-gold toggle-btn" style="flex:1;" onclick="SFX.click(); copyRecoveryCode()">📋 Copy Code</button>
+          <button class="chibi-btn btn-sky toggle-btn" style="flex:1;" onclick="SFX.click(); openImportCodeModal()">📥 Import Code</button>
         </div>
       </div>
       <div class="setting-row">
-        <span>📱 Cài đặt ứng dụng</span>
-        <button class="chibi-btn btn-sky toggle-btn" onclick="SFX.click(); closeModal('settingsModal'); openInstallGuide();">📲 Cài App</button>
+        <span>📱 Install App</span>
+        <button class="chibi-btn btn-sky toggle-btn" onclick="SFX.click(); closeModal('settingsModal'); openInstallGuide();">📲 Install App</button>
       </div>
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('settingsModal')">⬅️ Quay Lại</button>
+      <button class="chibi-btn btn-primary" onclick="SFX.click(); closeModal('settingsModal')">⬅️ Back</button>
     </div>
   </div>
 </div>
@@ -1329,15 +1329,15 @@
     <div class="tut-graphic-arrow" id="tutArrowTop" style="display:none;">
       <svg viewBox="0 0 40 32"><path d="M20 2 L36 18 L26 18 L26 30 L14 30 L14 18 L4 18 Z" fill="#ff9800" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
     </div>
-    <h2 id="tutTitle" style="font-size:18px;margin-bottom:4px;">🐾 Hướng Dẫn Chơi (1/5)</h2>
+    <h2 id="tutTitle" style="font-size:18px;margin-bottom:4px;">🐾 How to Play (1/5)</h2>
     <div class="modal-body" style="text-align:center;">
       <p id="tutDesc" style="font-weight:800;margin:2px 0 6px;font-size:13px;"></p>
       <div class="tut-demo-box" id="tutDemoBox"></div>
       <div class="tut-dots" id="tutDots"></div>
     </div>
     <div class="btn-row" style="margin-top:8px;">
-      <button class="chibi-btn btn-secondary" style="padding:8px 14px;font-size:13px;" onclick="SFX.click(); closeTutorial()">Bỏ qua</button>
-      <button class="chibi-btn btn-primary" id="btnTutNext" style="padding:8px 16px;font-size:13px;" onclick="SFX.click(); nextTutorialStep()">Tiếp theo ➡️</button>
+      <button class="chibi-btn btn-secondary" style="padding:8px 14px;font-size:13px;" onclick="SFX.click(); closeTutorial()">Skip</button>
+      <button class="chibi-btn btn-primary" id="btnTutNext" style="padding:8px 16px;font-size:13px;" onclick="SFX.click(); nextTutorialStep()">Next ➡️</button>
     </div>
     <div class="tut-graphic-arrow" id="tutArrowBottom" style="display:none;margin-top:6px;">
       <svg viewBox="0 0 40 32"><path d="M20 30 L36 14 L26 14 L26 2 L14 2 L14 14 L4 14 Z" fill="#ff9800" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
@@ -1348,15 +1348,15 @@
 <!-- Pause -->
 <div class="modal-backdrop" id="pauseModal">
   <div class="modal">
-    <h2>⏸️ Tạm Dừng</h2>
+    <h2>⏸️ Paused</h2>
     <div class="modal-body" style="text-align:center;">
-      <p>Nghỉ ngơi một chút rồi tiếp tục chinh phục các bé Chibi nhé!</p>
+      <p>Take a little break, then keep collecting Chibi!</p>
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-primary" onclick="SFX.click(); togglePause()">▶ Tiếp Tục</button>
-      <button class="chibi-btn btn-gold" onclick="SFX.click(); closeModal('pauseModal'); syncEndlessBestIfNeeded(); clearActiveSession(); openPreLevel(isEndlessMode ? 0 : currentLevel);">🔄 Chơi Lại</button>
-      <button class="chibi-btn btn-lav" onclick="SFX.click(); closeModal('pauseModal'); openSettings();">⚙️ Cài Đặt</button>
-      <button class="chibi-btn btn-peach" onclick="SFX.click(); closeModal('pauseModal'); goHome();">🏠 Về Màn Hình Chính</button>
+      <button class="chibi-btn btn-primary" onclick="SFX.click(); togglePause()">▶ Resume</button>
+      <button class="chibi-btn btn-gold" onclick="SFX.click(); closeModal('pauseModal'); syncEndlessBestIfNeeded(); clearActiveSession(); openPreLevel(isEndlessMode ? 0 : currentLevel);">🔄 Restart</button>
+      <button class="chibi-btn btn-lav" onclick="SFX.click(); closeModal('pauseModal'); openSettings();">⚙️ Settings</button>
+      <button class="chibi-btn btn-peach" onclick="SFX.click(); closeModal('pauseModal'); goHome();">🏠 Back to Home</button>
     </div>
   </div>
 </div>
@@ -1364,7 +1364,7 @@
 <!-- Result (Win / Lose) -->
 <div class="modal-backdrop" id="resultModal">
   <div class="modal">
-    <h2 id="resultTitle">🎉 Qua Màn!</h2>
+    <h2 id="resultTitle">🎉 Level Cleared!</h2>
     <div class="win-stars" id="resultStars">⭐⭐⭐</div>
     <div class="modal-body" style="text-align:center;">
       <p id="resultDesc" style="margin:4px 0 8px; font-weight:700;"></p>
@@ -1402,7 +1402,7 @@ async function handleInstallClick() {
     try {
       const choice = await deferredInstallPrompt.userChoice;
       if (choice.outcome === 'accepted') {
-        showToast('📲', 'Đang cài đặt Chibi Merge 2248!');
+        showToast('📲', 'Installing Chibi Merge 2248!');
       }
     } catch (e) {}
     deferredInstallPrompt = null;
@@ -1415,38 +1415,38 @@ async function handleInstallClick() {
    1. CHIBI SVG CHARACTERS & WORLDS DATA
    ========================================= */
 const CHARS = [
-  { id: 0, name: 'Trứng',     short: 'Trứng', bg: '#FFF2C6', line: '#D99B26', basePts: 40,  bio: 'Một quả trứng bé xíu, bên trong là điều kỳ diệu đang chờ nở!' },
-  { id: 1, name: 'Gà con',    short: 'Gà',    bg: '#FFE26A', line: '#E68A00', basePts: 60,  bio: 'Chíp chíp! Bé gà con vàng ươm luôn tràn đầy năng lượng mỗi sáng.' },
-  { id: 2, name: 'Vịt con',   short: 'Vịt',   bg: '#BCEEFF', line: '#0288D1', basePts: 85,  bio: 'Thích bơi lội tung tăng và hay kêu quạc quạc rủ bạn chơi cùng.' },
-  { id: 3, name: 'Thỏ',       short: 'Thỏ',   bg: '#FFC4E1', line: '#E91E63', basePts: 120, bio: 'Đôi tai dài mềm mịn, nhảy tưng tưng mỗi khi thấy cà rốt.' },
-  { id: 4, name: 'Mèo',       short: 'Mèo',   bg: '#C8F7DC', line: '#2E9E60', basePts: 165, bio: 'Hơi kiêu một chút nhưng lại mê được vuốt ve dưới cằm.' },
-  { id: 5, name: 'Cún',       short: 'Cún',   bg: '#DCC4FF', line: '#7E57C2', basePts: 220, bio: 'Người bạn trung thành luôn vẫy đuôi chào đón bạn trở về.' },
-  { id: 6, name: 'Gấu',       short: 'Gấu',   bg: '#E2BEA8', line: '#794C35', basePts: 300, bio: 'Ôm cực kỳ ấm áp và sẵn sàng chia sẻ hũ mật ong ngọt lịm.' },
-  { id: 7, name: 'Vua Sư Tử', short: 'Sư Tử', bg: '#FFC45C', line: '#D84315', basePts: 420, bio: 'Vị vua oai phong nhưng siêu dễ thương của Vương Quốc Chibi!' },
-  { id: 8, name: 'Sư Tử Hoàng Kim', short: 'Hoàng Kim', bg: '#FFE082', line: '#B8860B', basePts: 600, bio: 'Bộ bờm vàng kim tỏa sáng rực rỡ cùng chiếc vương miện quyền năng nhất!' },
-  { id: 9, name: 'Phượng Hoàng Lửa', short: 'Phượng', bg: '#FFCCBC', line: '#D84315', basePts: 900, bio: 'Thần thú huyền thoại tung cánh rực lửa mang lại may mắn cho cả vương quốc!' }
+  { id: 0, name: 'Egg',     short: 'Egg', bg: '#FFF2C6', line: '#D99B26', basePts: 40,  bio: 'A tiny egg with a little miracle waiting to hatch inside!' },
+  { id: 1, name: 'Chick',    short: 'Chicken',    bg: '#FFE26A', line: '#E68A00', basePts: 60,  bio: 'Cheep cheep! This sunny little chick is full of energy every morning.' },
+  { id: 2, name: 'Duckling',   short: 'Duck',   bg: '#BCEEFF', line: '#0288D1', basePts: 85,  bio: 'Loves splashing around and quacking to invite friends to play.' },
+  { id: 3, name: 'Bunny',       short: 'Bunny',   bg: '#FFC4E1', line: '#E91E63', basePts: 120, bio: 'Long soft ears, and it hops with joy whenever it sees a carrot.' },
+  { id: 4, name: 'Cat',       short: 'Cat',   bg: '#C8F7DC', line: '#2E9E60', basePts: 165, bio: 'A little proud, but loves chin scratches.' },
+  { id: 5, name: 'Puppy',       short: 'Puppy',   bg: '#DCC4FF', line: '#7E57C2', basePts: 220, bio: 'A loyal friend who always wags its tail to welcome you home.' },
+  { id: 6, name: 'Bear',       short: 'Bear',   bg: '#E2BEA8', line: '#794C35', basePts: 300, bio: 'The warmest hugger, always ready to share a sweet pot of honey.' },
+  { id: 7, name: 'Lion King', short: 'Lion', bg: '#FFC45C', line: '#D84315', basePts: 420, bio: 'The mighty yet super-cute king of the Chibi Kingdom!' },
+  { id: 8, name: 'Golden Lion', short: 'Golden', bg: '#FFE082', line: '#B8860B', basePts: 600, bio: 'A shining golden mane and the most powerful crown of all!' },
+  { id: 9, name: 'Fire Phoenix', short: 'Phoenix', bg: '#FFCCBC', line: '#D84315', basePts: 900, bio: 'A legendary beast whose fiery wings bring luck to the whole kingdom!' }
 ];
 
 const WORLDS = [
-  { id: 1, name: 'Vườn Hoa',         icon: '🌸', range: [1, 10],  bg: '#fff0f5', decor: ['🌸','🌼','🌺','🌷','🦋'] },
-  { id: 2, name: 'Rừng Xanh',        icon: '🌿', range: [11, 20], bg: '#eefbe8', decor: ['🌿','🍃','🍀','🌱','🍄'] },
-  { id: 3, name: 'Biển Cả',          icon: '🌊', range: [21, 30], bg: '#e6f7ff', decor: ['🌊','🫧','🐚','🐠','⭐'] },
-  { id: 4, name: 'Thành Phố Kẹo',    icon: '🍬', range: [31, 40], bg: '#f9ebff', decor: ['🍬','🍭','🍩','🧁','🍓'] },
-  { id: 5, name: 'Vương Quốc Sư Tử', icon: '👑', range: [41, 50], bg: '#fff6e0', decor: ['👑','✨','☀️','⭐','🦁'] },
-  { id: 6,  name: 'Núi Tuyết',            icon: '❄️', range: [51, 60],  bg: '#eaf6ff', decor: ['❄️','☃️','🏔️','🧊','🌨️'] },
-  { id: 7,  name: 'Sa Mạc Vàng',          icon: '🏜️', range: [61, 70],  bg: '#fff5e0', decor: ['🏜️','🌵','🐪','🏺','🌅'] },
-  { id: 8,  name: 'Vũ Trụ Sao',           icon: '🌌', range: [71, 80],  bg: '#efeaff', decor: ['🌌','🪐','🚀','🌙','☄️'] },
-  { id: 9,  name: 'Lâu Đài Mây',          icon: '☁️', range: [81, 90],  bg: '#f0f8ff', decor: ['☁️','🌈','🏰','🕊️','🎈'] },
-  { id: 10, name: 'Vương Quốc Thần Thú',  icon: '🔥', range: [91, 100], bg: '#ffede6', decor: ['🔥','🐉','🦅','💎','⚡'] }
+  { id: 1, name: 'Flower Garden',         icon: '🌸', range: [1, 10],  bg: '#fff0f5', decor: ['🌸','🌼','🌺','🌷','🦋'] },
+  { id: 2, name: 'Green Forest',        icon: '🌿', range: [11, 20], bg: '#eefbe8', decor: ['🌿','🍃','🍀','🌱','🍄'] },
+  { id: 3, name: 'The Ocean',          icon: '🌊', range: [21, 30], bg: '#e6f7ff', decor: ['🌊','🫧','🐚','🐠','⭐'] },
+  { id: 4, name: 'Candy City',    icon: '🍬', range: [31, 40], bg: '#f9ebff', decor: ['🍬','🍭','🍩','🧁','🍓'] },
+  { id: 5, name: 'Lion Kingdom', icon: '👑', range: [41, 50], bg: '#fff6e0', decor: ['👑','✨','☀️','⭐','🦁'] },
+  { id: 6,  name: 'Snowy Mountain',            icon: '❄️', range: [51, 60],  bg: '#eaf6ff', decor: ['❄️','☃️','🏔️','🧊','🌨️'] },
+  { id: 7,  name: 'Golden Desert',          icon: '🏜️', range: [61, 70],  bg: '#fff5e0', decor: ['🏜️','🌵','🐪','🏺','🌅'] },
+  { id: 8,  name: 'Star Universe',           icon: '🌌', range: [71, 80],  bg: '#efeaff', decor: ['🌌','🪐','🚀','🌙','☄️'] },
+  { id: 9,  name: 'Cloud Castle',          icon: '☁️', range: [81, 90],  bg: '#f0f8ff', decor: ['☁️','🌈','🏰','🕊️','🎈'] },
+  { id: 10, name: 'Mythic Kingdom',  icon: '🔥', range: [91, 100], bg: '#ffede6', decor: ['🔥','🐉','🦅','💎','⚡'] }
 ];
 
 const ICE_HINT_LEVELS = [5, 12, 23, 33, 43, 55, 62, 73, 83, 93];
 
 const BOOSTERS_INFO = {
-  hammer:  { id: 'hammer',  name: 'Búa',       icon: '🔨', price: 100, desc: 'Đập vỡ 1 ô bất kỳ' },
-  shuffle: { id: 'shuffle', name: 'Xáo Trộn',  icon: '🔀', price: 80,  desc: 'Xáo lại toàn bộ bàn cờ' },
-  rainbow: { id: 'rainbow', name: 'Cầu Vồng',  icon: '🌈', price: 150, desc: 'Biến 1 ô thành Cầu Vồng' },
-  plus3:   { id: 'plus3',   name: '+3 Lượt',   icon: '➕', price: 120, desc: 'Thêm 3 lượt (tự +15s màn giờ)' }
+  hammer:  { id: 'hammer',  name: 'Hammer',       icon: '🔨', price: 100, desc: 'Smash any 1 tile' },
+  shuffle: { id: 'shuffle', name: 'Shuffle',  icon: '🔀', price: 80,  desc: 'Shuffle the whole board' },
+  rainbow: { id: 'rainbow', name: 'Rainbow',  icon: '🌈', price: 150, desc: 'Turn 1 tile into a Rainbow' },
+  plus3:   { id: 'plus3',   name: '+3 Moves',   icon: '➕', price: 120, desc: 'Add 3 moves (+15s in timed levels)' }
 };
 
 function getChibiSVG(level, special = null, isMascot = false) {
@@ -1904,38 +1904,38 @@ const LEVELS = buildLevels();
    4. ACHIEVEMENTS, DAILY QUESTS & 7-DAY LOGIN
    ========================================= */
 const ACHIEVEMENTS = [
-  { id: 'newbie',   name: 'Tay Mới',               desc: 'Qua màn 1',                        icon: '🌱', reward: 50 },
-  { id: 'merge100', name: 'Gộp 100 Lần',           desc: 'Gộp tổng cộng 100 lần',            icon: '✨', reward: 100 },
-  { id: 'lion1',    name: 'Vua Sư Tử Đầu Tiên',    desc: 'Tạo Vua Sư Tử lần đầu tiên',       icon: '🦁', reward: 150 },
-  { id: 'chain10',  name: 'Chuỗi 10 Ô',            desc: 'Nối chuỗi 10 ô trong 1 lần kéo',   icon: '🔗', reward: 150 },
-  { id: 'stars10',  name: 'Ngôi Sao Vàng',         desc: 'Đạt 3 sao ở 10 màn',               icon: '🌟', reward: 200 },
-  { id: 'streak5',  name: 'Thắng 5 Màn Liên Tiếp', desc: 'Thắng 5 màn liên tiếp không thua', icon: '🔥', reward: 200 },
-  { id: 'ice50',    name: 'Phá Băng',              desc: 'Phá tổng cộng 50 ô Băng',          icon: '❄️', reward: 100 },
-  { id: 'combo5',    name: 'Bậc Thầy Combo',          desc: 'Đạt Combo x5',                       icon: '⚡', reward: 150 },
-  { id: 'goldlion1', name: 'Sư Tử Hoàng Kim',         desc: 'Tạo Sư Tử Hoàng Kim lần đầu tiên',   icon: '👑', reward: 150 },
-  { id: 'phoenix1',  name: 'Phượng Hoàng Lửa',        desc: 'Tạo Phượng Hoàng Lửa lần đầu tiên',  icon: '🔥', reward: 200 },
-  { id: 'clear100',  name: 'Chinh Phục Màn 100',      desc: 'Hoàn thành màn 100',                 icon: '🏆', reward: 300 }
+  { id: 'newbie',   name: 'First Steps',               desc: 'Clear Level 1',                        icon: '🌱', reward: 50 },
+  { id: 'merge100', name: '100 Merges',           desc: 'Merge 100 times in total',            icon: '✨', reward: 100 },
+  { id: 'lion1',    name: 'First Lion King',    desc: 'Create a Lion King for the first time',       icon: '🦁', reward: 150 },
+  { id: 'chain10',  name: '10-Tile Chain',            desc: 'Connect a chain of 10 tiles in one drag',   icon: '🔗', reward: 150 },
+  { id: 'stars10',  name: 'Golden Star',         desc: 'Earn 3 stars on 10 levels',               icon: '🌟', reward: 200 },
+  { id: 'streak5',  name: '5-Win Streak', desc: 'Win 5 levels in a row without losing', icon: '🔥', reward: 200 },
+  { id: 'ice50',    name: 'Ice Breaker',              desc: 'Break 50 Ice tiles in total',          icon: '❄️', reward: 100 },
+  { id: 'combo5',    name: 'Combo Master',          desc: 'Reach a x5 Combo',                       icon: '⚡', reward: 150 },
+  { id: 'goldlion1', name: 'Golden Lion',         desc: 'Create a Golden Lion for the first time',   icon: '👑', reward: 150 },
+  { id: 'phoenix1',  name: 'Fire Phoenix',        desc: 'Create a Fire Phoenix for the first time',  icon: '🔥', reward: 200 },
+  { id: 'clear100',  name: 'Level 100 Conqueror',      desc: 'Complete Level 100',                 icon: '🏆', reward: 300 }
 ];
 
 const DAILY_POOL = [
-  { id: 'dq_merge',   type: 'merges',   target: 30, text: 'Gộp 30 lần',        reward: 60 },
-  { id: 'dq_lion',    type: 'lions',    target: 2,  text: 'Tạo 2 Vua Sư Tử',   reward: 100 },
-  { id: 'dq_3star',   type: 'stars3',   target: 2,  text: 'Đạt 3 sao 2 màn',   reward: 90 },
-  { id: 'dq_rainbow', type: 'rainbows', target: 5,  text: 'Tạo 5 ô Cầu Vồng',  reward: 80 },
-  { id: 'dq_ice',     type: 'ices',     target: 10, text: 'Phá 10 ô Băng',     reward: 70 },
-  { id: 'dq_play',     type: 'plays',     target: 5,  text: 'Chơi 5 màn bất kỳ',      reward: 50 },
-  { id: 'dq_goldlion', type: 'goldlions', target: 1,  text: 'Tạo 1 Sư Tử Hoàng Kim',  reward: 100, minCap: 8 },
-  { id: 'dq_phoenix',  type: 'phoenixes', target: 1,  text: 'Tạo 1 Phượng Hoàng Lửa', reward: 120, minCap: 9 }
+  { id: 'dq_merge',   type: 'merges',   target: 30, text: 'Merge 30 times',        reward: 60 },
+  { id: 'dq_lion',    type: 'lions',    target: 2,  text: 'Create 2 Lion Kings',   reward: 100 },
+  { id: 'dq_3star',   type: 'stars3',   target: 2,  text: 'Earn 3 stars on 2 levels',   reward: 90 },
+  { id: 'dq_rainbow', type: 'rainbows', target: 5,  text: 'Create 5 Rainbow tiles',  reward: 80 },
+  { id: 'dq_ice',     type: 'ices',     target: 10, text: 'Break 10 Ice tiles',     reward: 70 },
+  { id: 'dq_play',     type: 'plays',     target: 5,  text: 'Play any 5 levels',      reward: 50 },
+  { id: 'dq_goldlion', type: 'goldlions', target: 1,  text: 'Create 1 Golden Lion',  reward: 100, minCap: 8 },
+  { id: 'dq_phoenix',  type: 'phoenixes', target: 1,  text: 'Create 1 Fire Phoenix', reward: 120, minCap: 9 }
 ];
 
 const LOGIN_REWARDS = [
-  { day: 1, icon: '🪙', label: '100 xu',   apply: () => addCoins(100) },
-  { day: 2, icon: '🔨', label: '1 Búa',    apply: () => { progressData.boosters.hammer++; } },
-  { day: 3, icon: '🪙', label: '200 xu',   apply: () => addCoins(200) },
-  { day: 4, icon: '🌈', label: '1 C.Vồng', apply: () => { progressData.boosters.rainbow++; } },
-  { day: 5, icon: '🪙', label: '300 xu',   apply: () => addCoins(300) },
-  { day: 6, icon: '🔀', label: '1 Xáo',    apply: () => { progressData.boosters.shuffle++; } },
-  { day: 7, icon: '🎁', label: 'Rương Lớn', apply: () => {
+  { day: 1, icon: '🪙', label: '100 coins',   apply: () => addCoins(100) },
+  { day: 2, icon: '🔨', label: '1 Hammer',    apply: () => { progressData.boosters.hammer++; } },
+  { day: 3, icon: '🪙', label: '200 coins',   apply: () => addCoins(200) },
+  { day: 4, icon: '🌈', label: '1 Rainbow', apply: () => { progressData.boosters.rainbow++; } },
+  { day: 5, icon: '🪙', label: '300 coins',   apply: () => addCoins(300) },
+  { day: 6, icon: '🔀', label: '1 Shuffle',    apply: () => { progressData.boosters.shuffle++; } },
+  { day: 7, icon: '🎁', label: 'Big Chest', apply: () => {
     addCoins(500);
     progressData.boosters.hammer++;
     progressData.boosters.shuffle++;
@@ -2079,7 +2079,7 @@ window.addEventListener('beforeunload', () => { saveActiveSession(); saveProgres
 
 /* --- Player Name & Profile --- */
 function getDisplayName() {
-  return (progressData.playerName && progressData.playerName.trim()) ? progressData.playerName.trim() : 'Người Chơi';
+  return (progressData.playerName && progressData.playerName.trim()) ? progressData.playerName.trim() : 'Player';
 }
 
 function openNameModal(isEdit = false) {
@@ -2091,12 +2091,12 @@ function openNameModal(isEdit = false) {
 
 function confirmPlayerName() {
   const inp = document.getElementById('playerNameInput');
-  const val = (inp.value || '').trim().slice(0, 12) || 'Người Chơi';
+  const val = (inp.value || '').trim().slice(0, 12) || 'Player';
   progressData.playerName = val;
   saveProgress();
   closeModal('nameModal');
   updateHomeUI();
-  showToast('🐾', `Xin chào ${val}!`);
+  showToast('🐾', `Hello, ${val}!`);
 }
 
 function openProfile() {
@@ -2106,10 +2106,10 @@ function openProfile() {
 
   document.getElementById('profName').textContent = getDisplayName();
   document.getElementById('profStars').textContent = `${totalStars}/${LEVELS.length * 3}`;
-  document.getElementById('profHighScore').textContent = progressData.highScore.toLocaleString('vi-VN');
-  document.getElementById('profEndlessBest').textContent = (progressData.endlessBest || 0).toLocaleString('vi-VN');
+  document.getElementById('profHighScore').textContent = progressData.highScore.toLocaleString('en-US');
+  document.getElementById('profEndlessBest').textContent = (progressData.endlessBest || 0).toLocaleString('en-US');
   document.getElementById('profLevels').textContent = `${passedCount}/${LEVELS.length}`;
-  document.getElementById('profCoins').textContent = progressData.coins.toLocaleString('vi-VN');
+  document.getElementById('profCoins').textContent = progressData.coins.toLocaleString('en-US');
   document.getElementById('profAch').textContent = `${achCount}/${ACHIEVEMENTS.length}`;
   document.getElementById('profCodex').textContent = `${progressData.codex.length}/${CHARS.length}`;
   openModal('profileModal');
@@ -2160,11 +2160,11 @@ function generateRecoveryCode() {
 function copyRecoveryCode() {
   const code = generateRecoveryCode();
   const lenEl = document.getElementById('recoveryLenLabel');
-  if (lenEl) lenEl.textContent = `Độ dài: ${code.length} ký tự`;
+  if (lenEl) lenEl.textContent = `Length: ${code.length} characters`;
 
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(code).then(() => {
-      showToast('📋', `Đã sao chép mã (${code.length} ký tự)!`);
+      showToast('📋', `Code copied (${code.length} characters)!`);
     }).catch(() => fallbackCopy(code));
   } else {
     fallbackCopy(code);
@@ -2180,9 +2180,9 @@ function fallbackCopy(text) {
   ta.select();
   try {
     document.execCommand('copy');
-    showToast('📋', `Đã sao chép mã (${text.length} ký tự)!`);
+    showToast('📋', `Code copied (${text.length} characters)!`);
   } catch (e) {
-    showToast('⚠️', 'Không tự sao chép được, hãy thử lại!');
+    showToast('⚠️', 'Could not copy automatically. Please try again!');
   }
   ta.remove();
 }
@@ -2200,24 +2200,24 @@ function applyRecoveryCode() {
   const raw = (document.getElementById('importCodeInput').value || '').trim().replace(/\s+/g, '');
 
   if (!raw) {
-    errEl.textContent = 'Vui lòng dán mã khôi phục vào ô trên.';
+    errEl.textContent = 'Please paste your recovery code in the box above.';
     SFX.locked();
     return;
   }
   if (!raw.startsWith('CM2248:')) {
-    errEl.textContent = 'Mã không hợp lệ — kiểm tra lại ký tự (phải bắt đầu bằng "CM2248:").';
+    errEl.textContent = 'Invalid code — check the characters (it must start with "CM2248:").';
     SFX.locked();
     return;
   }
   if (!raw.endsWith(':END')) {
-    errEl.textContent = 'Mã bị cắt giữa chừng (thiếu phần kết thúc ":END"). Vui lòng sao chép đủ toàn bộ mã!';
+    errEl.textContent = 'The code is cut off (missing the ":END" ending). Please copy the whole code!';
     SFX.locked();
     return;
   }
 
   const b64 = raw.slice(7, -4);
   if (!b64) {
-    errEl.textContent = 'Mã bị trống phần dữ liệu.';
+    errEl.textContent = 'The code has no data.';
     SFX.locked();
     return;
   }
@@ -2227,18 +2227,18 @@ function applyRecoveryCode() {
     const json = decodeURIComponent(escape(atob(b64)));
     payload = JSON.parse(json);
   } catch (e) {
-    errEl.textContent = 'Mã bị cắt giữa chừng hoặc sai ký tự, không thể giải mã!';
+    errEl.textContent = 'The code is cut off or has wrong characters and cannot be decoded!';
     SFX.locked();
     return;
   }
 
   if (!payload || typeof payload !== 'object' || typeof payload.u !== 'number') {
-    errEl.textContent = 'Dữ liệu trong mã không hợp lệ hoặc bị thiếu trường quan trọng.';
+    errEl.textContent = 'The data in this code is invalid or missing important fields.';
     SFX.locked();
     return;
   }
 
-  progressData.playerName = typeof payload.n === 'string' && payload.n.trim() ? payload.n.trim().slice(0, 12) : 'Người Chơi';
+  progressData.playerName = typeof payload.n === 'string' && payload.n.trim() ? payload.n.trim().slice(0, 12) : 'Player';
   progressData.unlocked = Math.max(1, Math.min(LEVELS.length, Math.floor(payload.u)));
 
   const newStars = {};
@@ -2292,7 +2292,7 @@ function applyRecoveryCode() {
   updateHomeUI();
   syncCoinsUI();
   SFX.win();
-  showToast('🎉', `Đã khôi phục tiến trình của ${getDisplayName()}!`);
+  showToast('🎉', `Progress restored for ${getDisplayName()}!`);
 }
 
 function applyPerfClass() {
@@ -2358,7 +2358,7 @@ function syncLegacyProgress() {
 }
 
 function syncCoinsUI() {
-  const txt = progressData.coins.toLocaleString('vi-VN');
+  const txt = progressData.coins.toLocaleString('en-US');
   const gEl = document.getElementById('gameCoins');
   const hEl = document.getElementById('homeCoins');
   const pEl = document.getElementById('preLvCoins');
@@ -2437,7 +2437,7 @@ function claimLoginReward() {
   progressData.login.lastClaimDate = today;
   saveProgress();
   SFX.coin();
-  showToast('🎁', `Nhận thưởng Ngày ${nextDay}: ${reward.label}!`);
+  showToast('🎁', `Day ${nextDay} reward: ${reward.label}!`);
   updateHomeUI();
 }
 
@@ -2445,11 +2445,11 @@ function unlockCodex(level) {
   if (level < 0 || level >= CHARS.length) return;
   if (!progressData.codex.includes(level)) {
     progressData.codex.push(level);
-    showToast('📖', `Mở khóa Sổ Tay: ${CHARS[level].name}!`);
+    showToast('📖', `Chibi Book unlocked: ${CHARS[level].name}!`);
     if (progressData.codex.length === CHARS.length && !progressData.codexRewarded) {
       progressData.codexRewarded = true;
       addCoins(500);
-      showToast('🎉', 'Đủ bộ 10 Chibi! Thưởng 500 🪙!');
+      showToast('🎉', 'All 10 Chibi collected! +500 🪙 reward!');
     }
     saveProgress();
   }
@@ -2478,7 +2478,7 @@ function checkAchievements() {
       progressData.coins += a.reward;
       anyUnlocked = true;
       SFX.coin();
-      showToast(a.icon, `Thành tích "${a.name}"! +${a.reward} 🪙`);
+      showToast(a.icon, `Achievement "${a.name}"! +${a.reward} 🪙`);
     }
   });
   if (anyUnlocked) {
@@ -2575,15 +2575,15 @@ function updateHomeUI() {
   const totalStars = Object.values(progressData.stars).reduce((a, b) => a + b, 0);
   document.getElementById('homePlayerName').textContent = getDisplayName();
   document.getElementById('homeStars').textContent = `${totalStars}/${LEVELS.length * 3}`;
-  document.getElementById('homeEndlessBest').textContent = (progressData.endlessBest || 0).toLocaleString('vi-VN');
+  document.getElementById('homeEndlessBest').textContent = (progressData.endlessBest || 0).toLocaleString('en-US');
   const infBtn = document.getElementById('btnInfinityMode');
   const infLbl = document.getElementById('btnInfinityLabel');
   if (infBtn && infLbl) {
     const unlockedInf = isEndlessUnlocked();
     infBtn.classList.toggle('is-disabled', !unlockedInf);
-    infLbl.textContent = unlockedInf ? 'Vô Hạn' : '🔒 Vô Hạn (Qua màn 50 để mở)';
+    infLbl.textContent = unlockedInf ? 'Endless' : '🔒 Endless (Clear Level 50)';
   }
-  document.getElementById('homeCoins').textContent = progressData.coins.toLocaleString('vi-VN');
+  document.getElementById('homeCoins').textContent = progressData.coins.toLocaleString('en-US');
 
   const hEl = document.getElementById('homeHearts');
   if (progressData.hearts < MAX_HEARTS) {
@@ -2597,7 +2597,7 @@ function updateHomeUI() {
 
   const nextLv = Math.min(progressData.unlocked, LEVELS.length);
   const hasSaved = progressData.activeSession && progressData.activeSession.lv === nextLv;
-  document.getElementById('btnHomePlay').textContent = hasSaved ? `▶ TIẾP TỤC MÀN ${nextLv}` : `▶ CHƠI MÀN ${nextLv}`;
+  document.getElementById('btnHomePlay').textContent = hasSaved ? `▶ CONTINUE LEVEL ${nextLv}` : `▶ PLAY LEVEL ${nextLv}`;
 
   const hasClaimable = progressData.daily.quests.some(q => !q.claimed && q.progress >= q.target);
   const dailyBtn = document.getElementById('btnDailyMenu');
@@ -2611,7 +2611,7 @@ function updateHomeUI() {
   const today = getTodayStr();
   const claimedToday = progressData.login.lastClaimDate === today;
   const currentDayNum = claimedToday ? progressData.login.streak : ((progressData.login.streak % 7) + 1);
-  document.getElementById('loginStreakLabel').textContent = `Chuỗi: ${progressData.login.streak}/7 ngày`;
+  document.getElementById('loginStreakLabel').textContent = `Streak: ${progressData.login.streak}/7 days`;
 
   const grid = document.getElementById('loginDaysGrid');
   grid.innerHTML = '';
@@ -2620,9 +2620,9 @@ function updateHomeUI() {
     const isClaimed = r.day < currentDayNum || (r.day === currentDayNum && claimedToday);
     const isToday = r.day === currentDayNum && !claimedToday;
     div.className = 'login-day' + (isClaimed ? ' claimed' : '') + (isToday ? ' today' : '');
-    div.innerHTML = `<div>N${r.day}</div><div style="font-size:15px;">${r.icon}</div>` +
+    div.innerHTML = `<div>D${r.day}</div><div style="font-size:15px;">${r.icon}</div>` +
       (isClaimed ? `<div style="color:#2e7d32;">✓</div>` :
-        (isToday ? `<button class="login-claim-btn" onclick="claimLoginReward()">Nhận</button>` : `<div style="font-size:9px;">${r.label}</div>`));
+        (isToday ? `<button class="login-claim-btn" onclick="claimLoginReward()">Claim</button>` : `<div style="font-size:9px;">${r.label}</div>`));
     grid.appendChild(div);
   });
 }
@@ -2633,7 +2633,7 @@ function updateHomeUI() {
 function openInfinityMode() {
   if (!isEndlessUnlocked()) {
     SFX.locked();
-    showToast('🔒', 'Qua màn 50 để mở chế độ Vô Hạn!');
+    showToast('🔒', 'Clear Level 50 to unlock Endless mode!');
     return;
   }
   SFX.click();
@@ -2651,15 +2651,15 @@ function openPreLevel(lvNum) {
   pendingLevel = lvNum;
   pickedBoosters = (progressData.lastPickedBoosters || []).filter(id => (progressData.boosters[id] || 0) > 0).slice(0, 2);
   if (lvNum === 0) {
-    document.getElementById('preLvTitle').textContent = '♾️ Vô Hạn';
-    document.getElementById('preLvGoal').textContent = '♾️ 30 lượt • Không tốn tim • +3 lượt (5 lần đầu bậc 6+), +8 lượt (2 lần đầu bậc 9/10)!';
+    document.getElementById('preLvTitle').textContent = '♾️ Endless';
+    document.getElementById('preLvGoal').textContent = '♾️ 30 moves • No hearts used • +3 moves (first 5 tier 6+), +8 moves (first 2 tier 9/10)!';
   } else {
     const cfg = LEVELS[lvNum - 1];
     const world = WORLDS[Math.ceil(lvNum / 10) - 1];
-    document.getElementById('preLvTitle').textContent = `${world.icon} Màn ${cfg.id}${cfg.boss ? ' (BOSS 👑)' : ''}`;
+    document.getElementById('preLvTitle').textContent = `${world.icon} Level ${cfg.id}${cfg.boss ? ' (BOSS 👑)' : ''}`;
     const goalEl = document.getElementById('preLvGoal');
     if (cfg.goal.type === 'ice') {
-      goalEl.innerHTML = `${formatGoalText(cfg)}<div style="font-size:11.5px;color:#0277bd;margin-top:4px;font-weight:800;">💡 Chỉ nối qua băng cùng loại (2 lớp: ❄️ → 💧 → vỡ)</div>`;
+      goalEl.innerHTML = `${formatGoalText(cfg)}<div style="font-size:11.5px;color:#0277bd;margin-top:4px;font-weight:800;">💡 Only connect through matching ice (2 layers: ❄️ → 💧 → break)</div>`;
     } else {
       goalEl.textContent = formatGoalText(cfg);
     }
@@ -2669,11 +2669,11 @@ function openPreLevel(lvNum) {
 }
 
 function formatGoalText(cfg) {
-  if (cfg.goal.type === 'score') return `🏆 Đạt ${cfg.goal.target.toLocaleString('vi-VN')} điểm trong ${cfg.moves} lượt`;
-  if (cfg.goal.type === 'timed') return `⏱️ Đạt ${cfg.goal.target.toLocaleString('vi-VN')} điểm trong 60 giây`;
-  if (cfg.goal.type === 'collect') return `🐾 Tạo ${cfg.goal.target} ${CHARS[cfg.goal.level].name} trong ${cfg.moves} lượt`;
-  if (cfg.goal.type === 'collect2') return `🐾 Tạo ${cfg.goal.t1} ${CHARS[cfg.goal.l1].name} & ${cfg.goal.t2} ${CHARS[cfg.goal.l2].name}`;
-  if (cfg.goal.type === 'ice') return `❄️ Phá ${cfg.goal.target} ô Băng trong ${cfg.moves} lượt`;
+  if (cfg.goal.type === 'score') return `🏆 Score ${cfg.goal.target.toLocaleString('en-US')} points in ${cfg.moves} moves`;
+  if (cfg.goal.type === 'timed') return `⏱️ Score ${cfg.goal.target.toLocaleString('en-US')} points in 60 seconds`;
+  if (cfg.goal.type === 'collect') return `🐾 Create ${cfg.goal.target} ${CHARS[cfg.goal.level].name} in ${cfg.moves} moves`;
+  if (cfg.goal.type === 'collect2') return `🐾 Create ${cfg.goal.t1} ${CHARS[cfg.goal.l1].name} & ${cfg.goal.t2} ${CHARS[cfg.goal.l2].name}`;
+  if (cfg.goal.type === 'ice') return `❄️ Break ${cfg.goal.target} Ice tiles in ${cfg.moves} moves`;
   return '';
 }
 
@@ -2688,26 +2688,26 @@ function renderBoosterPicker() {
     const card = document.createElement('div');
     card.className = 'booster-pick' + (isPicked ? ' picked' : '') + (isOut ? ' out-of-stock' : '');
     card.innerHTML = `
-      ${isPicked ? '<span class="picked-tag">✓ Đã chọn</span>' : ''}
-      ${isOut ? '<span class="lock-big-overlay" title="Chưa sở hữu">🔒</span>' : ''}
+      ${isPicked ? '<span class="picked-tag">✓ Selected</span>' : ''}
+      ${isOut ? '<span class="lock-big-overlay" title="Not owned yet">🔒</span>' : ''}
       <div class="booster-card-body">
         <div style="font-size:24px;">${b.icon}</div>
         <div style="font-weight:900;font-size:13px;">${b.name} (${owned})</div>
         <div style="font-size:10.5px;color:#8c6b7a;">${b.desc}</div>
       </div>
-      <button class="chibi-btn btn-gold buy-btn-mini" onclick="event.stopPropagation(); buyBooster('${b.id}')">Mua ${b.price} 🪙</button>
+      <button class="chibi-btn btn-gold buy-btn-mini" onclick="event.stopPropagation(); buyBooster('${b.id}')">Buy ${b.price} 🪙</button>
     `;
     card.onclick = () => {
       if (isOut) {
         SFX.locked();
-        showToast('🔒', `Chưa có ${b.name}! Hãy bấm nút Mua bằng xu.`);
+        showToast('🔒', `You have no ${b.name} yet! Tap Buy with coins.`);
         return;
       }
       SFX.click();
       if (isPicked) {
         pickedBoosters = pickedBoosters.filter(x => x !== b.id);
       } else {
-        if (pickedBoosters.length >= 2) { showToast('💡', 'Chỉ được mang tối đa 2 Booster!'); return; }
+        if (pickedBoosters.length >= 2) { showToast('💡', 'You can bring at most 2 Boosters!'); return; }
         pickedBoosters.push(b.id);
       }
       progressData.lastPickedBoosters = [...pickedBoosters];
@@ -2721,7 +2721,7 @@ function renderBoosterPicker() {
 function buyBooster(id) {
   const b = BOOSTERS_INFO[id];
   if (progressData.coins < b.price) {
-    showToast('🪙', `Không đủ xu! Cần ${b.price} xu.`);
+    showToast('🪙', `Not enough coins! You need ${b.price} coins.`);
     SFX.locked();
     return;
   }
@@ -2744,8 +2744,8 @@ function openHeartModal() {
   const s = Math.floor((leftMs % 60000) / 1000);
   document.getElementById('heartModalDesc').textContent =
     progressData.hearts >= MAX_HEARTS
-      ? 'Tim của bạn đã đầy (5/5)!'
-      : `Bạn đang có ${progressData.hearts}/${MAX_HEARTS} tim. Hồi 1 tim sau ${m} phút ${s} giây, hoặc mua ngay bằng 200 xu.`;
+      ? 'Your hearts are full (5/5)!'
+      : `You have ${progressData.hearts}/${MAX_HEARTS} hearts. Next heart in ${m} min ${s} sec, or buy one now for 200 coins.`;
   const buyBtn = document.getElementById('btnBuyHeart');
   const canBuy = progressData.hearts < MAX_HEARTS && progressData.coins >= 200;
   buyBtn.classList.toggle('is-disabled', !canBuy);
@@ -2753,13 +2753,13 @@ function openHeartModal() {
 }
 
 document.getElementById('btnBuyHeart').onclick = () => {
-  if (progressData.hearts >= MAX_HEARTS) { showToast('❤️', 'Tim đã đầy rồi!'); closeModal('heartModal'); return; }
-  if (progressData.coins < 200) { showToast('🪙', 'Bạn cần 200 xu để mua 1 tim!'); SFX.locked(); return; }
+  if (progressData.hearts >= MAX_HEARTS) { showToast('❤️', 'Your hearts are already full!'); closeModal('heartModal'); return; }
+  if (progressData.coins < 200) { showToast('🪙', 'You need 200 coins to buy 1 heart!'); SFX.locked(); return; }
   progressData.coins -= 200;
   progressData.hearts = Math.min(MAX_HEARTS, progressData.hearts + 1);
   saveProgress();
   SFX.coin();
-  showToast('❤️', 'Đã mua +1 Tim!');
+  showToast('❤️', 'Bought +1 Heart!');
   closeModal('heartModal');
   syncCoinsUI();
   updateHomeUI();
@@ -2786,7 +2786,7 @@ function buildEvoBar() {
     div.className = 'evo-item';
     div.id = 'evo-' + idx;
     div.style.background = c.bg;
-    div.title = `${c.name} (${c.basePts} điểm/ô)`;
+    div.title = `${c.name} (${c.basePts} pts/tile)`;
     div.innerHTML = getChibiSVG(idx);
     bar.appendChild(div);
     if (idx < CHARS.length - 1) {
@@ -2930,7 +2930,7 @@ function ensurePlayableBoard(showNotice = true) {
 
   renderBoard();
   if (showNotice) {
-    showToast('🔀', !valid ? 'Bàn hết nước đi — đã xáo lại!' : '❄️ Băng bị cô lập — đã xáo lại bàn!');
+    showToast('🔀', !valid ? 'No moves left — board shuffled!' : '❄️ Ice was isolated — board shuffled!');
   }
 }
 
@@ -2967,7 +2967,7 @@ function resumeSavedSession(sess) {
   renderBoard(true);
   updateHUD();
   resizeCanvases();
-  showToast('▶️', `Tiếp tục Màn ${currentLevel} đang chơi dở!`);
+  showToast('▶️', `Resuming Level ${currentLevel}!`);
 }
 
 function startEndless() {
@@ -3039,7 +3039,7 @@ function startLevel(lvNum) {
     progressData.boosters.plus3--;
     timeRemainingMs += 15000;
     saveProgress(true);
-    setTimeout(() => showToast('⏱️', 'Đã tự động áp dụng +15 giây!'), 350);
+    setTimeout(() => showToast('⏱️', '+15 seconds applied automatically!'), 350);
   }
 
   document.getElementById('boardFrame').classList.remove('board-locked');
@@ -3098,12 +3098,12 @@ function renderInGameBoosters() {
   const bar = document.getElementById('inGameBoosterBar');
   const hint = document.getElementById('boosterHint');
   bar.innerHTML = '';
-  hint.textContent = activeBoosterMode === 'hammer' ? '🔨 Bấm vào 1 ô bất kỳ để đập vỡ!' :
-                     activeBoosterMode === 'rainbow' ? '🌈 Bấm vào 1 ô bất kỳ để biến thành Cầu Vồng!' : '';
+  hint.textContent = activeBoosterMode === 'hammer' ? '🔨 Tap any tile to smash it!' :
+                     activeBoosterMode === 'rainbow' ? '🌈 Tap any tile to turn it into a Rainbow!' : '';
   document.getElementById('boardFrame').classList.toggle('targeting', !!activeBoosterMode);
 
   if (pickedBoosters.length === 0) {
-    bar.innerHTML = `<div style="font-size:11px;font-weight:700;color:#a87b8e;">Không mang Booster</div>`;
+    bar.innerHTML = `<div style="font-size:11px;font-weight:700;color:#a87b8e;">No Boosters</div>`;
     return;
   }
   pickedBoosters.forEach(id => {
@@ -3276,15 +3276,15 @@ function updateComboUI() {
 
 function updateHUD() {
   if (isEndlessMode) {
-    document.getElementById('levelBadge').textContent = '♾️ Vô Hạn';
+    document.getElementById('levelBadge').textContent = '♾️ Endless';
     syncCoinsUI();
-    document.getElementById('scoreVal').textContent = score.toLocaleString('vi-VN');
-    document.getElementById('movesLabel').textContent = 'Lượt';
+    document.getElementById('scoreVal').textContent = score.toLocaleString('en-US');
+    document.getElementById('movesLabel').textContent = 'Moves';
     const mvEl = document.getElementById('movesVal');
     mvEl.textContent = movesLeft;
     mvEl.classList.toggle('low', movesLeft <= 4);
     document.getElementById('goalIcon').innerHTML = '<div style="font-size:24px;">♾️</div>';
-    document.getElementById('goalText').textContent = `Kỷ lục: ${Math.max(score, progressData.endlessBest || 0).toLocaleString('vi-VN')}`;
+    document.getElementById('goalText').textContent = `Best: ${Math.max(score, progressData.endlessBest || 0).toLocaleString('en-US')}`;
     const best = Math.max(1000, progressData.endlessBest || 5000);
     const pct = Math.min(100, (score / best) * 100);
     const fillEl = document.getElementById('progressFill');
@@ -3296,19 +3296,19 @@ function updateHUD() {
   }
   const cfg = LEVELS[currentLevel - 1];
   const world = WORLDS[Math.ceil(cfg.id / 10) - 1];
-  document.getElementById('levelBadge').textContent = `${world.icon} Màn ${cfg.id}${cfg.boss ? ' 👑' : ''}`;
+  document.getElementById('levelBadge').textContent = `${world.icon} Level ${cfg.id}${cfg.boss ? ' 👑' : ''}`;
   syncCoinsUI();
-  document.getElementById('scoreVal').textContent = score.toLocaleString('vi-VN');
+  document.getElementById('scoreVal').textContent = score.toLocaleString('en-US');
 
   const mvLabel = document.getElementById('movesLabel');
   const mvEl = document.getElementById('movesVal');
   if (isTimedLevel) {
-    mvLabel.textContent = 'Giây';
+    mvLabel.textContent = 'Seconds';
     const sec = Math.ceil(timeRemainingMs / 1000);
     mvEl.textContent = sec + 's';
     mvEl.classList.toggle('low', sec <= 10);
   } else {
-    mvLabel.textContent = 'Lượt';
+    mvLabel.textContent = 'Moves';
     mvEl.textContent = movesLeft;
     mvEl.classList.toggle('low', movesLeft <= 4);
   }
@@ -3319,7 +3319,7 @@ function updateHUD() {
 
   if (cfg.goal.type === 'score' || cfg.goal.type === 'timed') {
     gIcon.innerHTML = `<div style="font-size:24px;">${cfg.goal.type === 'timed' ? '⏱️' : '🏆'}</div>`;
-    gText.textContent = `${Math.min(score, cfg.goal.target).toLocaleString('vi-VN')} / ${cfg.goal.target.toLocaleString('vi-VN')}`;
+    gText.textContent = `${Math.min(score, cfg.goal.target).toLocaleString('en-US')} / ${cfg.goal.target.toLocaleString('en-US')}`;
     goalPct = Math.min(100, (score / cfg.goal.target) * 100);
   } else if (cfg.goal.type === 'collect') {
     gIcon.innerHTML = getChibiSVG(cfg.goal.level);
@@ -3331,7 +3331,7 @@ function updateHUD() {
     goalPct = Math.min(100, ((Math.min(goalCount, cfg.goal.t1) + Math.min(goalCount2, cfg.goal.t2)) / (cfg.goal.t1 + cfg.goal.t2)) * 100);
   } else if (cfg.goal.type === 'ice') {
     gIcon.innerHTML = `<div style="font-size:24px;">❄️</div>`;
-    gText.textContent = `Phá băng: ${Math.min(goalCount, cfg.goal.target)}/${cfg.goal.target}`;
+    gText.textContent = `Ice broken: ${Math.min(goalCount, cfg.goal.target)}/${cfg.goal.target}`;
     goalPct = Math.min(100, (goalCount / cfg.goal.target) * 100);
   }
 
@@ -3432,7 +3432,7 @@ boardFrame.addEventListener('pointerdown', (e) => {
   const tile = board[r][c];
   if (tile.locked) {
     SFX.locked();
-    showRejectToast('🔒', 'Ô khóa chặn chuỗi! Hãy nối hình kế bên để mở.');
+    showRejectToast('🔒', 'A locked tile blocks the chain! Connect beside it to open it.');
     return;
   }
 
@@ -3465,21 +3465,21 @@ window.addEventListener('pointermove', (e) => {
   if (chain.some(p => p.r === r && p.c === c)) return;
   const last = chain[chain.length - 1];
   if (Math.abs(last.r - r) > 1 || Math.abs(last.c - c) > 1) {
-    showRejectToast('⚠️', 'Bước kéo không kề nhau!');
+    showRejectToast('⚠️', 'Tiles must be next to each other!');
     return;
   }
 
   const tile = board[r][c];
   if (tile.locked) {
-    showRejectToast('🔒', 'Ô khóa chặn chuỗi!');
+    showRejectToast('🔒', 'A locked tile blocks the chain!');
     return;
   }
 
   if (!canTileJoinChain(tile, chainType)) {
     if (tile.ice > 0) {
-      showRejectToast('❄️', 'Ô băng khác loại chặn chuỗi! Chỉ nối qua băng cùng loại.');
+      showRejectToast('❄️', 'Different ice blocks the chain! Only connect through matching ice.');
     } else {
-      showRejectToast('⚠️', 'Chuỗi lẫn 2 loại! Chỉ nối các hình giống nhau.');
+      showRejectToast('⚠️', 'Two kinds mixed! Only connect matching Chibi.');
     }
     return;
   }
@@ -3738,13 +3738,13 @@ function executeMerge() {
         if (endlessTier9Bonuses < 2) {
           endlessTier9Bonuses++;
           movesLeft += 8;
-          showToast('♾️', `+8 Lượt (Thần Thú ${endlessTier9Bonuses}/2)!`);
+          showToast('♾️', `+8 Moves (Mythic ${endlessTier9Bonuses}/2)!`);
         }
       } else if (newLv >= 5) {
         if (endlessTier6Bonuses < 5) {
           endlessTier6Bonuses++;
           movesLeft += 3;
-          showToast('♾️', `+3 Lượt (${endlessTier6Bonuses}/5)!`);
+          showToast('♾️', `+3 Moves (${endlessTier6Bonuses}/5)!`);
         }
       }
     } else {
@@ -3766,7 +3766,7 @@ function executeMerge() {
 
   const reasons = [];
   if (combo >= 2) reasons.push(`Combo x${combo}`);
-  if (longBonus > 0) reasons.push(`Thưởng chuỗi ${len}! +${longBonus}`);
+  if (longBonus > 0) reasons.push(`Chain bonus ${len}! +${longBonus}`);
   if (bombBonus > 0) reasons.push(`Bom +${bombBonus}`);
 
   const targetEl = gridEl.children[mergePos.r * SIZE + mergePos.c];
@@ -3784,10 +3784,10 @@ function executeMerge() {
 
   if (len >= 5) {
     showBigCombo(`THƯỞNG CHUỖI ${len}! +${longBonus}`);
-    triggerMascotCheer(len >= 6 ? 'Siêu đỉnh! 🔥' : 'Xuất sắc! ✨');
+    triggerMascotCheer(len >= 6 ? 'Amazing! 🔥' : 'Excellent! ✨');
   } else if (combo >= 3) {
     showBigCombo(`COMBO x${combo}!`);
-    triggerMascotCheer('Tuyệt vời! 💛');
+    triggerMascotCheer('Wonderful! 💛');
   } else if (combo >= 2) {
     showBigCombo(`COMBO x${combo}!`);
   }
@@ -3888,7 +3888,7 @@ function checkEndState(timeUp = false) {
       const randB = bKeys[Math.floor(Math.random() * bKeys.length)];
       progressData.coins += bossCoins;
       progressData.boosters[randB]++;
-      rewardText += ` • 🎁 Rương Boss: +${bossCoins} 🪙 & 1 ${BOOSTERS_INFO[randB].icon} ${BOOSTERS_INFO[randB].name}!`;
+      rewardText += ` • 🎁 Boss Chest: +${bossCoins} 🪙 & 1 ${BOOSTERS_INFO[randB].icon} ${BOOSTERS_INFO[randB].name}!`;
     }
 
     saveProgress();
@@ -3910,14 +3910,14 @@ function checkEndState(timeUp = false) {
     }
     saveProgress();
     SFX.lose();
-    setTimeout(() => showResult(false, 0, 0, 'Mất 1 ❤️ Tim'), 320);
+    setTimeout(() => showResult(false, 0, 0, 'Lost 1 ❤️ Heart'), 320);
   }
 }
 
 function continueWithCoins() {
   if (progressData.coins < 120) {
     SFX.locked();
-    showToast('🪙', 'Không đủ xu! Cần 120 xu để tiếp tục.');
+    showToast('🪙', 'Not enough coins! You need 120 coins to continue.');
     return;
   }
   progressData.coins -= 120;
@@ -4151,10 +4151,10 @@ setInterval(() => {
 let tutStep = 0;
 const TUT_STEPS = [
   {
-    title: '🐾 Bước 1/5: Kéo Để Nối',
+    title: '🐾 Step 1/5: Drag to Connect',
     targetId: 'boardFrame',
     pos: 'top',
-    desc: 'Chạm và kéo để nối các bé Chibi giống nhau liền kề (ngang, dọc hoặc chéo) trên bàn cờ bên dưới!',
+    desc: 'Touch and drag to connect matching Chibi next to each other (sideways, up-down, or diagonally) on the board below!',
     demo: () => `
       <div class="tut-tile glow-demo" style="background:${CHARS[0].bg}">${getChibiSVG(0)}</div>
       <div style="font-size:18px;font-weight:900;color:#ff9800;">➜</div>
@@ -4164,10 +4164,10 @@ const TUT_STEPS = [
     `
   },
   {
-    title: '🐣 Bước 2/5: Gộp Tiến Hóa',
+    title: '🐣 Step 2/5: Merge & Evolve',
     targetId: 'boardFrame',
     pos: 'top',
-    desc: 'Nối từ 3 hình trở lên rồi thả tay để gộp thành bé Chibi bậc cao hơn kèm điểm thưởng!',
+    desc: 'Connect 3 or more, then let go to merge them into a higher-tier Chibi with bonus points!',
     demo: () => `
       <div class="tut-tile" style="background:${CHARS[0].bg}">${getChibiSVG(0)}</div>
       <div style="font-size:16px;font-weight:900;color:#ff6b9d;">×3</div>
@@ -4176,21 +4176,21 @@ const TUT_STEPS = [
     `
   },
   {
-    title: '🏆 Bước 3/5: Đạt Mục Tiêu',
+    title: '🏆 Step 3/5: Reach the Goal',
     targetId: 'gameHud',
     pos: 'bottom',
-    desc: 'Nhìn thanh Mục Tiêu & Lượt phía trên: hoàn thành mục tiêu trước khi hết lượt để nhận 1–3 sao!',
+    desc: 'Watch the Goal & Moves bar above: finish the goal before you run out of moves to earn 1–3 stars!',
     demo: () => `
       <div style="background:#fff9eb;border:2px solid #ffe4b5;border-radius:12px;padding:7px 10px;font-weight:900;color:#8c5a2b;font-size:12.5px;">
-        🏆 3.200 điểm  •  ⏳ 13 Lượt  •  ⭐⭐⭐
+        🏆 3,200 points  •  ⏳ 13 Moves  •  ⭐⭐⭐
       </div>
     `
   },
   {
-    title: '🌈 Bước 4/5: Cầu Vồng & Bom',
+    title: '🌈 Step 4/5: Rainbow & Bomb',
     targetId: 'boardFrame',
     pos: 'top',
-    desc: 'Nối 5 ô tạo Cầu Vồng (nối mọi hình), nối 6+ ô tạo Bom (nổ tung vùng 3x3). Chuỗi 5+ vẫn tính vào mục tiêu thu thập!',
+    desc: 'Connect 5 tiles to make a Rainbow (connects to anything); connect 6+ to make a Bomb (blasts a 3x3 area). Chains of 5+ still count toward collect goals!',
     demo: () => `
       <div class="tut-tile glow-demo" style="background:#e0f7fa">${getChibiSVG(0, 'rainbow')}</div>
       <div style="font-size:15px;font-weight:900;color:#a87b8e;">&</div>
@@ -4198,10 +4198,10 @@ const TUT_STEPS = [
     `
   },
   {
-    title: '❄️ Bước 5/5: Ô Băng 2 Lớp',
+    title: '❄️ Step 5/5: 2-Layer Ice',
     targetId: 'boardFrame',
     pos: 'top',
-    desc: 'Ô băng có 2 lớp (❄️ → 💧 → vỡ), phải gộp trực tiếp 2 lần mới phá được! Chuỗi chỉ đi qua được ô băng CÙNG LOẠI (băng khác loại sẽ chặn chuỗi), và ô băng ĐƯỢC tính vào 3 ô tối thiểu của chuỗi.',
+    desc: 'Ice has 2 layers (❄️ → 💧 → break) and must be merged directly twice to break! Chains only pass through MATCHING ice (different ice blocks the chain), and ice tiles DO count toward the 3-tile minimum.',
     demo: () => `
       <div class="tut-tile" style="background:${CHARS[1].bg}">
         ${getChibiSVG(1)}
@@ -4261,7 +4261,7 @@ function renderTutorialStep() {
     d.className = 'tut-dot' + (i === tutStep ? ' active' : '');
     dots.appendChild(d);
   });
-  document.getElementById('btnTutNext').textContent = tutStep === TUT_STEPS.length - 1 ? 'Bắt đầu chơi! 🎉' : 'Tiếp theo ➡️';
+  document.getElementById('btnTutNext').textContent = tutStep === TUT_STEPS.length - 1 ? 'Start Playing! 🎉' : 'Next ➡️';
 }
 
 function nextTutorialStep() {
@@ -4295,24 +4295,24 @@ function closeMapModal() {
 }
 
 function showEndlessResult(endlessCoins) {
-  document.getElementById('resultTitle').textContent = '♾️ Kết Thúc Vô Hạn!';
+  document.getElementById('resultTitle').textContent = '♾️ Endless Finished!';
   document.getElementById('resultStars').textContent = '♾️✨';
   document.getElementById('resultDesc').textContent =
-    `Điểm lượt này: ${score.toLocaleString('vi-VN')} • Kỷ lục Vô Hạn: ${(progressData.endlessBest || 0).toLocaleString('vi-VN')}`;
-  document.getElementById('resultRewardBox').textContent = `Thưởng: +${endlessCoins} 🪙 (Không tốn tim)`;
+    `This run: ${score.toLocaleString('en-US')} • Endless best: ${(progressData.endlessBest || 0).toLocaleString('en-US')}`;
+  document.getElementById('resultRewardBox').textContent = `Reward: +${endlessCoins} 🪙 (no hearts used)`;
 
   const btns = document.getElementById('resultBtns');
   btns.innerHTML = '';
 
   const retry = document.createElement('button');
   retry.className = 'chibi-btn btn-primary';
-  retry.textContent = '🔄 Chơi Lại Vô Hạn';
+  retry.textContent = '🔄 Play Endless Again';
   retry.onclick = () => { SFX.click(); closeModal('resultModal'); openPreLevel(0); };
   btns.appendChild(retry);
 
   const homeBtn = document.createElement('button');
   homeBtn.className = 'chibi-btn btn-peach';
-  homeBtn.textContent = '🏠 Về Màn Hình Chính';
+  homeBtn.textContent = '🏠 Back to Home';
   homeBtn.onclick = () => { SFX.click(); closeModal('resultModal'); goHome(); };
   btns.appendChild(homeBtn);
 
@@ -4320,12 +4320,12 @@ function showEndlessResult(endlessCoins) {
 }
 
 function showResult(won, stars, moveBonus = 0, rewardText = '') {
-  const loseTitle = isTimedLevel ? '⏰ Hết Giờ Rồi!' : '😿 Hết Lượt Rồi!';
-  document.getElementById('resultTitle').textContent = won ? `🎉 Qua Màn ${currentLevel}!` : loseTitle;
+  const loseTitle = isTimedLevel ? '⏰ Time Up!' : '😿 Out of Moves!';
+  document.getElementById('resultTitle').textContent = won ? `🎉 Level ${currentLevel} Cleared!` : loseTitle;
   document.getElementById('resultStars').textContent = won ? ('⭐'.repeat(stars) + '☆'.repeat(3 - stars)) : '💔';
   document.getElementById('resultDesc').textContent = won
-    ? `Điểm tổng: ${score.toLocaleString('vi-VN')}${moveBonus > 0 ? ` (gồm +${moveBonus.toLocaleString('vi-VN')} thưởng lượt dư)` : ''}`
-    : `Bạn đạt ${score.toLocaleString('vi-VN')} điểm nhưng chưa hoàn thành mục tiêu.`;
+    ? `Total score: ${score.toLocaleString('en-US')}${moveBonus > 0 ? ` (includes +${moveBonus.toLocaleString('en-US')} unused-move bonus)` : ''}`
+    : `You scored ${score.toLocaleString('en-US')} points but did not finish the goal.`;
   document.getElementById('resultRewardBox').textContent = rewardText;
 
   const btns = document.getElementById('resultBtns');
@@ -4334,34 +4334,34 @@ function showResult(won, stars, moveBonus = 0, rewardText = '') {
   if (!won) {
     const cont = document.createElement('button');
     cont.className = 'chibi-btn btn-mint';
-    cont.textContent = isTimedLevel ? '➕ Tiếp tục +15 giây (120 🪙)' : '➕ Tiếp tục +3 lượt (120 🪙)';
+    cont.textContent = isTimedLevel ? '➕ Continue +15 sec (120 🪙)' : '➕ Continue +3 moves (120 🪙)';
     cont.onclick = () => { SFX.click(); continueWithCoins(); };
     btns.appendChild(cont);
   }
 
   const retry = document.createElement('button');
   retry.className = 'chibi-btn ' + (won ? 'btn-gold' : 'btn-primary');
-  retry.textContent = '🔄 Chơi Lại';
+  retry.textContent = '🔄 Restart';
   retry.onclick = () => { SFX.click(); closeModal('resultModal'); openPreLevel(currentLevel); };
   btns.appendChild(retry);
 
   if (won && currentLevel < LEVELS.length) {
     const next = document.createElement('button');
     next.className = 'chibi-btn btn-primary';
-    next.textContent = 'Màn Tiếp Theo ➡️';
+    next.textContent = 'Next Level ➡️';
     next.onclick = () => { SFX.click(); closeModal('resultModal'); openPreLevel(currentLevel + 1); };
     btns.appendChild(next);
   }
 
   const mapBtn = document.createElement('button');
   mapBtn.className = 'chibi-btn btn-sky';
-  mapBtn.textContent = '🗺️ Bản Đồ';
+  mapBtn.textContent = '🗺️ Map';
   mapBtn.onclick = () => { SFX.click(); closeModal('resultModal'); openMap(); };
   btns.appendChild(mapBtn);
 
   const homeBtn = document.createElement('button');
   homeBtn.className = 'chibi-btn btn-peach';
-  homeBtn.textContent = '🏠 Về Màn Hình Chính';
+  homeBtn.textContent = '🏠 Back to Home';
   homeBtn.onclick = () => { SFX.click(); closeModal('resultModal'); goHome(); };
   btns.appendChild(homeBtn);
 
@@ -4379,7 +4379,7 @@ function openMap() {
     const sec = document.createElement('div');
     sec.className = 'world-section';
     sec.style.background = w.bg;
-    sec.innerHTML = `<div class="world-header"><span>${w.icon} Thế Giới ${w.id}: ${w.name}</span><span>Màn ${w.range[0]}–${w.range[1]}</span></div>`;
+    sec.innerHTML = `<div class="world-header"><span>${w.icon} World ${w.id}: ${w.name}</span><span>Levels ${w.range[0]}–${w.range[1]}</span></div>`;
     const grid = document.createElement('div');
     grid.className = 'map-grid';
 
@@ -4401,7 +4401,7 @@ function openMap() {
           btn.classList.remove('shake');
           void btn.offsetWidth;
           btn.classList.add('shake');
-          toast.textContent = `🔒 Hoàn thành màn ${lv.id - 1} để mở khóa màn này!`;
+          toast.textContent = `🔒 Clear Level ${lv.id - 1} to unlock this level!`;
           clearTimeout(toastTimer);
           toastTimer = setTimeout(() => { toast.textContent = ''; }, 2600);
         };
@@ -4426,13 +4426,13 @@ function openDaily() {
     card.innerHTML = `
       <div class="list-card-info">
         <div class="list-card-title">${q.text} (${q.progress}/${q.target})</div>
-        <div class="list-card-desc">Thưởng: ${q.reward} 🪙</div>
+        <div class="list-card-desc">Reward: ${q.reward} 🪙</div>
         <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
       </div>
       <div>
-        ${q.claimed ? `<span style="font-weight:900;color:#2e7d32;">Đã nhận ✓</span>` :
-          (done ? `<button class="chibi-btn btn-gold" style="padding:6px 12px;font-size:12px;" onclick="claimDaily(${idx})">Nhận</button>` :
-            `<span style="font-size:11px;font-weight:800;color:#aaa;">Chưa xong</span>`)}
+        ${q.claimed ? `<span style="font-weight:900;color:#2e7d32;">Claimed ✓</span>` :
+          (done ? `<button class="chibi-btn btn-gold" style="padding:6px 12px;font-size:12px;" onclick="claimDaily(${idx})">Claim</button>` :
+            `<span style="font-size:11px;font-weight:800;color:#aaa;">Not done</span>`)}
       </div>
     `;
     body.appendChild(card);
@@ -4446,7 +4446,7 @@ function claimDaily(idx) {
   q.claimed = true;
   addCoins(q.reward);
   SFX.coin();
-  showToast('📋', `Hoàn thành nhiệm vụ! +${q.reward} 🪙`);
+  showToast('📋', `Quest complete! +${q.reward} 🪙`);
   openDaily();
 }
 
@@ -4461,7 +4461,7 @@ function openCodex() {
     card.innerHTML = `
       <div class="codex-svg">${unlocked ? getChibiSVG(c.id) : '<div style="font-size:34px;font-weight:900;color:#aaa;">?</div>'}</div>
       <div style="font-weight:900;font-size:13.5px;">${unlocked ? c.name : '???'}</div>
-      <div style="font-size:11px;color:#8c6b7a;margin-top:3px;">${unlocked ? c.bio : 'Tạo nhân vật này trong màn chơi để mở khóa!'}</div>
+      <div style="font-size:11px;color:#8c6b7a;margin-top:3px;">${unlocked ? c.bio : 'Create this character in a level to unlock it!'}</div>
     `;
     grid.appendChild(card);
   });
@@ -4479,9 +4479,9 @@ function openAchievements() {
       <div style="font-size:26px;">${a.icon}</div>
       <div class="list-card-info">
         <div class="list-card-title">${a.name}</div>
-        <div class="list-card-desc">${a.desc} • Thưởng ${a.reward} 🪙</div>
+        <div class="list-card-desc">${a.desc} • Reward ${a.reward} 🪙</div>
       </div>
-      <div style="font-weight:900;font-size:12px;color:${done ? '#2e7d32' : '#aaa'};">${done ? 'Đã đạt ✓' : 'Chưa đạt'}</div>
+      <div style="font-weight:900;font-size:12px;color:${done ? '#2e7d32' : '#aaa'};">${done ? 'Done ✓' : 'Not yet'}</div>
     `;
     body.appendChild(card);
   });
@@ -4491,17 +4491,17 @@ function openAchievements() {
 function openSettings() {
   document.getElementById('setPlayerName').textContent = getDisplayName();
   const code = generateRecoveryCode();
-  document.getElementById('recoveryLenLabel').textContent = `Độ dài: ${code.length} ký tự`;
+  document.getElementById('recoveryLenLabel').textContent = `Length: ${code.length} characters`;
 
   ['music', 'sfx', 'vib'].forEach(k => {
     const btn = document.getElementById('tog' + k.charAt(0).toUpperCase() + k.slice(1));
     const on = !!progressData.settings[k];
-    btn.textContent = on ? 'BẬT' : 'TẮT';
+    btn.textContent = on ? 'ON' : 'OFF';
     btn.className = 'chibi-btn toggle-btn ' + (on ? 'btn-mint' : 'is-disabled');
   });
   const perfBtn = document.getElementById('togPerf');
   const isSmooth = progressData.settings.perf !== 'light';
-  perfBtn.textContent = isSmooth ? 'Mượt mà' : 'Nhẹ';
+  perfBtn.textContent = isSmooth ? 'Smooth' : 'Lite';
   perfBtn.className = 'chibi-btn toggle-btn ' + (isSmooth ? 'btn-mint' : 'btn-gold');
   openModal('settingsModal');
 }
