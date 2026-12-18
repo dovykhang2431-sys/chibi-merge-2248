@@ -3904,12 +3904,12 @@ function buildLevels() {
 
     let lv;
     if (id === 100) {
-      const moves = 26;
+      const moves = 27;
       lv = {
         id: 100, moves, maxSpawn: 7, boss: true,
         goal: { type: 'collect', level: 9, target: 1 },
         stars: [round100(moves * 620), round100(moves * 760), round100(moves * 900)],
-        locks: 7, ices: 7
+        locks: 6, ices: 7
       };
     } else if (isBoss) {
       const moves = 15 + Math.floor(world / 2);
@@ -3955,12 +3955,14 @@ function buildLevels() {
         };
       }
     } else if (mod === 2 || mod === 6) {
-      const moves = 22 + Math.floor(world / 2);
+      let moves = 22 + Math.floor(world / 2);
       let l1, l2, t1, t2;
       if (world >= 9) {
         l1 = 8; l2 = 9; t1 = 1; t2 = 1;
+        moves = 27;
       } else if (world >= 6) {
         l1 = 7; l2 = 8; t1 = 1; t2 = 1;
+        moves = world >= 8 ? 26 : 25;
       } else {
         l1 = Math.min(5, 3 + Math.floor(world / 2));
         l2 = Math.min(6, l1 + 1);
@@ -3979,11 +3981,13 @@ function buildLevels() {
         const s1 = 500 + t51 * 120;
         const s2 = 640 + t51 * 140;
         const s3 = 760 + t51 * 140;
+        const colLocks = world >= 9 ? 6 : 5;
+        const colIces = world >= 8 ? 7 : 6;
         lv = {
           id, moves, maxSpawn,
           goal: { type: 'collect2', l1, t1, l2, t2 },
           stars: [round100(moves * s1), round100(moves * s2), round100(moves * s3)],
-          locks, ices: Math.max(3, ices - 1)
+          locks: colLocks, ices: colIces
         };
       }
     } else if (mod === 3 || mod === 7) {
@@ -4017,7 +4021,7 @@ function buildLevels() {
         colLv = id >= 45 ? 7 : Math.min(6, 4 + Math.floor(world / 2));
         target = colLv === 7 ? 1 : (colLv === 6 ? 2 : 3);
       }
-      const moves = world >= 6 ? 26 : 24;
+      const moves = world >= 9 ? 27 : (world === 8 ? 31 : (world >= 6 ? 26 : 24));
       if (id <= 50) {
         const baseStar = Math.round((10200 * scale) / 100) * 100;
         lv = {
@@ -4030,11 +4034,13 @@ function buildLevels() {
         const s1 = 520 + t51 * 100;
         const s2 = 650 + t51 * 130;
         const s3 = 780 + t51 * 120;
+        const colLocks = world >= 9 ? 6 : 5;
+        const colIces = world >= 9 ? 7 : 6;
         lv = {
           id, moves, maxSpawn,
           goal: { type: 'collect', level: colLv, target },
           stars: [round100(moves * s1), round100(moves * s2), round100(moves * s3)],
-          locks, ices
+          locks: colLocks, ices: colIces
         };
       }
     } else {
@@ -5583,6 +5589,28 @@ function randLevel(maxSpawn, cfg = null) {
   const lvId = cfg ? cfg.id : currentLevel;
   const safeMax = Math.min(7, maxSpawn);
   const r = Math.random();
+  const collectTargetLv = cfg && cfg.goal
+    ? (cfg.goal.type === 'collect' ? cfg.goal.level
+      : (cfg.goal.type === 'collect2' ? Math.max(cfg.goal.l1, cfg.goal.l2) : 0))
+    : 0;
+  // Tier 9 collect levels (Worlds 9–10): 6-tier spawn window (2..7) so max spawn = target - 2 without low-tier clutter
+  if (lvId >= 51 && collectTargetLv >= 9) {
+    if (r < 0.20) return 2;
+    if (r < 0.43) return 3;
+    if (r < 0.66) return 4;
+    if (r < 0.84) return 5;
+    if (r < 0.95) return 6;
+    return 7;
+  }
+  // Tier 8 collect levels (Worlds 6–8): 6-tier spawn window (1..6) matching Worlds 3–5 density
+  if (lvId >= 51 && collectTargetLv === 8) {
+    if (r < 0.20) return 1;
+    if (r < 0.42) return 2;
+    if (r < 0.64) return 3;
+    if (r < 0.82) return 4;
+    if (r < 0.93) return 5;
+    return 6;
+  }
   if (lvId >= 51 && safeMax >= 7) {
     if (r < 0.16) return 0;
     if (r < 0.32) return 1;
@@ -6192,7 +6220,7 @@ function executeMerge() {
       if (cfg.goal.type === 'collect' && newLv >= cfg.goal.level) goalCount++;
       if (cfg.goal.type === 'collect2') {
         if (newLv === cfg.goal.l1) goalCount++;
-        if (newLv === cfg.goal.l2) goalCount2++;
+        if (newLv >= cfg.goal.l2) goalCount2++;
       }
     }
   }
