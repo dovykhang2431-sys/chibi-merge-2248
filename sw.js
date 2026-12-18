@@ -1,4 +1,4 @@
-const CACHE_NAME = 'chibi-merge-v9-fix23';
+const CACHE_NAME = 'chibi-merge-v10-menu';
 const ASSETS = [
   './',
   './index.html',
