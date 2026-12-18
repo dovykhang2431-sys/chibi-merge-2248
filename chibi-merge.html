@@ -237,6 +237,8 @@
     z-index: 2;
   }
   .screen.active { display: flex; }
+  body.tut-spotlight-active #gameScreen { z-index: auto; }
+  body.tut-pos-top #toastBox { top: auto; bottom: calc(var(--sab) + 12px); }
 
   /* =========================================================
      TACTILE TOYBOX BUTTON SYSTEM (Emil Design Eng + Game Feel)
@@ -393,12 +395,15 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 5px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
     background: rgba(255, 253, 250, 0.84);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
     border-radius: var(--r-pill);
-    padding: 6px 8px;
+    padding: 5px 7px;
     border: 1.5px solid rgba(255, 255, 255, 0.94);
     box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     flex-shrink: 0;
@@ -406,22 +411,24 @@
   .home-res-group {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
+    flex: 0 1 auto;
     min-width: 0;
   }
   .res-pill {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     background: rgba(255, 255, 255, 0.92);
     border: 1px solid var(--hairline);
     border-radius: var(--r-pill);
-    padding: 5px 9px;
-    font-size: 12px;
+    padding: 4px 7px;
+    font-size: 11.5px;
     font-weight: 800;
     color: var(--ink);
     white-space: nowrap;
-    min-height: 36px;
+    min-height: 34px;
+    flex-shrink: 0;
     box-shadow: 0 1px 2px rgba(56, 30, 45, 0.04);
   }
   .res-pill.player-pill {
@@ -429,11 +436,15 @@
     border-color: rgba(255, 92, 138, 0.28);
     color: var(--primary-dark);
     cursor: pointer;
-    padding: 4px 10px 4px 7px;
-    max-width: 126px;
+    padding: 4px 8px 4px 6px;
+    flex: 1 1 0;
+    min-width: 52px;
+    max-width: 114px;
+    overflow: hidden;
     transition: transform 120ms var(--ease-out);
   }
   .res-pill.player-pill span#homePlayerName {
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -892,62 +903,76 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
   }
   .top-left-cluster {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
+    flex: 1 1 auto;
     min-width: 0;
+    overflow: hidden;
   }
   .level-badge {
     background: linear-gradient(135deg, var(--primary-top), var(--primary));
     color: #fff;
     font-weight: 900;
-    font-size: 13px;
-    padding: 6px 12px;
+    font-size: 12.5px;
+    padding: 5px 10px;
     border-radius: var(--r-pill);
     border: 1.5px solid rgba(255, 255, 255, 0.85);
     box-shadow: 0 3px 0 var(--primary-dark), 0 6px 14px rgba(56, 30, 45, 0.14);
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
-    min-height: 36px;
+    min-height: 34px;
+    flex-shrink: 0;
   }
   .mini-coin {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     background: rgba(255, 253, 250, 0.9);
     border: 1.5px solid rgba(245, 158, 11, 0.32);
     border-radius: var(--r-pill);
-    padding: 5px 10px;
-    font-size: 12.5px;
+    padding: 4px 8px;
+    font-size: 12px;
     font-weight: 900;
     color: #9c5700;
     white-space: nowrap;
-    min-height: 36px;
+    min-height: 34px;
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
     box-shadow: var(--shadow-sm);
+  }
+  .mini-coin #gameCoins {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .icon-btns {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
+    flex-shrink: 0;
   }
   .icon-btn {
-    width: 36px;
-    height: 36px;
-    min-height: 36px;
-    border-radius: 13px;
+    width: 33px;
+    height: 33px;
+    min-height: 33px;
+    border-radius: 12px;
     padding: 0;
-    font-size: 16px;
+    font-size: 15px;
     background: rgba(255, 253, 250, 0.92);
     color: var(--ink);
     border: 1.5px solid rgba(255, 255, 255, 0.95);
     box-shadow: 0 3px 0 rgba(110, 62, 88, 0.14), var(--shadow-sm);
     text-shadow: none;
+    flex-shrink: 0;
   }
   .icon-btn::before { display: none; }
   .icon-btn:active { box-shadow: 0 1px 0 rgba(110, 62, 88, 0.14); }
@@ -1160,6 +1185,8 @@
     transition: opacity 160ms ease;
   }
   .combo-bar-wrap.has-live .combo-stage-tip { opacity: 0; pointer-events: none; }
+  .combo-bar-wrap.has-timed-finish .combo-timer-bg { right: 112px; }
+  .combo-bar-wrap.has-timed-finish .combo-stage-tip { max-width: calc(100% - 148px); }
 
   .ice-hint-banner {
     display: none;
@@ -1484,11 +1511,11 @@
     z-index: 3;
   }
   .ice-2 {
-    background: linear-gradient(135deg, rgba(160, 232, 255, 0.34), rgba(86, 199, 247, 0.22));
-    box-shadow: inset 0 0 0 3.5px #38bdf8, inset 0 0 12px rgba(56, 189, 248, 0.58);
+    background: linear-gradient(135deg, rgba(168, 234, 255, 0.28), rgba(86, 199, 247, 0.16));
+    box-shadow: inset 0 0 0 3.5px #38bdf8, inset 0 0 10px rgba(56, 189, 248, 0.45);
   }
   .ice-1 {
-    background: rgba(186, 238, 255, 0.18);
+    background: rgba(186, 238, 255, 0.14);
     box-shadow: inset 0 0 0 2.5px #7dd3fc;
   }
   .lock-overlay {
@@ -1502,17 +1529,27 @@
     width: 17px;
     height: 17px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
     box-shadow: 0 2px 4px rgba(34, 14, 26, 0.2);
   }
+  .badge-corner .ui-ico {
+    width: 11px;
+    height: 11px;
+    font-size: 11px !important;
+  }
+  .badge-corner svg,
   .badge-corner .ui-ico svg {
-    width: 1em;
-    height: 1em;
-    animation: none;
+    width: 11px !important;
+    height: 11px !important;
+    max-width: 11px !important;
+    max-height: 11px !important;
+    animation: none !important;
   }
   .tile-type-tag {
     position: absolute;
@@ -1579,7 +1616,40 @@
     border-color: #fff;
     box-shadow: 0 0 0 3px rgba(245, 148, 22, 0.35), 0 3px 0 #c26a00;
   }
-  .booster-btn.active-mode .ui-ico { color: #fff !important; }
+  .booster-btn.active-mode .ui-ico {
+    background: rgba(255, 255, 255, 0.94);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(56, 30, 45, 0.2);
+  }
+  .booster-btn.active-mode .ui-ico svg {
+    width: 14px;
+    height: 14px;
+  }
+  .btn-price-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .timed-finish-btn {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 26;
+    min-height: 28px !important;
+    padding: 3px 10px !important;
+    font-size: 11px !important;
+    border-radius: var(--r-pill) !important;
+    gap: 4px !important;
+    white-space: nowrap;
+    box-shadow: 0 2px 0 #16855b, 0 4px 10px rgba(38, 181, 127, 0.3) !important;
+  }
+  .timed-finish-btn:active {
+    transform: translateY(calc(-50% + 1.5px)) scale(0.97) !important;
+  }
   .booster-count {
     background: var(--primary);
     color: #fff;
@@ -2281,6 +2351,14 @@
     display: inline-flex;
     align-items: center;
     gap: 9px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  #setPlayerName {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     min-width: 0;
   }
   .setting-ico {
@@ -2378,22 +2456,80 @@
   }
   #tutorialModal.pos-top {
     align-items: flex-start;
-    padding-top: calc(var(--sat) + 8px);
-    background: rgba(42, 20, 34, 0.44);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    padding-top: calc(var(--sat) + 6px);
+    background: rgba(42, 20, 34, 0.50);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   #tutorialModal.pos-bottom {
     align-items: flex-end;
-    padding-bottom: calc(var(--sab) + 12px);
-    background: rgba(42, 20, 34, 0.44);
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
+    padding-bottom: calc(var(--sab) + 10px);
+    background: rgba(42, 20, 34, 0.50);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #tutorialModal.pos-left {
+    justify-content: flex-start;
+    align-items: center;
+    padding-left: calc(var(--sal) + 14px);
+    background: rgba(42, 20, 34, 0.50);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #tutorialModal.pos-right {
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: calc(var(--sar) + 14px);
+    background: rgba(42, 20, 34, 0.50);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #tutorialModal.pos-left .modal,
+  #tutorialModal.pos-right .modal {
+    max-width: 340px;
   }
   #tutorialModal .modal {
     padding: 12px 14px;
     max-width: 392px;
     overflow: visible;
+    position: relative;
+    z-index: 130;
+  }
+  #tutorialModal.tut-compact .modal {
+    padding: 6px 10px;
+  }
+  #tutorialModal.tut-compact .modal-head {
+    margin-bottom: 2px !important;
+  }
+  #tutorialModal.tut-compact #tutTitle {
+    font-size: 14px !important;
+  }
+  #tutorialModal.tut-compact #tutDesc {
+    font-size: 11px !important;
+    line-height: 1.25 !important;
+    margin: 0 0 2px !important;
+  }
+  #tutorialModal.tut-compact .tut-demo-box {
+    display: none;
+  }
+  #tutorialModal.tut-compact .tut-dots {
+    margin-top: 3px;
+  }
+  #tutorialModal.tut-compact .btn-row {
+    margin-top: 4px !important;
+  }
+  #tutorialModal.tut-compact .btn-row .chibi-btn {
+    min-height: 30px !important;
+    padding: 4px 12px !important;
+    font-size: 12.5px !important;
+  }
+  #tutorialModal.tut-compact .tut-graphic-arrow {
+    height: 12px;
+    margin: 1px 0 0 !important;
+  }
+  #tutorialModal.tut-compact .tut-graphic-arrow svg {
+    width: 20px;
+    height: 12px;
   }
   .tut-graphic-arrow {
     display: flex;
@@ -2660,11 +2796,38 @@
     #gameScreen .evo-item { width: 21px; height: 21px; }
   }
 
-  @media (max-width: 360px) {
-    .res-pill { padding: 3px 6px; font-size: 11px; }
-    .res-pill.player-pill { max-width: 96px; }
+  @media (max-width: 420px) {
+    .home-top { padding: 5px 6px; gap: 4px; }
+    .home-res-group { gap: 3px; }
+    .res-pill { padding: 4px 6px; font-size: 11px; gap: 3px; min-height: 32px; }
+    .res-pill.player-pill { max-width: 96px; padding: 4px 7px 4px 6px; }
+    .res-pill small { font-size: 9.5px; }
+    .pill-plus { width: 14px; height: 14px; font-size: 10px; }
+  }
+  @media (max-width: 390px) {
+    .home-top { padding: 4px 5px; gap: 3px; }
+    .res-pill { padding: 3px 5.5px; font-size: 10.5px; gap: 2.5px; }
+    .res-pill .ui-ico { font-size: 12.5px !important; }
+    .res-pill.player-pill { max-width: 82px; }
+    .top-bar { gap: 4px; }
+    .top-left-cluster { gap: 4px; }
+    .level-badge { padding: 4px 8px; font-size: 11.5px; min-height: 32px; gap: 3px; }
+    .mini-coin { padding: 4px 7px; font-size: 11px; min-height: 32px; gap: 3px; }
+    .mini-coin .ui-ico { font-size: 13px !important; }
     .icon-btns { gap: 3px; }
-    .icon-btn { width: 32px; height: 32px; }
+    .icon-btn { width: 31px; height: 31px; min-height: 31px; border-radius: 10px; }
+    .icon-btn .ui-ico { font-size: 15px !important; }
+  }
+  @media (max-width: 360px) {
+    .res-pill { padding: 3px 4.5px; font-size: 10px; }
+    .res-pill.player-pill { max-width: 68px; min-width: 44px; }
+    .res-pill .ui-ico { font-size: 11.5px !important; }
+    .res-pill small { font-size: 9px; }
+    .level-badge { padding: 4px 7px; font-size: 11px; min-height: 30px; }
+    .mini-coin { padding: 3px 6px; font-size: 10.5px; min-height: 30px; }
+    .icon-btns { gap: 3px; }
+    .icon-btn { width: 29px; height: 29px; min-height: 29px; border-radius: 9px; }
+    .icon-btn .ui-ico { font-size: 14px !important; }
   }
 
   /* =========================================================
@@ -2840,6 +3003,7 @@
         <div class="combo-timer-fill" id="comboTimerFill"></div>
       </div>
       <div id="bannerSlot"></div>
+      <button class="chibi-btn btn-mint timed-finish-btn" id="btnTimedFinish" style="display:none;" onclick="SFX.click(); finishTimedEarly();">Finish Now</button>
     </div>
 
     <!-- 5x5 Board -->
@@ -2900,7 +3064,7 @@
             <div style="font-size:19px;font-weight:900;color:var(--ink);line-height:1.15;" id="profName">Player</div>
           </div>
         </div>
-        <button class="chibi-btn btn-lav" style="min-height:34px;padding:6px 13px;font-size:12px;border-radius:999px;" onclick="SFX.click(); closeModal('profileModal', true); openNameModal(true);"><span class="ui-ico" style="font-size:13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg></span> Rename</button>
+        <button class="chibi-btn btn-lav" style="min-height:34px;padding:6px 13px;font-size:12px;border-radius:999px;" onclick="SFX.click(); navigateModal('profileModal', () => openNameModal(true));"><span class="ui-ico" style="font-size:13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg></span> Rename</button>
       </div>
       <div class="profile-grid">
         <div class="profile-stat"><div class="p-lbl"><span class="ui-ico" style="font-size:13px;color:#ffb703"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z"/></svg></span> Total Stars</div><div class="p-val" id="profStars">0/300</div></div>
@@ -3001,8 +3165,8 @@
       <p id="heartModalDesc" style="font-weight:700;color:var(--ink-muted);margin:0 6px;"></p>
     </div>
     <div class="btn-row">
-      <button class="chibi-btn btn-secondary" onclick="SFX.click(); closeModal('heartModal')"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span> Back</button>
-      <button class="chibi-btn btn-gold" id="btnBuyHeart"><span class="ui-ico" style="font-size:14px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.2s-7.5-4.8-9.5-9.2C.9 8.5 3.1 4.5 7 4.5c2.1 0 3.9 1.1 5 2.8 1.1-1.7 2.9-2.8 5-2.8 3.9 0 6.1 4 4.5 7.5-2 4.4-9.5 9.2-9.5 9.2z"/></svg></span> Buy 1 (200 <span class="ui-ico" style="font-size:14px"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#ffb703" stroke="#e08900" stroke-width="1.6"/><circle cx="12" cy="12" r="6.5" fill="#ffd966"/><path d="M12 8.2v7.6M9.8 10.2c0-1 1-1.6 2.2-1.6s2.2.6 2.2 1.6-1 1.5-2.2 1.8c-1.2.3-2.2.8-2.2 1.8s1 1.6 2.2 1.6 2.2-.6 2.2-1.6" stroke="#c26a00" stroke-width="1.7" stroke-linecap="round"/></svg></span>)</button>
+      <button class="chibi-btn btn-secondary" style="flex:0 0 auto;min-width:96px;padding:10px 14px;" onclick="SFX.click(); closeModal('heartModal')"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span> Back</button>
+      <button class="chibi-btn btn-gold" id="btnBuyHeart" style="white-space:nowrap;padding:10px 14px;"><span class="ui-ico" style="font-size:14px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.2s-7.5-4.8-9.5-9.2C.9 8.5 3.1 4.5 7 4.5c2.1 0 3.9 1.1 5 2.8 1.1-1.7 2.9-2.8 5-2.8 3.9 0 6.1 4 4.5 7.5-2 4.4-9.5 9.2-9.5 9.2z"/></svg></span><span>Buy 1</span><span class="btn-price-wrap">(200 <span class="ui-ico" style="font-size:14px"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#ffb703" stroke="#e08900" stroke-width="1.6"/><circle cx="12" cy="12" r="6.5" fill="#ffd966"/><path d="M12 8.2v7.6M9.8 10.2c0-1 1-1.6 2.2-1.6s2.2.6 2.2 1.6-1 1.5-2.2 1.8c-1.2.3-2.2.8-2.2 1.8s1 1.6 2.2 1.6 2.2-.6 2.2-1.6" stroke="#c26a00" stroke-width="1.7" stroke-linecap="round"/></svg></span>)</span></button>
     </div>
   </div>
 </div>
@@ -3080,8 +3244,8 @@
       <div class="setting-row">
         <span class="setting-label"><span class="setting-ico"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 19.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6v.5h-15v-.5z"/></svg></span></span><span id="setPlayerName">Player</span></span>
         <div style="display:flex;gap:6px;">
-          <button class="chibi-btn btn-mint toggle-btn" style="min-width:66px;" onclick="SFX.click(); closeModal('settingsModal', true); openProfile();">Profile</button>
-          <button class="chibi-btn btn-lav toggle-btn" style="min-width:70px;" onclick="SFX.click(); closeModal('settingsModal', true); openNameModal(true);">Rename</button>
+          <button class="chibi-btn btn-mint toggle-btn" style="min-width:66px;" onclick="SFX.click(); navigateModal('settingsModal', openProfile);">Profile</button>
+          <button class="chibi-btn btn-lav toggle-btn" style="min-width:70px;" onclick="SFX.click(); navigateModal('settingsModal', () => openNameModal(true));">Rename</button>
         </div>
       </div>
       <div class="setting-row">
@@ -3106,13 +3270,13 @@
           <span id="recoveryLenLabel" style="font-size:11px;font-weight:800;color:var(--ink-muted);"></span>
         </div>
         <div style="display:flex;gap:8px;justify-content:center;">
-          <button class="chibi-btn btn-gold toggle-btn" style="flex:1;" onclick="SFX.click(); copyRecoveryCode()"><span class="ui-ico" style="font-size:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></span> Copy Code</button>
-          <button class="chibi-btn btn-sky toggle-btn" style="flex:1;" onclick="SFX.click(); openImportCodeModal()"><span class="ui-ico" style="font-size:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span> Import Code</button>
+          <button class="chibi-btn btn-gold toggle-btn" style="flex:1;white-space:nowrap;padding:6px 10px;" onclick="SFX.click(); copyRecoveryCode()"><span class="ui-ico" style="font-size:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></span> Copy Code</button>
+          <button class="chibi-btn btn-sky toggle-btn" style="flex:1;white-space:nowrap;padding:6px 10px;" onclick="SFX.click(); openImportCodeModal()"><span class="ui-ico" style="font-size:14px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></span> Import Code</button>
         </div>
       </div>
       <div class="setting-row">
         <span class="setting-label"><span class="setting-ico"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg></span></span>Install App</span>
-        <button class="chibi-btn btn-sky toggle-btn" onclick="SFX.click(); closeModal('settingsModal', true); openInstallGuide();">Guide</button>
+        <button class="chibi-btn btn-sky toggle-btn" onclick="SFX.click(); navigateModal('settingsModal', openInstallGuide);">Guide</button>
       </div>
     </div>
     <div class="btn-row">
@@ -3159,7 +3323,7 @@
     <div class="pause-actions">
       <button class="chibi-btn btn-primary btn-resume-full" onclick="SFX.click(); togglePause()"><span class="ui-ico" style="font-size:16px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.8 4.8c0-1.1 1.2-1.8 2.2-1.2l11.2 6.8c.9.6.9 1.9 0 2.5L9 19.7c-1 .6-2.2-.1-2.2-1.2V4.8z"/></svg></span> Resume</button>
       <button class="chibi-btn btn-gold" onclick="SFX.click(); closeModal('pauseModal', true); syncEndlessBestIfNeeded(); openPreLevel(isEndlessMode ? 0 : currentLevel);"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span> Restart</button>
-      <button class="chibi-btn btn-lav" onclick="SFX.click(); closeModal('pauseModal', true); openSettings();"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 010-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5V3a2 2 0 014 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1H21a2 2 0 010 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></span> Settings</button>
+      <button class="chibi-btn btn-lav" onclick="SFX.click(); navigateModal('pauseModal', openSettings);"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 010-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5V3a2 2 0 014 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1H21a2 2 0 010 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></span> Settings</button>
       <button class="chibi-btn btn-secondary btn-home-full" onclick="SFX.click(); closeModal('pauseModal', true); goHome();"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8L12 3.5l9 7.3"/><path d="M5.5 9.5V19a1.5 1.5 0 001.5 1.5h10a1.5 1.5 0 001.5-1.5V9.5"/><path d="M10 20.5v-5.5h4v5.5"/></svg></span> Back to Home</button>
     </div>
   </div>
@@ -3255,18 +3419,21 @@ const BOOSTERS_INFO = {
   plus3:   { id: 'plus3',   name: '+3 Moves',   icon: '➕', price: 120, desc: 'Add 3 moves (+15s in timed levels)' }
 };
 
+let _chibiSvgUid = 0;
 function getChibiSVG(level, special = null, isMascot = false) {
+  const uid = ++_chibiSvgUid;
   if (special === 'rainbow') {
+    const rbId = 'rb_' + uid;
     return `<svg viewBox="0 0 100 100">
       <defs>
-        <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="${rbId}" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#ff5e92"/>
           <stop offset="33%" stop-color="#ffd93d"/>
           <stop offset="66%" stop-color="#4cd964"/>
           <stop offset="100%" stop-color="#4d96ff"/>
         </linearGradient>
       </defs>
-      <circle cx="50" cy="52" r="40" fill="url(#rb)" stroke="#fff" stroke-width="5.5"/>
+      <circle cx="50" cy="52" r="40" fill="url(#${rbId})" stroke="#fff" stroke-width="5.5"/>
       <path d="M50 14 L57 31 L75 31 L60 42 L65 59 L50 49 L35 59 L40 42 L25 31 L43 31 Z" fill="#fff" opacity="0.92"/>
       <circle cx="38" cy="57" r="5" fill="#3a243b"/><circle cx="62" cy="57" r="5" fill="#3a243b"/>
       <circle cx="36.3" cy="55.2" r="1.8" fill="#fff"/><circle cx="60.3" cy="55.2" r="1.8" fill="#fff"/>
@@ -3384,16 +3551,17 @@ function getChibiSVG(level, special = null, isMascot = false) {
         ${face}
         <polygon points="45,59 55,59 50,64" fill="#5d4037"/>
       </svg>`;
-    case 8:
+    case 8: {
+      const gmId = 'goldMane_' + uid;
       return `<svg viewBox="0 0 100 100">
         <defs>
-          <radialGradient id="goldMane" cx="50%" cy="50%" r="55%">
+          <radialGradient id="${gmId}" cx="50%" cy="50%" r="55%">
             <stop offset="0%" stop-color="#fff176"/>
             <stop offset="65%" stop-color="#ffca28"/>
             <stop offset="100%" stop-color="#d49400"/>
           </radialGradient>
         </defs>
-        <circle cx="50" cy="60" r="39" fill="url(#goldMane)" stroke="#b8860b" stroke-width="4" stroke-dasharray="11 3.5"/>
+        <circle cx="50" cy="60" r="39" fill="url(#${gmId})" stroke="#b8860b" stroke-width="4" stroke-dasharray="11 3.5"/>
         <circle cx="50" cy="60" r="35" fill="#ffd54f" stroke="#c78c00" stroke-width="2.5"/>
         <polygon points="24,30 33,8 44,21 50,5 56,21 67,8 76,30" fill="#ffeb3b" stroke="#b8860b" stroke-width="3.5" stroke-linejoin="round"/>
         <circle cx="50" cy="18" r="3.4" fill="#ff4081" stroke="#fff" stroke-width="1"/>
@@ -3405,23 +3573,26 @@ function getChibiSVG(level, special = null, isMascot = false) {
         ${face}
         <polygon points="45,59 55,59 50,64" fill="#8d5524"/>
       </svg>`;
-    case 9:
+    }
+    case 9: {
+      const fwId = 'fireWing_' + uid;
       return `<svg viewBox="0 0 100 100">
         <defs>
-          <linearGradient id="fireWing" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="${fwId}" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stop-color="#ffeb3b"/>
             <stop offset="50%" stop-color="#ff7043"/>
             <stop offset="100%" stop-color="#d84315"/>
           </linearGradient>
         </defs>
-        <path d="M22 60 Q4 44 10 28 Q20 36 25 46 Q10 52 14 70 Q22 72 28 66 Z" fill="url(#fireWing)" stroke="#bf360c" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M78 60 Q96 44 90 28 Q80 36 75 46 Q90 52 86 70 Q78 72 72 66 Z" fill="url(#fireWing)" stroke="#bf360c" stroke-width="3.2" stroke-linejoin="round"/>
-        <path d="M36 30 Q36 12 46 22 Q50 4 56 22 Q66 12 64 30 Z" fill="url(#fireWing)" stroke="#bf360c" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M22 60 Q4 44 10 28 Q20 36 25 46 Q10 52 14 70 Q22 72 28 66 Z" fill="url(#${fwId})" stroke="#bf360c" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M78 60 Q96 44 90 28 Q80 36 75 46 Q90 52 86 70 Q78 72 72 66 Z" fill="url(#${fwId})" stroke="#bf360c" stroke-width="3.2" stroke-linejoin="round"/>
+        <path d="M36 30 Q36 12 46 22 Q50 4 56 22 Q66 12 64 30 Z" fill="url(#${fwId})" stroke="#bf360c" stroke-width="3.2" stroke-linejoin="round"/>
         <circle cx="50" cy="58" r="31" fill="#ffe0b2" stroke="#d84315" stroke-width="4"/>
         <path d="M34 36 Q50 28 66 36" fill="none" stroke="#ff7043" stroke-width="3.5" stroke-linecap="round"/>
         ${face}
         <polygon points="44,58 56,58 50,66" fill="#ff6d00" stroke="#bf360c" stroke-width="1.8" stroke-linejoin="round"/>
       </svg>`;
+    }
   }
 }
 
@@ -3441,8 +3612,8 @@ function initAudio() {
 }
 
 function playTone(freq, dur = 0.1, type = 'sine', vol = 0.14, slideTo = null) {
+  if (progressData.settings.music || progressData.settings.sfx) initAudio();
   if (!progressData.settings.sfx) return;
-  initAudio();
   if (!audioCtx) return;
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
@@ -3460,7 +3631,7 @@ let bgmIdx = 0;
 function startBGM() {
   if (bgmTimer || !progressData.settings.music) return;
   bgmTimer = setInterval(() => {
-    if (!progressData.settings.music || !audioCtx || audioCtx.state !== 'running') return;
+    if (document.hidden || !progressData.settings.music || !audioCtx || audioCtx.state !== 'running') return;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
     osc.type = 'sine';
@@ -3793,6 +3964,7 @@ function loadProgress() {
     boosters: Object.assign({ hammer: 0, shuffle: 0, rainbow: 0, plus3: 0 }, raw.boosters || {}),
     lastPickedBoosters: Array.isArray(raw.lastPickedBoosters) ? raw.lastPickedBoosters.slice(0, 2) : [],
     activeSession: raw.activeSession && typeof raw.activeSession === 'object' ? raw.activeSession : null,
+    endlessSession: raw.endlessSession && typeof raw.endlessSession === 'object' ? raw.endlessSession : null,
     achievements: raw.achievements && typeof raw.achievements === 'object' ? raw.achievements : {},
     codex: Array.isArray(raw.codex) ? raw.codex : [],
     codexRewarded: !!raw.codexRewarded,
@@ -3807,6 +3979,7 @@ function loadProgress() {
 let progressData = loadProgress();
 
 function getMaxEvoCap() {
+  if (typeof isEndlessMode !== 'undefined' && isEndlessMode) return 9;
   const passed51 = progressData.unlocked > 51 || (progressData.stars[51] || 0) >= 1;
   const passed81 = progressData.unlocked > 81 || (progressData.stars[81] || 0) >= 1;
   if (passed81) return 9;
@@ -3849,11 +4022,20 @@ function syncEndlessBestIfNeeded() {
 }
 
 function saveActiveSession() {
+  if (!document.getElementById('gameScreen').classList.contains('active') || isGameOver) return;
   if (isEndlessMode) {
     syncEndlessBestIfNeeded();
+    progressData.endlessSession = {
+      score,
+      movesLeft,
+      endlessTier6Bonuses,
+      endlessTier9Bonuses,
+      pickedBoosters: [...pickedBoosters],
+      board: board.map(row => row.map(t => ({ l: t.level, sp: t.special, lk: t.locked ? 1 : 0, ic: t.ice })))
+    };
+    saveProgress(true);
     return;
   }
-  if (!document.getElementById('gameScreen').classList.contains('active') || isGameOver) return;
   progressData.activeSession = {
     lv: currentLevel,
     score,
@@ -3874,11 +4056,33 @@ function clearActiveSession() {
   }
 }
 
+function clearEndlessSession() {
+  if (progressData.endlessSession) {
+    progressData.endlessSession = null;
+    saveProgress(true);
+  }
+}
+
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') {
     saveActiveSession();
     saveProgress(true);
+    if (audioCtx && audioCtx.state === 'running') {
+      audioCtx.suspend().catch(() => {});
+    }
+  } else {
+    if (audioCtx && audioCtx.state === 'suspended' && (progressData.settings.music || progressData.settings.sfx)) {
+      audioCtx.resume().catch(() => {});
+    }
+    if (progressData.settings.music && audioCtx) startBGM();
   }
+});
+['pointerdown', 'keydown'].forEach(ev => {
+  document.addEventListener(ev, () => {
+    if (progressData.settings.music && (!audioCtx || audioCtx.state !== 'running' || !bgmTimer)) {
+      initAudio();
+    }
+  }, { passive: true });
 });
 window.addEventListener('pagehide', () => { saveActiveSession(); saveProgress(true); });
 window.addEventListener('beforeunload', () => { saveActiveSession(); saveProgress(true); });
@@ -3941,6 +4145,7 @@ function generateRecoveryCode() {
     ? progressData.daily.quests.map(q => [DAILY_POOL.findIndex(p => p.id === q.id), q.progress || 0, q.claimed ? 1 : 0])
     : [];
 
+  const st = progressData.stats || {};
   const payload = {
     v: 1,
     n: getDisplayName(),
@@ -3960,7 +4165,12 @@ function generateRecoveryCode() {
     x: xMask,
     xr: progressData.codexRewarded ? 1 : 0,
     d: [progressData.daily.date || '', dq],
-    l: [progressData.login.streak || 0, progressData.login.lastClaimDate || '']
+    l: [progressData.login.streak || 0, progressData.login.lastClaimDate || ''],
+    st: [
+      st.merges || 0, st.ices || 0, st.winStreak || 0, st.maxChain || 0,
+      st.maxCombo || 0, st.lions || 0, st.goldlions || 0, st.phoenixes || 0
+    ],
+    ts: progressData.tutorialSeen ? 1 : 0
   };
 
   const json = JSON.stringify(payload);
@@ -3999,10 +4209,11 @@ function fallbackCopy(text) {
 }
 
 function openImportCodeModal() {
-  closeModal('settingsModal', true);
-  document.getElementById('importCodeInput').value = '';
-  document.getElementById('importCodeErr').textContent = '';
-  openModal('importCodeModal');
+  navigateModal('settingsModal', () => {
+    document.getElementById('importCodeInput').value = '';
+    document.getElementById('importCodeErr').textContent = '';
+    openModal('importCodeModal');
+  });
 }
 
 function applyRecoveryCode() {
@@ -4093,14 +4304,36 @@ function applyRecoveryCode() {
     const quests = payload.d[1]
       .filter(item => Array.isArray(item) && DAILY_POOL[item[0]])
       .map(item => ({ ...DAILY_POOL[item[0]], progress: Number(item[1]) || 0, claimed: !!item[2] }));
-    if (quests.length) progressData.daily = { date: String(payload.d[0] || ''), quests };
+    progressData.daily = quests.length ? { date: String(payload.d[0] || ''), quests } : { date: '', quests: [] };
+  } else {
+    progressData.daily = { date: '', quests: [] };
   }
 
   if (Array.isArray(payload.l) && payload.l.length === 2) {
     progressData.login = { streak: Number(payload.l[0]) || 0, lastClaimDate: String(payload.l[1] || '') };
+  } else {
+    progressData.login = { streak: 0, lastClaimDate: '' };
   }
 
+  if (Array.isArray(payload.st)) {
+    const nStat = (i) => Math.max(0, Math.floor(Number(payload.st[i]) || 0));
+    progressData.stats = {
+      merges: nStat(0), ices: nStat(1), winStreak: nStat(2), maxChain: nStat(3),
+      maxCombo: nStat(4), lions: nStat(5), goldlions: nStat(6), phoenixes: nStat(7)
+    };
+  } else {
+    progressData.stats = { merges: 0, ices: 0, winStreak: 0, maxChain: 0, maxCombo: 0, lions: 0, goldlions: 0, phoenixes: 0 };
+  }
+  progressData.tutorialSeen = typeof payload.ts !== 'undefined'
+    ? !!payload.ts
+    : (progressData.unlocked > 1 || Object.keys(newStars).length > 0);
+  progressData.lastPickedBoosters = (progressData.lastPickedBoosters || []).filter(id => (progressData.boosters[id] || 0) > 0).slice(0, 2);
+
+  currentLevel = Math.min(progressData.unlocked, LEVELS.length);
   progressData.activeSession = null;
+  progressData.endlessSession = null;
+  modalReturnStack = [];
+  normalizeDailyQuests();
   saveProgress();
   isGameOver = false;
   isPaused = false;
@@ -4125,6 +4358,7 @@ function applyPerfClass() {
 
 function syncLegacyProgress() {
   let changed = false;
+  if (normalizeDailyQuests()) changed = true;
   let maxPassed = Math.max(0, progressData.unlocked - 1);
   let estimatedHighScore = progressData.highScore;
 
@@ -4214,8 +4448,36 @@ function regenHearts() {
   }
 }
 
+function normalizeDailyQuests() {
+  if (!progressData.daily || !Array.isArray(progressData.daily.quests)) return false;
+  let changed = false;
+  const cleaned = [];
+  for (const q of progressData.daily.quests) {
+    if (!q || typeof q !== 'object') { changed = true; continue; }
+    const canonical = DAILY_POOL.find(p => p.id === q.id) || DAILY_POOL.find(p => p.type === q.type);
+    if (!canonical) { changed = true; continue; }
+    const prog = Math.max(0, Math.min(canonical.target, Number(q.progress) || 0));
+    const claimed = !!q.claimed;
+    if (
+      q.id !== canonical.id ||
+      q.text !== canonical.text ||
+      q.type !== canonical.type ||
+      q.target !== canonical.target ||
+      q.reward !== canonical.reward ||
+      q.progress !== prog ||
+      q.claimed !== claimed
+    ) {
+      changed = true;
+    }
+    cleaned.push({ ...canonical, progress: prog, claimed });
+  }
+  if (changed) progressData.daily.quests = cleaned;
+  return changed;
+}
+
 function ensureDailyQuests() {
   const today = getTodayStr();
+  const normalized = normalizeDailyQuests();
   if (progressData.daily.date !== today || !progressData.daily.quests.length) {
     const cap = getMaxEvoCap();
     const pool = DAILY_POOL.filter(q => !q.minCap || cap >= q.minCap);
@@ -4224,6 +4486,8 @@ function ensureDailyQuests() {
       date: today,
       quests: pool.slice(0, 3).map(q => ({ ...q, progress: 0, claimed: false }))
     };
+    saveProgress(true);
+  } else if (normalized) {
     saveProgress(true);
   }
 }
@@ -4342,6 +4606,8 @@ let pickedBoosters = [];
 let activeBoosterMode = null;
 let preLoseWinStreak = 0;
 let lastRenderedHomeDate = '';
+let modalReturnStack = [];
+let timedEarlyNotified = false;
 
 const gridEl = document.getElementById('grid');
 const lineCanvas = document.getElementById('lineCanvas');
@@ -4381,6 +4647,7 @@ function renderBgDecor(worldId) {
 function goHome() {
   saveActiveSession();
   isPaused = true;
+  modalReturnStack = [];
   document.getElementById('gameScreen').classList.remove('active');
   document.getElementById('homeScreen').classList.add('active');
   applyWorldTheme(1);
@@ -4424,9 +4691,10 @@ function updateHomeUI() {
   const infLbl = document.getElementById('btnInfinityLabel');
   if (infBtn && infLbl) {
     const unlockedInf = isEndlessUnlocked();
+    const hasEndlessSaved = unlockedInf && !!(progressData.endlessSession && Array.isArray(progressData.endlessSession.board));
     infBtn.classList.toggle('is-disabled', !unlockedInf);
     infLbl.innerHTML = unlockedInf
-      ? 'Endless Mode'
+      ? (hasEndlessSaved ? 'Continue Endless' : 'Endless Mode')
       : `${typeof uiIcoSpan === 'function' ? uiIcoSpan('lock', 13, 'margin-right:5px;vertical-align:-2px;') : ''}Endless · Clear Lv. 50`;
   }
   document.getElementById('homeCoins').textContent = progressData.coins.toLocaleString('en-US');
@@ -4434,11 +4702,17 @@ function updateHomeUI() {
   updateHomeHeartsOnly();
 
   const nextLv = Math.min(progressData.unlocked, LEVELS.length);
-  const hasSaved = progressData.activeSession && progressData.activeSession.lv === nextLv;
+  const savedSess = progressData.activeSession &&
+    progressData.activeSession.lv >= 1 &&
+    progressData.activeSession.lv <= LEVELS.length &&
+    Array.isArray(progressData.activeSession.board)
+    ? progressData.activeSession
+    : null;
+  const playTargetLv = savedSess ? savedSess.lv : nextLv;
   const playBtn = document.getElementById('btnHomePlay');
   if (playBtn) {
     const playIcon = typeof uiIcoSpan === 'function' ? uiIcoSpan('play', 18) : '▶';
-    playBtn.innerHTML = `${playIcon} ${hasSaved ? `CONTINUE LEVEL ${nextLv}` : `PLAY LEVEL ${nextLv}`}`;
+    playBtn.innerHTML = `${playIcon} ${savedSess ? `CONTINUE LEVEL ${playTargetLv}` : `PLAY LEVEL ${playTargetLv}`}`;
   }
 
   const hasClaimable = progressData.daily.quests.some(q => !q.claimed && q.progress >= q.target);
@@ -4494,6 +4768,11 @@ function openInfinityMode() {
     return;
   }
   SFX.click();
+  if (progressData.endlessSession && Array.isArray(progressData.endlessSession.board)) {
+    showGameScreen();
+    resumeEndlessSession(progressData.endlessSession);
+    return;
+  }
   openPreLevel(0);
 }
 
@@ -4529,7 +4808,7 @@ function formatGoalText(cfg) {
   if (cfg.goal.type === 'score') return `🏆 Score ${cfg.goal.target.toLocaleString('en-US')} points in ${cfg.moves} moves`;
   if (cfg.goal.type === 'timed') return `⏱️ Score ${cfg.goal.target.toLocaleString('en-US')} points in 60 seconds`;
   if (cfg.goal.type === 'collect') return `🐾 Create ${cfg.goal.target} ${CHARS[cfg.goal.level].name} in ${cfg.moves} moves`;
-  if (cfg.goal.type === 'collect2') return `🐾 Create ${cfg.goal.t1} ${CHARS[cfg.goal.l1].name} & ${cfg.goal.t2} ${CHARS[cfg.goal.l2].name}`;
+  if (cfg.goal.type === 'collect2') return `🐾 Create ${cfg.goal.t1} ${CHARS[cfg.goal.l1].name} & ${cfg.goal.t2} ${CHARS[cfg.goal.l2].name} in ${cfg.moves} moves`;
   if (cfg.goal.type === 'ice') return `❄️ Break ${cfg.goal.target} Ice tiles in ${cfg.moves} moves`;
   return '';
 }
@@ -4773,47 +5052,56 @@ function ensurePlayableBoard(showNotice = true) {
     if (hasValidMove(false) && (!needIceCheck || hasValidMove(true))) break;
   }
 
-  // Nếu băng vẫn bị cô lập sau khi xáo, đồng bộ 2 ô thường nối liền với 1 ô băng thành cùng loại với ô băng đó
+  // Nếu băng vẫn bị cô lập sau khi xáo, giải cứu theo 3 tầng:
+  // (1) đồng bộ 2 ô thường kề ô băng, (2) đồng bộ 2 ô không khóa (kể cả ô băng khác) kề ô băng,
+  // (3) trường hợp ô băng bị bao vây kín bởi ô khóa: mở tối thiểu 1–2 ô khóa kề để tạo chuỗi 3 qua ô băng.
   if (needIceCheck && !hasValidMove(true)) {
-    for (let r = 0; r < SIZE; r++) {
-      for (let c = 0; c < SIZE; c++) {
-        if (board[r][c] && board[r][c].ice > 0 && !board[r][c].locked) {
-          const lv = board[r][c].level;
-          const neighbors = [];
-          for (let dr = -1; dr <= 1; dr++) {
-            for (let dc = -1; dc <= 1; dc++) {
-              if (dr === 0 && dc === 0) continue;
-              const nr = r + dr, nc = c + dc;
-              if (nr >= 0 && nr < SIZE && nc >= 0 && nc < SIZE && !board[nr][nc].locked && board[nr][nc].ice === 0) {
-                neighbors.push([nr, nc]);
-              }
-            }
-          }
-          if (neighbors.length >= 2) {
-            board[neighbors[0][0]][neighbors[0][1]].level = lv;
-            board[neighbors[1][0]][neighbors[1][1]].level = lv;
-            break;
-          } else if (neighbors.length === 1) {
-            const [n1r, n1c] = neighbors[0];
-            let found2 = null;
-            for (let dr = -1; dr <= 1 && !found2; dr++) {
-              for (let dc = -1; dc <= 1 && !found2; dc++) {
+    const findIcePath = (allowIceNeighbors, allowUnlock) => {
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          const t0 = board[r][c];
+          if (!t0 || t0.ice <= 0 || t0.locked) continue;
+          const adj = (rr, cc, excl) => {
+            const out = [];
+            for (let dr = -1; dr <= 1; dr++) {
+              for (let dc = -1; dc <= 1; dc++) {
                 if (dr === 0 && dc === 0) continue;
-                const r2 = n1r + dr, c2 = n1c + dc;
-                if (r2 >= 0 && r2 < SIZE && c2 >= 0 && c2 < SIZE && !(r2 === r && c2 === c) && !board[r2][c2].locked && board[r2][c2].ice === 0) {
-                  found2 = [r2, c2];
-                }
+                const nr = rr + dr, nc = cc + dc;
+                if (nr < 0 || nr >= SIZE || nc < 0 || nc >= SIZE) continue;
+                if (excl.some(([er, ec]) => er === nr && ec === nc)) continue;
+                const nt = board[nr][nc];
+                if (!nt) continue;
+                if (!allowUnlock && nt.locked) continue;
+                if (!allowIceNeighbors && nt.ice > 0) continue;
+                out.push([nr, nc]);
               }
             }
-            if (found2) {
-              board[n1r][n1c].level = lv;
-              board[found2[0]][found2[1]].level = lv;
-              break;
+            return out;
+          };
+          const n1List = adj(r, c, [[r, c]]);
+          if (n1List.length >= 2) {
+            return [[r, c], n1List[0], n1List[1]];
+          }
+          for (const n1 of n1List) {
+            const n2List = adj(n1[0], n1[1], [[r, c], n1]);
+            if (n2List.length >= 1) {
+              return [[r, c], n1, n2List[0]];
             }
           }
         }
       }
-      if (hasValidMove(true)) break;
+      return null;
+    };
+
+    const iceTriple = findIcePath(false, false)
+      || findIcePath(true, false)
+      || findIcePath(true, true);
+    if (iceTriple) {
+      const lv = board[iceTriple[0][0]][iceTriple[0][1]].level;
+      iceTriple.forEach(([tr, tc]) => {
+        board[tr][tc].locked = false;
+        board[tr][tc].level = lv;
+      });
     }
   }
 
@@ -4861,6 +5149,8 @@ function resumeSavedSession(sess) {
   chain = [];
   chainType = null;
   activeBoosterMode = null;
+  modalReturnStack = [];
+  timedEarlyNotified = false;
 
   document.getElementById('boardFrame').classList.remove('board-locked');
   document.getElementById('iceHintBanner').classList.toggle('show', ICE_HINT_LEVELS.includes(currentLevel));
@@ -4877,13 +5167,53 @@ function resumeSavedSession(sess) {
   showToast('▶️', `Resuming Level ${currentLevel}!`);
 }
 
+function resumeEndlessSession(sess) {
+  isEndlessMode = true;
+  isTimedLevel = false;
+  modalReturnStack = [];
+  endlessTier6Bonuses = Number(sess.endlessTier6Bonuses) || 0;
+  endlessTier9Bonuses = Number(sess.endlessTier9Bonuses) || 0;
+  applyWorldTheme(71);
+
+  score = Number(sess.score) || 0;
+  movesLeft = Math.max(1, Number(sess.movesLeft) || 1);
+  timeRemainingMs = 0;
+  goalCount = 0;
+  goalCount2 = 0;
+  pickedBoosters = Array.isArray(sess.pickedBoosters) ? [...sess.pickedBoosters] : [];
+  combo = 0;
+  comboTime = 0;
+  isPaused = false;
+  isGameOver = false;
+  isDragging = false;
+  chain = [];
+  chainType = null;
+  activeBoosterMode = null;
+
+  document.getElementById('boardFrame').classList.remove('board-locked');
+  document.getElementById('iceHintBanner').classList.remove('show');
+
+  board = sess.board.map(row => row.map(t => ({
+    level: t.l, special: t.sp || null, locked: !!t.lk, ice: t.ic || 0, anim: ''
+  })));
+
+  updateComboUI();
+  renderInGameBoosters();
+  renderBoard(true);
+  updateHUD();
+  resizeCanvases();
+  showToast('▶️', 'Resuming Endless Mode!');
+}
+
 function startEndless() {
   isEndlessMode = true;
   isTimedLevel = false;
+  modalReturnStack = [];
   endlessTier6Bonuses = 0;
   endlessTier9Bonuses = 0;
   applyWorldTheme(71);
   updateDailyProgress('plays', 1);
+  clearEndlessSession();
 
   score = 0;
   movesLeft = 30;
@@ -4916,6 +5246,7 @@ function startEndless() {
   renderBoard(true);
   updateHUD();
   resizeCanvases();
+  saveActiveSession();
 }
 
 function startLevel(lvNum) {
@@ -4941,14 +5272,8 @@ function startLevel(lvNum) {
   chain = [];
   chainType = null;
   activeBoosterMode = null;
-
-  // Màn tính giờ: nếu mang theo booster +3 Lượt thì tự động áp dụng +15 giây ngay khi vào màn
-  if (isTimedLevel && pickedBoosters.includes('plus3') && (progressData.boosters.plus3 || 0) > 0) {
-    progressData.boosters.plus3--;
-    timeRemainingMs += 15000;
-    saveProgress(true);
-    setTimeout(() => showToast('⏱️', '+15 seconds applied automatically!'), 350);
-  }
+  modalReturnStack = [];
+  timedEarlyNotified = false;
 
   document.getElementById('boardFrame').classList.remove('board-locked');
   document.getElementById('iceHintBanner').classList.toggle('show', ICE_HINT_LEVELS.includes(lvNum));
@@ -5322,6 +5647,16 @@ boardFrame.addEventListener('pointerdown', (e) => {
       SFX.bomb();
       applyGravity(cfg.maxSpawn, cfg);
     } else if (activeBoosterMode === 'rainbow') {
+      if (board[r][c].special === 'rainbow') {
+        SFX.locked();
+        showToast('🌈', 'This tile is already a Rainbow!');
+        return;
+      }
+      if (board[r][c].special === 'bomb') {
+        SFX.locked();
+        showToast('⚠️', 'Cannot replace a Bomb tile with Rainbow!');
+        return;
+      }
       progressData.boosters.rainbow--;
       saveProgress();
       board[r][c].special = 'rainbow';
@@ -5612,26 +5947,26 @@ function executeMerge() {
 
   let spawnedSpecial = null;
   if (len >= 6) spawnedSpecial = 'bomb';
-  else if (len === 5) {
-    spawnedSpecial = 'rainbow';
-    updateDailyProgress('rainbows', 1);
-  }
+  else if (len === 5) spawnedSpecial = 'rainbow';
 
   const targetTile = board[mergePos.r][mergePos.c];
   let createdTile = false;
+  let remainingTargetIce = 0;
   if (targetTile && targetTile.ice > 1) {
-    targetTile.ice -= 1;
-  } else {
-    if (targetTile && targetTile.ice === 1) {
-      targetTile.ice = 0;
-      progressData.stats.ices++;
-      updateDailyProgress('ices', 1);
-      if (cfg.goal.type === 'ice') goalCount++;
-    }
-    const newTile = createTile(newLv, spawnedSpecial);
-    newTile.anim = 'merge';
-    board[mergePos.r][mergePos.c] = newTile;
-    createdTile = true;
+    remainingTargetIce = targetTile.ice - 1;
+    spawnParticlesAtCell(mergePos.r, mergePos.c, 6, '#80d8ff');
+  } else if (targetTile && targetTile.ice === 1) {
+    progressData.stats.ices++;
+    updateDailyProgress('ices', 1);
+    if (cfg.goal.type === 'ice') goalCount++;
+  }
+  const newTile = createTile(newLv, spawnedSpecial);
+  newTile.ice = remainingTargetIce;
+  newTile.anim = 'merge';
+  board[mergePos.r][mergePos.c] = newTile;
+  createdTile = true;
+  if (spawnedSpecial === 'rainbow') {
+    updateDailyProgress('rainbows', 1);
   }
 
   // Sửa bẫy màn thu thập: chuỗi 5+ tạo Cầu Vồng/Bom VẪN tính con vật tiến hóa vào mục tiêu thu thập & Sổ Tay
@@ -5741,6 +6076,14 @@ function applyGravity(maxSpawn, cfg = null) {
   }
 }
 
+function finishTimedEarly() {
+  if (!isTimedLevel || isGameOver || isPaused) return;
+  const cfg = LEVELS[currentLevel - 1];
+  if (cfg && score >= cfg.goal.target) {
+    checkEndState(true);
+  }
+}
+
 function lockBoardOnEnd() {
   isGameOver = true;
   clearDragVisuals();
@@ -5753,6 +6096,7 @@ function checkEndState(timeUp = false) {
   if (isEndlessMode) {
     if (movesLeft <= 0) {
       lockBoardOnEnd();
+      clearEndlessSession();
       if (score > (progressData.endlessBest || 0)) progressData.endlessBest = score;
       if (score > progressData.highScore) progressData.highScore = score;
       const endlessCoins = Math.min(200, Math.floor(score / 1000));
@@ -6158,7 +6502,8 @@ const TUT_STEPS = [
 function clearTutorialHighlights() {
   document.querySelectorAll('.tut-highlight').forEach(el => el.classList.remove('tut-highlight'));
   const modal = document.getElementById('tutorialModal');
-  modal.classList.remove('pos-top', 'pos-bottom');
+  modal.classList.remove('pos-top', 'pos-bottom', 'pos-left', 'pos-right', 'tut-compact');
+  document.body.classList.remove('tut-spotlight-active', 'tut-pos-top');
   document.getElementById('tutArrowTop').style.display = 'none';
   document.getElementById('tutArrowBottom').style.display = 'none';
 }
@@ -6166,8 +6511,8 @@ function clearTutorialHighlights() {
 function openTutorial(step = 0) {
   tutStep = step;
   if (document.getElementById('gameScreen').classList.contains('active')) isPaused = true;
-  renderTutorialStep();
   openModal('tutorialModal');
+  renderTutorialStep();
 }
 
 function renderTutorialStep() {
@@ -6181,13 +6526,37 @@ function renderTutorialStep() {
   if (inGame && s.targetId) {
     const targetEl = document.getElementById(s.targetId);
     if (targetEl) targetEl.classList.add('tut-highlight');
+    document.body.classList.add('tut-spotlight-active');
     const modal = document.getElementById('tutorialModal');
-    if (s.pos === 'top') {
+    const isLandscape = window.innerHeight <= 500 && window.innerWidth >= 600;
+    if (isLandscape) {
+      if (s.targetId === 'boardFrame') {
+        modal.classList.add('pos-left');
+      } else {
+        modal.classList.add('pos-right');
+      }
+    } else if (s.pos === 'top') {
       modal.classList.add('pos-top');
+      document.body.classList.add('tut-pos-top');
       document.getElementById('tutArrowBottom').style.display = 'flex';
     } else if (s.pos === 'bottom') {
       modal.classList.add('pos-bottom');
       document.getElementById('tutArrowTop').style.display = 'flex';
+    }
+
+    // Prevent tutorial card from overlapping the highlighted board or HUD on short viewports
+    if (!isLandscape && targetEl) {
+      const card = modal.querySelector('.modal');
+      if (card) {
+        const tRect = targetEl.getBoundingClientRect();
+        const cRect = card.getBoundingClientRect();
+        const overlaps = s.pos === 'top'
+          ? (cRect.bottom > tRect.top - 6)
+          : (cRect.top < tRect.bottom + 6);
+        if (overlaps) {
+          modal.classList.add('tut-compact');
+        }
+      }
     }
   }
 
@@ -6221,6 +6590,12 @@ function closeTutorial() {
 /* =========================================
    14. MODALS: MAP, DAILY, CODEX, ACH, SETTINGS, RESULT
    ========================================= */
+function navigateModal(fromId, openFn) {
+  if (fromId) modalReturnStack.push(fromId);
+  closeModal(fromId, true);
+  if (typeof openFn === 'function') openFn();
+}
+
 function openModal(id) {
   const el = document.getElementById(id);
   if (!el) return;
@@ -6234,6 +6609,13 @@ function closeModal(id, suppressRestore = false) {
   const el = document.getElementById(id);
   if (el) el.classList.remove('open');
   if (suppressRestore) return;
+  if (modalReturnStack.length > 0) {
+    const prevId = modalReturnStack.pop();
+    if (prevId === 'settingsModal') openSettings();
+    else if (prevId === 'profileModal') openProfile();
+    else openModal(prevId);
+    return;
+  }
   const inGame = document.getElementById('gameScreen')?.classList.contains('active');
   if (!inGame) return;
   const anyOpen = document.querySelectorAll('.modal-backdrop.open').length > 0;
@@ -6350,7 +6732,16 @@ function openMap() {
         `<div class="map-stars">${unlocked ? ('⭐'.repeat(st) + '☆'.repeat(3 - st)) : '🔒'}</div>`;
 
       if (unlocked) {
-        btn.onclick = () => { SFX.click(); closeModal('mapModal', true); openPreLevel(lv.id); };
+        btn.onclick = () => {
+          SFX.click();
+          closeModal('mapModal', true);
+          if (progressData.activeSession && progressData.activeSession.lv === lv.id && Array.isArray(progressData.activeSession.board)) {
+            showGameScreen();
+            resumeSavedSession(progressData.activeSession);
+          } else {
+            openPreLevel(lv.id);
+          }
+        };
       } else {
         btn.onclick = () => {
           SFX.locked();
@@ -6479,7 +6870,7 @@ function togglePerfMode() {
   SFX.click();
   applyPerfClass();
   const worldId = document.getElementById('gameScreen').classList.contains('active')
-    ? Math.ceil(currentLevel / 10)
+    ? (isEndlessMode ? 8 : Math.ceil(currentLevel / 10))
     : 1;
   renderBgDecor(worldId);
   openSettings();
@@ -6489,8 +6880,10 @@ function togglePause() {
   if (isGameOver) return;
   const pauseEl = document.getElementById('pauseModal');
   if (pauseEl && pauseEl.classList.contains('open')) {
+    modalReturnStack = [];
     closeModal('pauseModal');
   } else {
+    modalReturnStack = [];
     openModal('pauseModal');
   }
 }
@@ -6502,9 +6895,15 @@ document.getElementById('btnHomePlay').onclick = () => {
   initAudio();
   SFX.click();
   const nextLv = Math.min(progressData.unlocked, LEVELS.length);
-  if (progressData.activeSession && progressData.activeSession.lv === nextLv) {
+  const savedSess = progressData.activeSession &&
+    progressData.activeSession.lv >= 1 &&
+    progressData.activeSession.lv <= LEVELS.length &&
+    Array.isArray(progressData.activeSession.board)
+    ? progressData.activeSession
+    : null;
+  if (savedSess) {
     showGameScreen();
-    resumeSavedSession(progressData.activeSession);
+    resumeSavedSession(savedSess);
   } else {
     openPreLevel(nextLv);
   }
@@ -6540,7 +6939,12 @@ function resizeCanvases() {
   fxCanvas.width = window.innerWidth;
   fxCanvas.height = window.innerHeight;
 }
-window.addEventListener('resize', resizeCanvases);
+window.addEventListener('resize', () => {
+  resizeCanvases();
+  if (document.getElementById('tutorialModal')?.classList.contains('open')) {
+    renderTutorialStep();
+  }
+});
 
 // Boot
 applyPerfClass();
@@ -6591,7 +6995,10 @@ const UI_ICO = {
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8L12 3.5l9 7.3"/><path d="M5.5 9.5V19a1.5 1.5 0 001.5 1.5h10a1.5 1.5 0 001.5-1.5V9.5"/></svg>',
   next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="#ffb703"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/></svg>',
-  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>'
+  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="#ff7043" stroke="#d84315" stroke-width="1.6" stroke-linejoin="round"><path d="M12.5 2.8c.4 3.4-2.4 5.2-2.4 7.7 0 1.4 1 2.5 2.4 2.5 1.8 0 2.9-1.5 2.7-3.4 2.4 1.6 3.8 4.2 3.8 6.8a7 7 0 01-14 0c0-4.4 3.2-7.8 7.5-13.6z"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="#ffb703" stroke="#c26a00" stroke-width="1.6" stroke-linejoin="round"><path d="M13 2.5L4.8 13.5H11l-1 8L19.2 10.5H13l0-8z"/></svg>',
+  link: '<svg viewBox="0 0 24 24" fill="none" stroke="#268de0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.2 4.2 0 006 0l2.8-2.8a4.2 4.2 0 00-6-6L11.2 6.8"/><path d="M14 10a4.2 4.2 0 00-6 0L5.2 12.8a4.2 4.2 0 006 6l1.6-1.6"/></svg>'
 };
 
 function uiIcoSpan(key, px = 16, extraStyle = '') {
@@ -6641,6 +7048,7 @@ function formatInlineIcons(text, px = 14) {
 /* Crisp SVG Toasts */
 showToast = function(icon, msg) {
   const box = document.getElementById('toastBox');
+  while (box.children.length >= 2) box.firstChild.remove();
   const item = document.createElement('div');
   item.className = 'toast-item';
   const mapped = EMOJI_TO_ICO[icon];
@@ -6749,8 +7157,9 @@ renderInGameBoosters = function() {
     const b = BOOSTERS_INFO[id];
     const count = progressData.boosters[id] || 0;
     const btn = document.createElement('button');
+    const dispName = (id === 'plus3' && isTimedLevel) ? '+15s' : b.name;
     btn.className = 'chibi-btn booster-btn' + (activeBoosterMode === id ? ' active-mode' : '') + (count <= 0 ? ' is-disabled' : '');
-    btn.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;">${getBoosterIco(id, 16)} ${b.name}</span><span class="booster-count">${count}</span>`;
+    btn.innerHTML = `<span style="display:inline-flex;align-items:center;gap:6px;">${getBoosterIco(id, 16)} ${dispName}</span><span class="booster-count">${count}</span>`;
     btn.onclick = () => { SFX.click(); useBoosterClick(id); };
     bar.appendChild(btn);
   });
@@ -6763,9 +7172,12 @@ updateHUD = function() {
   _origUpdateHUD();
   const gIcon = document.getElementById('goalIcon');
   const lvBadge = document.getElementById('levelBadge');
+  const finishBtn = document.getElementById('btnTimedFinish');
   if (isEndlessMode) {
     if (lvBadge) lvBadge.innerHTML = `${uiIcoSpan('infinity', 15, 'color:#fff;')} Endless`;
     if (gIcon) { gIcon.style.color = '#8656eb'; gIcon.innerHTML = UI_ICO.infinity; }
+    if (finishBtn) finishBtn.style.display = 'none';
+    document.getElementById('comboBarWrap')?.classList.remove('has-timed-finish');
     return;
   }
   if (gIcon) gIcon.style.color = '';
@@ -6778,6 +7190,23 @@ updateHUD = function() {
   else if (cfg.goal.type === 'timed') gIcon.innerHTML = UI_ICO.clock;
   else if (cfg.goal.type === 'collect2') gIcon.innerHTML = UI_ICO.target;
   else if (cfg.goal.type === 'ice') gIcon.innerHTML = UI_ICO.ice;
+
+  if (finishBtn) {
+    const canFinishEarly = isTimedLevel && !isGameOver && score >= cfg.goal.target;
+    finishBtn.style.display = canFinishEarly ? 'inline-flex' : 'none';
+    const wrap = document.getElementById('comboBarWrap');
+    if (wrap) wrap.classList.toggle('has-timed-finish', canFinishEarly);
+    if (canFinishEarly) {
+      const has3Stars = score >= cfg.stars[2];
+      finishBtn.innerHTML = has3Stars
+        ? `${uiIcoSpan('check', 12, 'color:#fff;')} Finish (3★)`
+        : `${uiIcoSpan('check', 12, 'color:#fff;')} Finish Now`;
+      if (has3Stars && !timedEarlyNotified) {
+        timedEarlyNotified = true;
+        showToast('🎉', 'Goal & 3 Stars reached! Tap Finish (3★) or keep scoring!');
+      }
+    }
+  }
 };
 
 const _origUpdateComboUI = updateComboUI;
@@ -6923,7 +7352,16 @@ openMap = function() {
         `<div class="map-stars">${starsHtml}</div>`;
 
       if (unlocked) {
-        btn.onclick = () => { SFX.click(); closeModal('mapModal', true); openPreLevel(lv.id); };
+        btn.onclick = () => {
+          SFX.click();
+          closeModal('mapModal', true);
+          if (progressData.activeSession && progressData.activeSession.lv === lv.id && Array.isArray(progressData.activeSession.board)) {
+            showGameScreen();
+            resumeSavedSession(progressData.activeSession);
+          } else {
+            openPreLevel(lv.id);
+          }
+        };
       } else {
         btn.onclick = () => {
           SFX.locked();
@@ -6949,6 +7387,8 @@ openDaily = function() {
   const body = document.getElementById('dailyBody');
   body.innerHTML = '';
   progressData.daily.quests.forEach((q, idx) => {
+    const canonical = DAILY_POOL.find(p => p.id === q.id) || DAILY_POOL.find(p => p.type === q.type);
+    const labelText = canonical ? canonical.text : q.text;
     const done = q.progress >= q.target;
     const card = document.createElement('div');
     card.className = 'list-card' + (q.claimed ? ' done' : '');
@@ -6956,7 +7396,7 @@ openDaily = function() {
     card.innerHTML = `
       <div class="list-card-emblem">${uiIcoSpan(q.claimed ? 'check' : 'spark', 19, q.claimed ? 'color:var(--mint-dark);' : '')}</div>
       <div class="list-card-info">
-        <div class="list-card-title">${q.text} <span style="color:var(--primary-dark);">(${q.progress}/${q.target})</span></div>
+        <div class="list-card-title">${labelText} <span style="color:var(--primary-dark);">(${q.progress}/${q.target})</span></div>
         <div class="list-card-desc" style="display:inline-flex;align-items:center;gap:4px;">Reward: ${q.reward} ${uiIcoSpan('coin', 13)}</div>
         <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
       </div>
@@ -6990,19 +7430,33 @@ openCodex = function() {
   openModal('codexModal');
 };
 
-/* Achievements with clean trophy emblems & status pills */
+/* Achievements with clean vector SVG emblems & non-wrapping reward chips */
+const ACH_ICO_MAP = {
+  newbie: 'paw',
+  merge100: 'spark',
+  lion1: 'crown',
+  chain10: 'link',
+  stars10: 'starFill',
+  streak5: 'flame',
+  ice50: 'ice',
+  combo5: 'bolt',
+  goldlion1: 'crown',
+  phoenix1: 'flame',
+  clear100: 'trophy'
+};
 openAchievements = function() {
   const body = document.getElementById('achBody');
   body.innerHTML = '';
   ACHIEVEMENTS.forEach(a => {
     const done = !!progressData.achievements[a.id];
+    const icoKey = ACH_ICO_MAP[a.id] || 'trophy';
     const card = document.createElement('div');
     card.className = 'list-card' + (done ? ' done' : '');
     card.innerHTML = `
-      <div class="list-card-emblem">${done ? uiIcoSpan('trophy', 20) : `<span style="font-size:20px;filter:grayscale(0.6);">${a.icon}</span>`}</div>
+      <div class="list-card-emblem">${done ? uiIcoSpan('trophy', 20) : `<span style="display:inline-flex;opacity:0.65;filter:grayscale(0.65);">${uiIcoSpan(icoKey, 20)}</span>`}</div>
       <div class="list-card-info">
         <div class="list-card-title">${a.name}</div>
-        <div class="list-card-desc">${a.desc} · ${a.reward} ${uiIcoSpan('coin', 12, 'vertical-align:-2px;')}</div>
+        <div class="list-card-desc">${a.desc} · <span class="btn-price-wrap">${a.reward}${uiIcoSpan('coin', 12)}</span></div>
       </div>
       <div>${done ? `<span class="status-pill ok">${uiIcoSpan('check', 12)} Done</span>` : `<span class="status-pill pending">Locked</span>`}</div>
     `;
@@ -7063,8 +7517,8 @@ showResult = function(won, stars, moveBonus = 0, rewardText = '') {
     const cont = document.createElement('button');
     cont.className = 'chibi-btn btn-mint btn-result-hero';
     cont.innerHTML = isTimedLevel
-      ? `${uiIcoSpan('plus3', 16, 'color:#fff;')} Continue +15s (120 ${uiIcoSpan('coin', 14)})`
-      : `${uiIcoSpan('plus3', 16, 'color:#fff;')} Continue +3 Moves (120 ${uiIcoSpan('coin', 14)})`;
+      ? `${uiIcoSpan('plus3', 16, 'color:#fff;')} <span>Continue +15s</span> <span class="btn-price-wrap">(120 ${uiIcoSpan('coin', 14)})</span>`
+      : `${uiIcoSpan('plus3', 16, 'color:#fff;')} <span>Continue +3 Moves</span> <span class="btn-price-wrap">(120 ${uiIcoSpan('coin', 14)})</span>`;
     cont.onclick = () => { SFX.click(); continueWithCoins(); };
     btns.appendChild(cont);
   }
@@ -7099,17 +7553,29 @@ showResult = function(won, stars, moveBonus = 0, rewardText = '') {
 };
 
 /* Accessible Escape key dismiss + click-outside backdrop close for safe modals */
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape') return;
-  const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
-  if (!openModals.length) return;
-  const top = openModals[openModals.length - 1];
+function dismissSafeModal(top) {
+  if (!top) return;
   if (top.id === 'nameModal' && !progressData.playerName) return;
   if (top.id === 'resultModal') return;
   if (top.id === 'mapModal') closeMapModal();
   else if (top.id === 'tutorialModal') closeTutorial();
   else if (top.id === 'pauseModal') togglePause();
   else closeModal(top.id);
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const openModals = Array.from(document.querySelectorAll('.modal-backdrop.open'));
+  if (!openModals.length) return;
+  dismissSafeModal(openModals[openModals.length - 1]);
+});
+document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+  backdrop.addEventListener('click', (e) => {
+    if (e.target !== backdrop) return;
+    if (backdrop.id === 'resultModal' || backdrop.id === 'tutorialModal') return;
+    if (backdrop.id === 'nameModal' && !progressData.playerName) return;
+    SFX.click();
+    dismissSafeModal(backdrop);
+  });
 });
 
 /* Keyboard support on clickable pills */
