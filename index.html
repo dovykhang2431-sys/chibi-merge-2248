@@ -122,7 +122,7 @@
 
   /* Light performance mode */
   body.perf-light #bgDecor { display: none; }
-  body.perf-light .tile svg,
+  body.perf-light .tile > svg,
   body.perf-light .tile-eye,
   body.perf-light .progress-fill.sparkle::after,
   body.perf-light .btn-play-big::after { animation: none !important; }
@@ -150,11 +150,11 @@
     100% { transform: translate3d(-6px, -16vh, 0) rotate(360deg) scale(0.92); }
   }
 
-  /* Auto-save indicator — tucked neatly below top bar in open margin */
+  /* Auto-save indicator — tucked neatly at bottom-right away from HUD Moves & Board */
   #saveIndicator {
     position: fixed;
-    top: calc(var(--sat) + 58px);
-    right: calc(var(--sar) + 14px);
+    bottom: calc(var(--sab) + 8px);
+    right: calc(var(--sar) + 12px);
     z-index: 240;
     display: inline-flex;
     align-items: center;
@@ -171,7 +171,7 @@
     box-shadow: 0 5px 14px rgba(24, 140, 97, 0.16);
     pointer-events: none;
     opacity: 0;
-    transform: translateY(-6px) scale(0.95);
+    transform: translateY(6px) scale(0.95);
     transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
   }
   #saveIndicator.show {
@@ -416,12 +416,12 @@
     background: rgba(255, 255, 255, 0.92);
     border: 1px solid var(--hairline);
     border-radius: var(--r-pill);
-    padding: 4px 9px;
+    padding: 5px 9px;
     font-size: 12px;
     font-weight: 800;
     color: var(--ink);
     white-space: nowrap;
-    min-height: 30px;
+    min-height: 36px;
     box-shadow: 0 1px 2px rgba(56, 30, 45, 0.04);
   }
   .res-pill.player-pill {
@@ -736,9 +736,17 @@
     background: linear-gradient(180deg, #fff6d6 0%, #ffe294 100%);
     border: 2px solid #f59e0b;
     box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    cursor: pointer;
+    font-family: inherit;
+    width: 100%;
+    transition: transform 110ms var(--ease-out);
   }
+  .login-day.today:active { transform: translateY(1px) scale(0.96); }
   .login-day.today .login-day-num { color: #9c5700; }
   .login-claim-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     border: none;
     border-radius: var(--r-pill);
     padding: 3px 7px;
@@ -1025,7 +1033,7 @@
     align-items: center;
     justify-content: center;
   }
-  .goal-icon svg { width: 100%; height: 100%; }
+  .goal-icon > svg { width: 100%; height: 100%; }
   .goal-text {
     font-size: 13px;
     font-weight: 900;
@@ -1282,6 +1290,7 @@
     width: min(100%, 416px);
   }
   .board-container {
+    flex: 1;
     width: 100%;
     display: flex;
     justify-content: center;
@@ -1409,7 +1418,7 @@
     pointer-events: none;
     z-index: 1;
   }
-  .tile svg {
+  .tile > svg {
     width: 88%;
     height: 88%;
     pointer-events: none;
@@ -1431,7 +1440,7 @@
       0 8px 16px rgba(56, 30, 45, 0.22);
     z-index: 6;
   }
-  .tile.selected svg { animation: none; }
+  .tile.selected > svg { animation: none; }
 
   .tile.dragging-head {
     transform: scale(1.24) !important;
@@ -1500,6 +1509,11 @@
     font-size: 10px;
     box-shadow: 0 2px 4px rgba(34, 14, 26, 0.2);
   }
+  .badge-corner .ui-ico svg {
+    width: 1em;
+    height: 1em;
+    animation: none;
+  }
   .tile-type-tag {
     position: absolute;
     bottom: 2px;
@@ -1565,6 +1579,7 @@
     border-color: #fff;
     box-shadow: 0 0 0 3px rgba(245, 148, 22, 0.35), 0 3px 0 #c26a00;
   }
+  .booster-btn.active-mode .ui-ico { color: #fff !important; }
   .booster-count {
     background: var(--primary);
     color: #fff;
@@ -1611,7 +1626,7 @@
     border: 1.5px solid rgba(255, 255, 255, 0.8);
     transition: transform 200ms var(--ease-spring), opacity 180ms ease, box-shadow 180ms ease;
   }
-  .evo-item svg { width: 88%; height: 88%; }
+  .evo-item > svg { width: 88%; height: 88%; }
   .evo-item.active {
     opacity: 1;
     transform: scale(1.14);
@@ -2363,20 +2378,20 @@
   }
   #tutorialModal.pos-top {
     align-items: flex-start;
-    padding-top: calc(var(--sat) + 12px);
+    padding-top: calc(var(--sat) + 8px);
     background: rgba(42, 20, 34, 0.44);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
   }
   #tutorialModal.pos-bottom {
     align-items: flex-end;
-    padding-bottom: calc(var(--sab) + 14px);
+    padding-bottom: calc(var(--sab) + 12px);
     background: rgba(42, 20, 34, 0.44);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
   }
   #tutorialModal .modal {
-    padding: 16px;
+    padding: 12px 14px;
     max-width: 392px;
     overflow: visible;
   }
@@ -2384,35 +2399,48 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 26px;
+    height: 20px;
     margin: 2px 0;
   }
+  #tutArrowTop {
+    margin: 0 0 8px;
+  }
+  #tutArrowBottom {
+    margin: 6px 0 0;
+  }
   .tut-graphic-arrow svg {
-    width: 32px;
-    height: 24px;
+    width: 28px;
+    height: 20px;
     filter: drop-shadow(0 2px 6px rgba(245, 148, 22, 0.45));
     animation: arrowBob 0.9s ease-in-out infinite;
+  }
+  #tutArrowTop svg {
+    animation: arrowBobUp 0.9s ease-in-out infinite;
   }
   @keyframes arrowBob {
     0%, 100% { transform: translateY(0); }
     50%      { transform: translateY(4px); }
   }
+  @keyframes arrowBobUp {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-4px); }
+  }
   .tut-demo-box {
     background: #fdf6f8;
     border: 1.5px dashed rgba(255, 92, 138, 0.42);
-    border-radius: 18px;
-    padding: 11px 10px;
-    margin: 8px 0;
+    border-radius: 16px;
+    padding: 7px 10px;
+    margin: 6px 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    min-height: 72px;
+    gap: 7px;
+    min-height: 54px;
   }
   .tut-tile {
-    width: 46px;
-    height: 46px;
-    border-radius: 13px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2421,6 +2449,7 @@
     position: relative;
     overflow: hidden;
   }
+  .tut-tile > svg { width: 88%; height: 88%; }
   .tut-tile.glow-demo {
     box-shadow: 0 0 0 3px #ffbe0b, 0 0 14px rgba(255, 190, 11, 0.72);
   }
@@ -2478,17 +2507,20 @@
   }
   .result-reward-pill {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     background: linear-gradient(135deg, #fff9e6, #ffefc2);
     border: 1.5px solid rgba(245, 166, 35, 0.36);
     color: #9c5700;
     font-weight: 900;
-    font-size: 13px;
+    font-size: 12.5px;
+    line-height: 1.45;
     padding: 7px 14px;
-    border-radius: var(--r-pill);
+    border-radius: 18px;
     margin: 4px auto 2px;
+    max-width: 100%;
   }
   .result-reward-pill:empty { display: none; }
   #resultBtns .btn-result-hero {
@@ -2547,14 +2579,14 @@
     .screen { padding: calc(var(--sat) + 6px) 10px calc(var(--sab) + 8px); }
     #homeScreen { gap: 7px; }
     .home-top { padding: 4px 6px; }
-    .res-pill { padding: 3px 7px; font-size: 11px; min-height: 26px; }
+    .res-pill { padding: 4px 7px; font-size: 11px; min-height: 36px; }
     .game-logo { font-size: 28px; }
     .mascot-stage { margin: 2px 0 6px; }
     .mascot-halo { width: 88px; height: 88px; }
     .mascot-wrap { width: 74px; height: 74px; }
     .btn-play-big { min-height: 44px; padding: 9px 18px; font-size: 16px; margin-bottom: 6px; }
     .login-strip { padding: 7px 8px; }
-    .login-day { min-height: 54px; padding: 4px 2px; }
+    .login-day { min-height: 56px; padding: 4px 2px; }
     .menu-btn { min-height: 56px; padding: 6px 4px; gap: 3px; font-size: 11px; }
     .menu-btn .ico-badge { width: 28px; height: 28px; font-size: 15px; border-radius: 9px; }
     .menu-btn.m-infinity { min-height: 42px; padding: 7px 11px; }
@@ -2570,18 +2602,62 @@
     .goal-text { font-size: 11.5px; }
     .progress-wrap { margin-top: 5px; }
     .combo-bar-wrap { height: 28px; }
-    .board-stage { gap: 5px; }
+    .board-stage { gap: 4px; }
     .mini-mascot-box { width: 28px; height: 28px; }
     .combo-stage-tip { font-size: 10.5px; padding: 4px 10px; }
+    .ice-hint-banner { font-size: 10px; padding: 4px 9px; left: 36px; }
     .board-frame {
-      width: min(100%, 356px, calc(100dvh - 238px));
+      width: min(100%, 336px, calc(100dvh - 270px));
       padding: 7px;
       border-radius: 22px;
     }
     .grid { gap: 5px; }
     .tile { border-radius: 13px; }
+    .booster-bar { min-height: 32px; gap: 6px; }
+    .booster-btn { min-height: 34px; padding: 4px 10px; font-size: 11.5px; }
     .evo-bar { padding: 4px 6px; }
     .evo-item { width: 23px; height: 23px; border-radius: 7px; }
+  }
+
+  /* Landscape Phone Layout (e.g. 844x390): 2-column HUD+Dock left, full-height Board right */
+  @media (max-height: 500px) and (min-width: 600px) {
+    #gameScreen {
+      max-width: 820px;
+      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr auto;
+      grid-template-areas:
+        "top board"
+        "hud board"
+        "spacer board"
+        "dock board";
+      column-gap: 14px;
+      row-gap: 6px;
+      padding: calc(var(--sat) + 8px) calc(var(--sar) + 16px) calc(var(--sab) + 8px) calc(var(--sal) + 16px);
+      align-items: stretch;
+    }
+    #gameScreen.active { display: grid; }
+    #gameScreen .top-bar { grid-area: top; }
+    #gameScreen .hud { grid-area: hud; }
+    #gameScreen .game-bottom-dock { grid-area: dock; }
+    #gameScreen .board-stage {
+      grid-area: board;
+      height: 100%;
+      justify-content: center;
+      gap: 4px;
+    }
+    #gameScreen .board-stage .combo-bar-wrap {
+      width: 100%;
+      max-width: 360px;
+      height: 26px;
+    }
+    #gameScreen .board-frame {
+      width: min(100%, 348px, calc(100dvh - 52px));
+    }
+    #gameScreen .hud-row { grid-template-columns: 58px minmax(0, 1fr) 58px; }
+    #gameScreen .level-badge, #gameScreen .mini-coin { padding: 4px 8px; font-size: 11.5px; min-height: 30px; }
+    #gameScreen .icon-btn { width: 30px; height: 30px; min-height: 30px; }
+    #gameScreen .evo-bar { padding: 4px 5px; }
+    #gameScreen .evo-item { width: 21px; height: 21px; }
   }
 
   @media (max-width: 360px) {
@@ -2600,7 +2676,7 @@
       animation-iteration-count: 1 !important;
       transition-duration: 120ms !important;
     }
-    .mascot-wrap, .mascot-shadow, .tile svg, .float-bg-item { animation: none !important; }
+    .mascot-wrap, .mascot-shadow, .tile > svg, .float-bg-item { animation: none !important; }
     .modal { animation: none !important; }
   }
 
@@ -2758,7 +2834,7 @@
     <div class="combo-bar-wrap" id="comboBarWrap">
       <div class="mini-mascot-box" id="miniMascotBox"></div>
       <div class="combo-stage-tip" id="comboStageTip">Connect 3+ matching Chibi to evolve</div>
-      <div class="ice-hint-banner" id="iceHintBanner">2-layer ice: merge matching Chibi directly twice!</div>
+      <div class="ice-hint-banner" id="iceHintBanner">2-layer ice: merge matching Chibi twice!</div>
       <div class="combo-pill" id="comboPill">COMBO x1</div>
       <div class="combo-timer-bg" id="comboTimerBg">
         <div class="combo-timer-fill" id="comboTimerFill"></div>
@@ -2795,12 +2871,14 @@
   <div class="modal">
     <div class="modal-head centered">
       <h2><span class="modal-head-ico mhi-pink"><span class="ui-ico" style="font-size:17px"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="7.5" cy="8.5" r="2.2"/><circle cx="12" cy="6.5" r="2.2"/><circle cx="16.5" cy="8.5" r="2.2"/><path d="M12 11.2c-3 0-5.4 2.4-5.4 4.8 0 1.7 1.3 2.8 3 2.8 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.1 3-2.8 0-2.4-2.4-4.8-5.4-4.8z"/></svg></span></span> Name Your Player</h2>
+      <button class="modal-close-x" id="nameModalCloseX" aria-label="Close" style="display:none;" onclick="SFX.click(); closeModal('nameModal')"><span class="ui-ico" style="font-size:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button>
     </div>
     <div class="modal-body" style="text-align:center;">
       <p style="font-weight:700;color:var(--ink-muted);margin:0 0 12px;">Pick a cute name for your profile (max 12 characters):</p>
       <input type="text" id="playerNameInput" class="chibi-input" maxlength="12" placeholder="Player">
     </div>
     <div class="btn-row">
+      <button class="chibi-btn btn-secondary" id="btnCancelName" style="display:none;" onclick="SFX.click(); closeModal('nameModal')">Cancel</button>
       <button class="chibi-btn btn-primary" onclick="SFX.click(); confirmPlayerName()"><span class="ui-ico" style="font-size:16px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span> Save Name</button>
     </div>
   </div>
@@ -2822,7 +2900,7 @@
             <div style="font-size:19px;font-weight:900;color:var(--ink);line-height:1.15;" id="profName">Player</div>
           </div>
         </div>
-        <button class="chibi-btn btn-lav" style="min-height:34px;padding:6px 13px;font-size:12px;border-radius:999px;" onclick="SFX.click(); closeModal('profileModal'); openNameModal(true);"><span class="ui-ico" style="font-size:13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg></span> Rename</button>
+        <button class="chibi-btn btn-lav" style="min-height:34px;padding:6px 13px;font-size:12px;border-radius:999px;" onclick="SFX.click(); closeModal('profileModal', true); openNameModal(true);"><span class="ui-ico" style="font-size:13px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5l4 4L8 20H4v-4L16.5 3.5z"/></svg></span> Rename</button>
       </div>
       <div class="profile-grid">
         <div class="profile-stat"><div class="p-lbl"><span class="ui-ico" style="font-size:13px;color:#ffb703"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.4z"/></svg></span> Total Stars</div><div class="p-val" id="profStars">0/300</div></div>
@@ -3002,8 +3080,8 @@
       <div class="setting-row">
         <span class="setting-label"><span class="setting-ico"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4.5 19.5c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6v.5h-15v-.5z"/></svg></span></span><span id="setPlayerName">Player</span></span>
         <div style="display:flex;gap:6px;">
-          <button class="chibi-btn btn-mint toggle-btn" style="min-width:66px;" onclick="SFX.click(); closeModal('settingsModal'); openProfile();">Profile</button>
-          <button class="chibi-btn btn-lav toggle-btn" style="min-width:70px;" onclick="SFX.click(); closeModal('settingsModal'); openNameModal(true);">Rename</button>
+          <button class="chibi-btn btn-mint toggle-btn" style="min-width:66px;" onclick="SFX.click(); closeModal('settingsModal', true); openProfile();">Profile</button>
+          <button class="chibi-btn btn-lav toggle-btn" style="min-width:70px;" onclick="SFX.click(); closeModal('settingsModal', true); openNameModal(true);">Rename</button>
         </div>
       </div>
       <div class="setting-row">
@@ -3034,7 +3112,7 @@
       </div>
       <div class="setting-row">
         <span class="setting-label"><span class="setting-ico"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg></span></span>Install App</span>
-        <button class="chibi-btn btn-sky toggle-btn" onclick="SFX.click(); closeModal('settingsModal'); openInstallGuide();">Guide</button>
+        <button class="chibi-btn btn-sky toggle-btn" onclick="SFX.click(); closeModal('settingsModal', true); openInstallGuide();">Guide</button>
       </div>
     </div>
     <div class="btn-row">
@@ -3058,11 +3136,11 @@
       <div class="tut-demo-box" id="tutDemoBox"></div>
       <div class="tut-dots" id="tutDots"></div>
     </div>
-    <div class="btn-row" style="margin-top:10px;">
-      <button class="chibi-btn btn-secondary" style="padding:8px 14px;font-size:13px;" onclick="SFX.click(); closeTutorial()">Skip</button>
-      <button class="chibi-btn btn-primary" id="btnTutNext" style="padding:8px 18px;font-size:13.5px;" onclick="SFX.click(); nextTutorialStep()">Next</button>
+    <div class="btn-row" style="margin-top:8px;">
+      <button class="chibi-btn btn-secondary" style="padding:7px 14px;font-size:13px;min-height:36px;" onclick="SFX.click(); closeTutorial()">Skip</button>
+      <button class="chibi-btn btn-primary" id="btnTutNext" style="padding:7px 18px;font-size:13.5px;min-height:36px;" onclick="SFX.click(); nextTutorialStep()">Next</button>
     </div>
-    <div class="tut-graphic-arrow" id="tutArrowBottom" style="display:none;margin-top:6px;">
+    <div class="tut-graphic-arrow" id="tutArrowBottom" style="display:none;">
       <svg viewBox="0 0 40 32"><path d="M20 30 L36 14 L26 14 L26 2 L14 2 L14 14 L4 14 Z" fill="#ff9f2e" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
     </div>
   </div>
@@ -3080,9 +3158,9 @@
     </div>
     <div class="pause-actions">
       <button class="chibi-btn btn-primary btn-resume-full" onclick="SFX.click(); togglePause()"><span class="ui-ico" style="font-size:16px"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.8 4.8c0-1.1 1.2-1.8 2.2-1.2l11.2 6.8c.9.6.9 1.9 0 2.5L9 19.7c-1 .6-2.2-.1-2.2-1.2V4.8z"/></svg></span> Resume</button>
-      <button class="chibi-btn btn-gold" onclick="SFX.click(); closeModal('pauseModal'); syncEndlessBestIfNeeded(); clearActiveSession(); openPreLevel(isEndlessMode ? 0 : currentLevel);"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span> Restart</button>
-      <button class="chibi-btn btn-lav" onclick="SFX.click(); closeModal('pauseModal'); openSettings();"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 010-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5V3a2 2 0 014 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1H21a2 2 0 010 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></span> Settings</button>
-      <button class="chibi-btn btn-secondary btn-home-full" onclick="SFX.click(); closeModal('pauseModal'); goHome();"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8L12 3.5l9 7.3"/><path d="M5.5 9.5V19a1.5 1.5 0 001.5 1.5h10a1.5 1.5 0 001.5-1.5V9.5"/><path d="M10 20.5v-5.5h4v5.5"/></svg></span> Back to Home</button>
+      <button class="chibi-btn btn-gold" onclick="SFX.click(); closeModal('pauseModal', true); syncEndlessBestIfNeeded(); openPreLevel(isEndlessMode ? 0 : currentLevel);"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg></span> Restart</button>
+      <button class="chibi-btn btn-lav" onclick="SFX.click(); closeModal('pauseModal', true); openSettings();"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 00.3 1.8l.1.1a2 2 0 01-2.8 2.8l-.1-.1a1.6 1.6 0 00-1.8-.3 1.6 1.6 0 00-1 1.5V21a2 2 0 01-4 0v-.1a1.6 1.6 0 00-1-1.5 1.6 1.6 0 00-1.8.3l-.1.1a2 2 0 01-2.8-2.8l.1-.1a1.6 1.6 0 00.3-1.8 1.6 1.6 0 00-1.5-1H3a2 2 0 010-4h.1a1.6 1.6 0 001.5-1 1.6 1.6 0 00-.3-1.8l-.1-.1a2 2 0 012.8-2.8l.1.1a1.6 1.6 0 001.8.3h.1a1.6 1.6 0 001-1.5V3a2 2 0 014 0v.1a1.6 1.6 0 001 1.5 1.6 1.6 0 001.8-.3l.1-.1a2 2 0 012.8 2.8l-.1.1a1.6 1.6 0 00-.3 1.8v.1a1.6 1.6 0 001.5 1H21a2 2 0 010 4h-.1a1.6 1.6 0 00-1.5 1z"/></svg></span> Settings</button>
+      <button class="chibi-btn btn-secondary btn-home-full" onclick="SFX.click(); closeModal('pauseModal', true); goHome();"><span class="ui-ico" style="font-size:15px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8L12 3.5l9 7.3"/><path d="M5.5 9.5V19a1.5 1.5 0 001.5 1.5h10a1.5 1.5 0 001.5-1.5V9.5"/><path d="M10 20.5v-5.5h4v5.5"/></svg></span> Back to Home</button>
     </div>
   </div>
 </div>
@@ -3144,7 +3222,7 @@ async function handleInstallClick() {
    ========================================= */
 const CHARS = [
   { id: 0, name: 'Egg',     short: 'Egg', bg: '#FFF2C6', line: '#D99B26', basePts: 40,  bio: 'A tiny egg with a little miracle waiting to hatch inside!' },
-  { id: 1, name: 'Chick',    short: 'Chicken',    bg: '#FFE26A', line: '#E68A00', basePts: 60,  bio: 'Cheep cheep! This sunny little chick is full of energy every morning.' },
+  { id: 1, name: 'Chick',    short: 'Chick',    bg: '#FFE26A', line: '#E68A00', basePts: 60,  bio: 'Cheep cheep! This sunny little chick is full of energy every morning.' },
   { id: 2, name: 'Duckling',   short: 'Duck',   bg: '#BCEEFF', line: '#0288D1', basePts: 85,  bio: 'Loves splashing around and quacking to invite friends to play.' },
   { id: 3, name: 'Bunny',       short: 'Bunny',   bg: '#FFC4E1', line: '#E91E63', basePts: 120, bio: 'Long soft ears, and it hops with joy whenever it sees a carrot.' },
   { id: 4, name: 'Cat',       short: 'Cat',   bg: '#C8F7DC', line: '#2E9E60', basePts: 165, bio: 'A little proud, but loves chin scratches.' },
@@ -3813,6 +3891,11 @@ function getDisplayName() {
 function openNameModal(isEdit = false) {
   const inp = document.getElementById('playerNameInput');
   inp.value = isEdit ? getDisplayName() : (progressData.playerName || '');
+  const canCancel = isEdit || !!progressData.playerName;
+  const closeX = document.getElementById('nameModalCloseX');
+  const cancelBtn = document.getElementById('btnCancelName');
+  if (closeX) closeX.style.display = canCancel ? '' : 'none';
+  if (cancelBtn) cancelBtn.style.display = canCancel ? '' : 'none';
   openModal('nameModal');
   setTimeout(() => inp.focus(), 80);
 }
@@ -3916,7 +3999,7 @@ function fallbackCopy(text) {
 }
 
 function openImportCodeModal() {
-  closeModal('settingsModal');
+  closeModal('settingsModal', true);
   document.getElementById('importCodeInput').value = '';
   document.getElementById('importCodeErr').textContent = '';
   openModal('importCodeModal');
@@ -3978,7 +4061,10 @@ function applyRecoveryCode() {
   }
   progressData.stars = newStars;
   progressData.coins = Math.max(0, Number(payload.c) || 0);
-  progressData.hearts = Math.max(0, Math.min(MAX_HEARTS, Number(payload.h) || MAX_HEARTS));
+  const parsedHearts = Number(payload.h);
+  progressData.hearts = Number.isFinite(parsedHearts)
+    ? Math.max(0, Math.min(MAX_HEARTS, Math.floor(parsedHearts)))
+    : MAX_HEARTS;
   progressData.lastHeartTime = Date.now();
   progressData.highScore = Math.max(0, Number(payload.hs) || 0);
   progressData.endlessBest = Math.max(0, Number(payload.eb) || 0);
@@ -4016,7 +4102,17 @@ function applyRecoveryCode() {
 
   progressData.activeSession = null;
   saveProgress();
-  closeModal('importCodeModal');
+  isGameOver = false;
+  isPaused = false;
+  isEndlessMode = false;
+  activeBoosterMode = null;
+  clearDragVisuals();
+  document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  if (document.getElementById('gameScreen').classList.contains('active')) {
+    document.getElementById('gameScreen').classList.remove('active');
+    document.getElementById('homeScreen').classList.add('active');
+    applyWorldTheme(1);
+  }
   updateHomeUI();
   syncCoinsUI();
   SFX.win();
@@ -4244,6 +4340,8 @@ let lastRejectToastTime = 0;
 let pendingLevel = 1;
 let pickedBoosters = [];
 let activeBoosterMode = null;
+let preLoseWinStreak = 0;
+let lastRenderedHomeDate = '';
 
 const gridEl = document.getElementById('grid');
 const lineCanvas = document.getElementById('lineCanvas');
@@ -4295,6 +4393,24 @@ function showGameScreen() {
   resizeCanvases();
 }
 
+function updateHomeHeartsOnly() {
+  const hEl = document.getElementById('homeHearts');
+  if (!hEl) return;
+  if (progressData.hearts < MAX_HEARTS) {
+    const leftMs = Math.max(0, HEART_REGEN_MS - (Date.now() - progressData.lastHeartTime));
+    const m = Math.floor(leftMs / 60000);
+    const s = Math.floor((leftMs % 60000) / 1000);
+    hEl.innerHTML = `${progressData.hearts}/${MAX_HEARTS} <small>${m}:${String(s).padStart(2,'0')}</small>`;
+    const hm = document.getElementById('heartModal');
+    if (hm && hm.classList.contains('open')) {
+      document.getElementById('heartModalDesc').textContent =
+        `You have ${progressData.hearts}/${MAX_HEARTS} hearts. Next heart in ${m} min ${s} sec, or buy one now for 200 coins.`;
+    }
+  } else {
+    hEl.textContent = `${progressData.hearts}/${MAX_HEARTS}`;
+  }
+}
+
 function updateHomeUI() {
   regenHearts();
   ensureDailyQuests();
@@ -4309,23 +4425,21 @@ function updateHomeUI() {
   if (infBtn && infLbl) {
     const unlockedInf = isEndlessUnlocked();
     infBtn.classList.toggle('is-disabled', !unlockedInf);
-    infLbl.textContent = unlockedInf ? 'Endless' : '🔒 Endless (Clear Level 50)';
+    infLbl.innerHTML = unlockedInf
+      ? 'Endless Mode'
+      : `${typeof uiIcoSpan === 'function' ? uiIcoSpan('lock', 13, 'margin-right:5px;vertical-align:-2px;') : ''}Endless · Clear Lv. 50`;
   }
   document.getElementById('homeCoins').textContent = progressData.coins.toLocaleString('en-US');
 
-  const hEl = document.getElementById('homeHearts');
-  if (progressData.hearts < MAX_HEARTS) {
-    const leftMs = Math.max(0, HEART_REGEN_MS - (Date.now() - progressData.lastHeartTime));
-    const m = Math.floor(leftMs / 60000);
-    const s = Math.floor((leftMs % 60000) / 1000);
-    hEl.innerHTML = `${progressData.hearts}/${MAX_HEARTS} <small>${m}:${String(s).padStart(2,'0')}</small>`;
-  } else {
-    hEl.textContent = `${progressData.hearts}/${MAX_HEARTS}`;
-  }
+  updateHomeHeartsOnly();
 
   const nextLv = Math.min(progressData.unlocked, LEVELS.length);
   const hasSaved = progressData.activeSession && progressData.activeSession.lv === nextLv;
-  document.getElementById('btnHomePlay').textContent = hasSaved ? `▶ CONTINUE LEVEL ${nextLv}` : `▶ PLAY LEVEL ${nextLv}`;
+  const playBtn = document.getElementById('btnHomePlay');
+  if (playBtn) {
+    const playIcon = typeof uiIcoSpan === 'function' ? uiIcoSpan('play', 18) : '▶';
+    playBtn.innerHTML = `${playIcon} ${hasSaved ? `CONTINUE LEVEL ${nextLv}` : `PLAY LEVEL ${nextLv}`}`;
+  }
 
   const hasClaimable = progressData.daily.quests.some(q => !q.claimed && q.progress >= q.target);
   const dailyBtn = document.getElementById('btnDailyMenu');
@@ -4337,22 +4451,37 @@ function updateHomeUI() {
   }
 
   const today = getTodayStr();
+  lastRenderedHomeDate = today;
   const claimedToday = progressData.login.lastClaimDate === today;
   const currentDayNum = claimedToday ? progressData.login.streak : ((progressData.login.streak % 7) + 1);
   document.getElementById('loginStreakLabel').textContent = `Streak: ${progressData.login.streak}/7 days`;
 
   const grid = document.getElementById('loginDaysGrid');
-  grid.innerHTML = '';
-  LOGIN_REWARDS.forEach(r => {
-    const div = document.createElement('div');
-    const isClaimed = r.day < currentDayNum || (r.day === currentDayNum && claimedToday);
-    const isToday = r.day === currentDayNum && !claimedToday;
-    div.className = 'login-day' + (isClaimed ? ' claimed' : '') + (isToday ? ' today' : '');
-    div.innerHTML = `<div>D${r.day}</div><div style="font-size:15px;">${r.icon}</div>` +
-      (isClaimed ? `<div style="color:#2e7d32;">✓</div>` :
-        (isToday ? `<button class="login-claim-btn" onclick="claimLoginReward()">Claim</button>` : `<div style="font-size:9px;">${r.label}</div>`));
-    grid.appendChild(div);
-  });
+  if (grid) {
+    grid.innerHTML = '';
+    const hasMeta = typeof getLoginRewardMeta === 'function' && typeof uiIcoSpan === 'function';
+    LOGIN_REWARDS.forEach(r => {
+      const meta = hasMeta ? getLoginRewardMeta(r) : { ico: r.icon, short: r.label };
+      const isClaimed = r.day < currentDayNum || (r.day === currentDayNum && claimedToday);
+      const isToday = r.day === currentDayNum && !claimedToday;
+      const el = document.createElement(isToday ? 'button' : 'div');
+      if (isToday) {
+        el.type = 'button';
+        el.onclick = () => claimLoginReward();
+        el.setAttribute('aria-label', `Claim Day ${r.day} reward`);
+      }
+      el.className = 'login-day' + (isClaimed ? ' claimed' : '') + (isToday ? ' today' : '');
+      el.innerHTML =
+        `<div class="login-day-num">D${r.day}</div>` +
+        `<div class="login-day-ico">${meta.ico}</div>` +
+        (isClaimed
+          ? `<div style="color:var(--mint-dark);display:flex;align-items:center;">${hasMeta ? uiIcoSpan('check', 13) : '✓'}</div>`
+          : (isToday
+              ? `<span class="login-claim-btn">Claim</span>`
+              : `<div class="login-day-lbl">${meta.short}</div>`));
+      grid.appendChild(el);
+    });
+  }
 }
 
 /* =========================================
@@ -4497,7 +4626,8 @@ document.getElementById('btnConfirmPlay').onclick = () => {
   SFX.click();
   progressData.lastPickedBoosters = [...pickedBoosters];
   saveProgress(true);
-  closeModal('preLevelModal');
+  syncEndlessBestIfNeeded();
+  closeModal('preLevelModal', true);
   showGameScreen();
   if (pendingLevel === 0) startEndless();
   else startLevel(pendingLevel);
@@ -4528,10 +4658,7 @@ function buildEvoBar() {
 
 function canTileJoinChain(tile, currentType) {
   if (!tile || tile.locked) return false;
-  if (tile.special !== null) {
-    if (tile.ice > 0 && currentType !== null && tile.level !== currentType) return false;
-    return true;
-  }
+  if (tile.special !== null) return true;
   return currentType === null || tile.level === currentType;
 }
 
@@ -4602,6 +4729,36 @@ function shuffleMovableTiles() {
   });
 }
 
+function findConnectedTriple(allowIce = false, allowLocked = false) {
+  for (let r0 = 0; r0 < SIZE; r0++) {
+    for (let c0 = 0; c0 < SIZE; c0++) {
+      const t0 = board[r0][c0];
+      if (!t0 || (!allowLocked && t0.locked) || (!allowIce && t0.ice > 0)) continue;
+      for (let dr1 = -1; dr1 <= 1; dr1++) {
+        for (let dc1 = -1; dc1 <= 1; dc1++) {
+          if (dr1 === 0 && dc1 === 0) continue;
+          const r1 = r0 + dr1, c1 = c0 + dc1;
+          if (r1 < 0 || r1 >= SIZE || c1 < 0 || c1 >= SIZE) continue;
+          const t1 = board[r1][c1];
+          if (!t1 || (!allowLocked && t1.locked) || (!allowIce && t1.ice > 0)) continue;
+          for (let dr2 = -1; dr2 <= 1; dr2++) {
+            for (let dc2 = -1; dc2 <= 1; dc2++) {
+              if (dr2 === 0 && dc2 === 0) continue;
+              const r2 = r1 + dr2, c2 = c1 + dc2;
+              if (r2 < 0 || r2 >= SIZE || c2 < 0 || c2 >= SIZE) continue;
+              if (r2 === r0 && c2 === c0) continue;
+              const t2 = board[r2][c2];
+              if (!t2 || (!allowLocked && t2.locked) || (!allowIce && t2.ice > 0)) continue;
+              return [[r0, c0], [r1, c1], [r2, c2]];
+            }
+          }
+        }
+      }
+    }
+  }
+  return null;
+}
+
 // Đảm bảo bàn luôn có nước đi VÀ băng không bao giờ bị cô lập (soft-lock) ở màn băng
 function ensurePlayableBoard(showNotice = true) {
   const cfg = isEndlessMode ? null : LEVELS[currentLevel - 1];
@@ -4616,11 +4773,11 @@ function ensurePlayableBoard(showNotice = true) {
     if (hasValidMove(false) && (!needIceCheck || hasValidMove(true))) break;
   }
 
-  // Nếu băng vẫn bị cô lập sau khi xáo, đồng bộ 2 ô thường kế bên 1 ô băng thành cùng loại với ô băng đó
+  // Nếu băng vẫn bị cô lập sau khi xáo, đồng bộ 2 ô thường nối liền với 1 ô băng thành cùng loại với ô băng đó
   if (needIceCheck && !hasValidMove(true)) {
     for (let r = 0; r < SIZE; r++) {
       for (let c = 0; c < SIZE; c++) {
-        if (board[r][c].ice > 0) {
+        if (board[r][c] && board[r][c].ice > 0 && !board[r][c].locked) {
           const lv = board[r][c].level;
           const neighbors = [];
           for (let dr = -1; dr <= 1; dr++) {
@@ -4636,6 +4793,23 @@ function ensurePlayableBoard(showNotice = true) {
             board[neighbors[0][0]][neighbors[0][1]].level = lv;
             board[neighbors[1][0]][neighbors[1][1]].level = lv;
             break;
+          } else if (neighbors.length === 1) {
+            const [n1r, n1c] = neighbors[0];
+            let found2 = null;
+            for (let dr = -1; dr <= 1 && !found2; dr++) {
+              for (let dc = -1; dc <= 1 && !found2; dc++) {
+                if (dr === 0 && dc === 0) continue;
+                const r2 = n1r + dr, c2 = n1c + dc;
+                if (r2 >= 0 && r2 < SIZE && c2 >= 0 && c2 < SIZE && !(r2 === r && c2 === c) && !board[r2][c2].locked && board[r2][c2].ice === 0) {
+                  found2 = [r2, c2];
+                }
+              }
+            }
+            if (found2) {
+              board[n1r][n1c].level = lv;
+              board[found2[0]][found2[1]].level = lv;
+              break;
+            }
           }
         }
       }
@@ -4643,27 +4817,32 @@ function ensurePlayableBoard(showNotice = true) {
     }
   }
 
-  // Nếu vẫn hết nước đi thường
+  // Nếu vẫn hết nước đi thường: tìm đúng 3 ô KỀ NHAU nối liền rồi đồng bộ loại
   if (!hasValidMove(false)) {
-    const free = [];
-    for (let r = 0; r < SIZE; r++)
-      for (let c = 0; c < SIZE; c++)
-        if (!board[r][c].locked && board[r][c].ice === 0) free.push([r, c]);
-    if (free.length >= 3) {
-      const lv = board[free[0][0]][free[0][1]].level;
-      board[free[1][0]][free[1][1]].level = lv;
-      board[free[2][0]][free[2][1]].level = lv;
+    const triple = findConnectedTriple(false, false)
+      || findConnectedTriple(true, false)
+      || findConnectedTriple(true, true);
+    if (triple) {
+      const anchor = triple.find(([r, c]) => board[r][c].ice > 0) || triple[0];
+      const lv = board[anchor[0]][anchor[1]].level;
+      triple.forEach(([r, c]) => {
+        board[r][c].locked = false;
+        board[r][c].level = lv;
+      });
     }
   }
 
   renderBoard();
   if (showNotice) {
-    showToast('🔀', !valid ? 'No moves left — board shuffled!' : '❄️ Ice was isolated — board shuffled!');
+    showToast('🔀', !valid ? 'No moves left — board shuffled!' : 'Ice was isolated — board shuffled!');
   }
 }
 
 function resumeSavedSession(sess) {
-  currentLevel = sess.lv;
+  isEndlessMode = false;
+  endlessTier6Bonuses = 0;
+  endlessTier9Bonuses = 0;
+  currentLevel = Math.max(1, Math.min(LEVELS.length, Number(sess.lv) || 1));
   const cfg = LEVELS[currentLevel - 1];
   applyWorldTheme(currentLevel);
 
@@ -4748,6 +4927,7 @@ function startLevel(lvNum) {
   clearActiveSession();
 
   score = 0;
+  preLoseWinStreak = 0;
   isTimedLevel = cfg.goal.type === 'timed';
   movesLeft = cfg.moves;
   timeRemainingMs = isTimedLevel ? 60000 : 0;
@@ -4853,6 +5033,7 @@ function useBoosterClick(id) {
     progressData.boosters.shuffle--;
     saveProgress();
     shuffleMovableTiles();
+    ensurePlayableBoard(false);
     SFX.merge(3);
     renderBoard();
     renderInGameBoosters();
@@ -5131,7 +5312,11 @@ boardFrame.addEventListener('pointerdown', (e) => {
     if (activeBoosterMode === 'hammer') {
       progressData.boosters.hammer--;
       saveProgress();
-      if (!isEndlessMode && board[r][c].ice > 0 && cfg.goal.type === 'ice') goalCount++;
+      if (board[r][c].ice > 0) {
+        progressData.stats.ices++;
+        updateDailyProgress('ices', 1);
+        if (!isEndlessMode && cfg.goal.type === 'ice') goalCount++;
+      }
       board[r][c] = null;
       spawnParticlesAtCell(r, c, 12, '#ff9800');
       SFX.bomb();
@@ -5149,6 +5334,7 @@ boardFrame.addEventListener('pointerdown', (e) => {
     renderBoard();
     renderInGameBoosters();
     updateHUD();
+    checkAchievements();
     checkEndState();
     if (!isGameOver) {
       ensurePlayableBoard(true);
@@ -5631,6 +5817,7 @@ function checkEndState(timeUp = false) {
   } else if ((!isTimedLevel && movesLeft <= 0) || (isTimedLevel && timeUp)) {
     lockBoardOnEnd();
     clearActiveSession();
+    preLoseWinStreak = progressData.stats.winStreak || 0;
     progressData.stats.winStreak = 0;
     if (progressData.hearts > 0) {
       if (progressData.hearts === MAX_HEARTS) progressData.lastHeartTime = Date.now();
@@ -5649,14 +5836,20 @@ function continueWithCoins() {
     return;
   }
   progressData.coins -= 120;
-  // Hoàn lại 1 tim vì người chơi chọn tiếp tục màn
+  // Hoàn lại 1 tim & khôi phục chuỗi thắng vì người chơi chọn tiếp tục màn
   progressData.hearts = Math.min(MAX_HEARTS, progressData.hearts + 1);
+  if (preLoseWinStreak > 0) {
+    progressData.stats.winStreak = preLoseWinStreak;
+    preLoseWinStreak = 0;
+  }
   if (isTimedLevel) timeRemainingMs = 15000;
   else movesLeft = 3;
 
   isGameOver = false;
+  isPaused = false;
+  lastTimerTick = performance.now();
   document.getElementById('boardFrame').classList.remove('board-locked');
-  closeModal('resultModal');
+  closeModal('resultModal', true);
   saveProgress();
   updateHUD();
   syncCoinsUI();
@@ -5850,16 +6043,26 @@ let lastTimerTick = performance.now();
 let homeSecAccum = 0;
 setInterval(() => {
   const now = performance.now();
-  const dt = now - lastTimerTick;
+  const dt = Math.min(250, Math.max(0, now - lastTimerTick));
   lastTimerTick = now;
 
   homeSecAccum += dt;
   if (homeSecAccum >= 1000) {
     homeSecAccum = 0;
-    if (document.getElementById('homeScreen').classList.contains('active')) updateHomeUI();
+    if (document.getElementById('homeScreen').classList.contains('active')) {
+      const prevHearts = progressData.hearts;
+      regenHearts();
+      const todayNow = getTodayStr();
+      if (progressData.hearts !== prevHearts || todayNow !== lastRenderedHomeDate) {
+        updateHomeUI();
+      } else if (progressData.hearts < MAX_HEARTS) {
+        updateHomeHeartsOnly();
+      }
+    }
   }
 
-  if (document.getElementById('gameScreen').classList.contains('active') && !isPaused && !isGameOver) {
+  const anyModalOpen = !!document.querySelector('.modal-backdrop.open');
+  if (document.getElementById('gameScreen').classList.contains('active') && !isPaused && !isGameOver && !anyModalOpen && !document.hidden) {
     if (comboTime > 0) {
       comboTime = Math.max(0, comboTime - dt);
       if (comboTime === 0) combo = 0;
@@ -5879,66 +6082,72 @@ setInterval(() => {
 let tutStep = 0;
 const TUT_STEPS = [
   {
-    title: '🐾 Step 1/5: Drag to Connect',
+    title: 'Step 1/5: Drag to Connect',
+    ico: 'paw',
     targetId: 'boardFrame',
     pos: 'top',
     desc: 'Touch and drag to connect matching Chibi next to each other (sideways, up-down, or diagonally) on the board below!',
     demo: () => `
       <div class="tut-tile glow-demo" style="background:${CHARS[0].bg}">${getChibiSVG(0)}</div>
-      <div style="font-size:18px;font-weight:900;color:#ff9800;">➜</div>
+      <div style="font-size:17px;font-weight:900;color:#ff9800;">›</div>
       <div class="tut-tile glow-demo" style="background:${CHARS[0].bg}">${getChibiSVG(0)}</div>
-      <div style="font-size:18px;font-weight:900;color:#ff9800;">➜</div>
+      <div style="font-size:17px;font-weight:900;color:#ff9800;">›</div>
       <div class="tut-tile glow-demo" style="background:${CHARS[0].bg}">${getChibiSVG(0)}</div>
     `
   },
   {
-    title: '🐣 Step 2/5: Merge & Evolve',
+    title: 'Step 2/5: Merge & Evolve',
+    ico: 'spark',
     targetId: 'boardFrame',
     pos: 'top',
     desc: 'Connect 3 or more, then let go to merge them into a higher-tier Chibi with bonus points!',
     demo: () => `
       <div class="tut-tile" style="background:${CHARS[0].bg}">${getChibiSVG(0)}</div>
-      <div style="font-size:16px;font-weight:900;color:#ff6b9d;">×3</div>
-      <div style="font-size:20px;font-weight:900;color:#ff9800;">➔</div>
+      <div style="font-size:15px;font-weight:900;color:#ff6b9d;">×3</div>
+      <div style="font-size:18px;font-weight:900;color:#ff9800;">➔</div>
       <div class="tut-tile glow-demo" style="background:${CHARS[1].bg}">${getChibiSVG(1)}</div>
     `
   },
   {
-    title: '🏆 Step 3/5: Reach the Goal',
+    title: 'Step 3/5: Reach the Goal',
+    ico: 'trophy',
     targetId: 'gameHud',
     pos: 'bottom',
     desc: 'Watch the Goal & Moves bar above: finish the goal before you run out of moves to earn 1–3 stars!',
     demo: () => `
-      <div style="background:#fff9eb;border:2px solid #ffe4b5;border-radius:12px;padding:7px 10px;font-weight:900;color:#8c5a2b;font-size:12.5px;">
-        🏆 3,200 points  •  ⏳ 13 Moves  •  ⭐⭐⭐
+      <div style="display:inline-flex;align-items:center;gap:6px;background:#fff9eb;border:2px solid #ffe4b5;border-radius:12px;padding:7px 11px;font-weight:900;color:#8c5a2b;font-size:12px;">
+        ${typeof uiIcoSpan === 'function' ? uiIcoSpan('trophy', 14) : ''} 3,200 pts · 13 Moves ·
+        <span style="display:inline-flex;gap:1px;">${typeof uiIcoSpan === 'function' ? uiIcoSpan('starFill', 13).repeat(3) : '★★★'}</span>
       </div>
     `
   },
   {
-    title: '🌈 Step 4/5: Rainbow & Bomb',
+    title: 'Step 4/5: Rainbow & Bomb',
+    ico: 'rainbow',
     targetId: 'boardFrame',
     pos: 'top',
-    desc: 'Connect 5 tiles to make a Rainbow (connects to anything); connect 6+ to make a Bomb (blasts a 3x3 area). Chains of 5+ still count toward collect goals!',
+    desc: 'Connect 5 tiles for a Rainbow (connects to anything), or 6+ for a Bomb (blasts 3×3). Chains of 5+ still count toward collect goals!',
     demo: () => `
       <div class="tut-tile glow-demo" style="background:#e0f7fa">${getChibiSVG(0, 'rainbow')}</div>
-      <div style="font-size:15px;font-weight:900;color:#a87b8e;">&</div>
+      <div style="font-size:14px;font-weight:900;color:#a87b8e;">&amp;</div>
       <div class="tut-tile glow-demo" style="background:#cfd8dc">${getChibiSVG(0, 'bomb')}</div>
     `
   },
   {
-    title: '❄️ Step 5/5: 2-Layer Ice',
+    title: 'Step 5/5: 2-Layer Ice',
+    ico: 'ice',
     targetId: 'boardFrame',
     pos: 'top',
-    desc: 'Ice has 2 layers (❄️ → 💧 → break) and must be merged directly twice to break! Chains only pass through MATCHING ice (different ice blocks the chain), and ice tiles DO count toward the 3-tile minimum.',
+    desc: '2-layer ice breaks after 2 direct merges through matching Chibi. Ice tiles count toward the 3-tile minimum!',
     demo: () => `
       <div class="tut-tile" style="background:${CHARS[1].bg}">
         ${getChibiSVG(1)}
-        <div class="tile-overlay ice-2"><span class="badge-corner">❄️</span></div>
+        <div class="tile-overlay ice-2"><span class="badge-corner">${typeof uiIcoSpan === 'function' ? uiIcoSpan('ice', 10) : ''}</span></div>
       </div>
       <div style="font-size:16px;font-weight:900;color:#29b6f6;">➔</div>
       <div class="tut-tile" style="background:${CHARS[1].bg}">
         ${getChibiSVG(1)}
-        <div class="tile-overlay ice-1"><span class="badge-corner">💧</span></div>
+        <div class="tile-overlay ice-1"><span class="badge-corner">${typeof uiIcoSpan === 'function' ? uiIcoSpan('drop', 10) : ''}</span></div>
       </div>
       <div style="font-size:16px;font-weight:900;color:#29b6f6;">➔</div>
       <div class="tut-tile glow-demo" style="background:${CHARS[1].bg}">${getChibiSVG(1)}</div>
@@ -6012,14 +6221,33 @@ function closeTutorial() {
 /* =========================================
    14. MODALS: MAP, DAILY, CODEX, ACH, SETTINGS, RESULT
    ========================================= */
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openModal(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.add('open');
+  if (document.getElementById('gameScreen')?.classList.contains('active') && !isGameOver) {
+    isPaused = true;
+    if (isDragging) clearDragVisuals();
+  }
+}
+function closeModal(id, suppressRestore = false) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('open');
+  if (suppressRestore) return;
+  const inGame = document.getElementById('gameScreen')?.classList.contains('active');
+  if (!inGame) return;
+  const anyOpen = document.querySelectorAll('.modal-backdrop.open').length > 0;
+  if (anyOpen) return;
+  if (isGameOver) {
+    if (id !== 'resultModal') openModal('resultModal');
+  } else {
+    isPaused = false;
+    lastTimerTick = performance.now();
+  }
+}
 
 function closeMapModal() {
   closeModal('mapModal');
-  if (document.getElementById('gameScreen').classList.contains('active') && isGameOver) {
-    openModal('resultModal');
-  }
 }
 
 function showEndlessResult(endlessCoins) {
@@ -6122,7 +6350,7 @@ function openMap() {
         `<div class="map-stars">${unlocked ? ('⭐'.repeat(st) + '☆'.repeat(3 - st)) : '🔒'}</div>`;
 
       if (unlocked) {
-        btn.onclick = () => { SFX.click(); closeModal('mapModal'); openPreLevel(lv.id); };
+        btn.onclick = () => { SFX.click(); closeModal('mapModal', true); openPreLevel(lv.id); };
       } else {
         btn.onclick = () => {
           SFX.locked();
@@ -6259,9 +6487,12 @@ function togglePerfMode() {
 
 function togglePause() {
   if (isGameOver) return;
-  isPaused = !isPaused;
-  if (isPaused) openModal('pauseModal');
-  else closeModal('pauseModal');
+  const pauseEl = document.getElementById('pauseModal');
+  if (pauseEl && pauseEl.classList.contains('open')) {
+    closeModal('pauseModal');
+  } else {
+    openModal('pauseModal');
+  }
 }
 
 /* =========================================
@@ -6285,9 +6516,24 @@ document.getElementById('btnHelpGame').onclick = () => { SFX.click(); openTutori
 document.getElementById('btnHome').onclick = () => { SFX.click(); goHome(); };
 document.getElementById('btnMap').onclick = () => { SFX.click(); openMap(); };
 document.getElementById('btnPause').onclick = () => { SFX.click(); togglePause(); };
-document.getElementById('btnRestart').onclick = () => { SFX.click(); syncEndlessBestIfNeeded(); clearActiveSession(); openPreLevel(isEndlessMode ? 0 : currentLevel); };
+document.getElementById('btnRestart').onclick = () => { SFX.click(); syncEndlessBestIfNeeded(); openPreLevel(isEndlessMode ? 0 : currentLevel); };
+
+function fitBoardSize() {
+  const gs = document.getElementById('gameScreen');
+  if (!gs || !gs.classList.contains('active')) return;
+  const bc = boardFrame.parentElement;
+  if (!bc) return;
+  boardFrame.style.width = '1px';
+  boardFrame.style.height = '1px';
+  const availW = bc.clientWidth;
+  const availH = bc.clientHeight;
+  const size = Math.max(156, Math.floor(Math.min(availW, availH, 416)));
+  boardFrame.style.width = size + 'px';
+  boardFrame.style.height = size + 'px';
+}
 
 function resizeCanvases() {
+  fitBoardSize();
   const rect = boardFrame.getBoundingClientRect();
   lineCanvas.width = Math.round(rect.width);
   lineCanvas.height = Math.round(rect.height);
@@ -6303,7 +6549,6 @@ buildEvoBar();
 renderBgDecor(1);
 document.getElementById('mascotBox').innerHTML = getChibiSVG(7, null, true);
 document.getElementById('miniMascotBox').innerHTML = getChibiSVG(7, null, true);
-updateHomeUI();
 resizeCanvases();
 
 if (!progressData.playerName) {
@@ -6321,7 +6566,7 @@ const UI_ICO = {
   hammer: '<svg viewBox="0 0 24 24" fill="none" stroke="#c86a00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5l4 4-3 3-4-4 3-3z" fill="#ffcf56"/><path d="M12.5 11.5L5 19" stroke="#8c4d00" stroke-width="2.8"/></svg>',
   shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="#268de0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h4v4M4 19l16-15M20 16v4h-4M14 14l6 6M4 5l5 5"/></svg>',
   rainbow: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M3 17a9 9 0 0118 0" stroke="#ff5c8a"/><path d="M6 17a6 6 0 0112 0" stroke="#ffb703"/><path d="M9 17a3 3 0 016 0" stroke="#2ec48d"/></svg>',
-  plus3: '<svg viewBox="0 0 24 24" fill="none" stroke="#1ea874" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  plus3: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
   gift: '<svg viewBox="0 0 24 24" fill="none" stroke="#c93360" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1.5" fill="#ff7aa2"/><path d="M5 12h14v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7z" fill="#ffd966" stroke="#c26a00"/><path d="M12 8v13"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>',
   crown: '<svg viewBox="0 0 24 24" fill="#ffb703" stroke="#c26a00" stroke-width="1.5" stroke-linejoin="round"><path d="M3 17L5 7l4.5 4L12 5l2.5 6L19 7l2 10H3z"/></svg>',
@@ -6332,8 +6577,15 @@ const UI_ICO = {
   ice: '<svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.1" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><circle cx="12" cy="12" r="2.5" fill="#bae6fd"/></svg>',
   drop: '<svg viewBox="0 0 24 24" fill="#38bdf8" stroke="#0284c7" stroke-width="1.8"><path d="M12 3.5S6 10.5 6 14.5a6 6 0 0012 0c0-4-6-11-6-11z"/></svg>',
   target: '<svg viewBox="0 0 24 24" fill="none" stroke="#e84b23" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8" fill="#e84b23"/></svg>',
-  infinity: '<svg viewBox="0 0 24 24" fill="none" stroke="#8656eb" stroke-width="2.5" stroke-linecap="round"><path d="M7.5 16c-2.2 0-4-1.8-4-4s1.8-4 4-4c3 0 6 8 9 8 2.2 0 4-1.8 4-4s-1.8-4-4-4c-3 0-6 8-9 8z"/></svg>',
+  infinity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M7.5 16c-2.2 0-4-1.8-4-4s1.8-4 4-4c3 0 6 8 9 8 2.2 0 4-1.8 4-4s-1.8-4-4-4c-3 0-6 8-9 8z"/></svg>',
   brokenHeart: '<svg viewBox="0 0 24 24" fill="#ef476f"><path d="M12 21.2s-7.5-4.8-9.5-9.2C.9 8.5 3.1 4.5 7 4.5c2 0 3.7 1 4.8 2.5L10.3 11l3.2 2.2-1.8 4.2 2.4-4.6-2.9-2.1 1.4-3.6c1.1-1.6 2.8-2.6 4.9-2.6 3.9 0 6.1 4 4.5 7.5-2 4.4-9.5 9.2-9.5 9.2z"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="#ef3b66"><path d="M12 21.2s-7.5-4.8-9.5-9.2C.9 8.5 3.1 4.5 7 4.5c2.1 0 3.9 1.1 5 2.8 1.1-1.7 2.9-2.8 5-2.8 3.9 0 6.1 4 4.5 7.5-2 4.4-9.5 9.2-9.5 9.2z"/></svg>',
+  paw: '<svg viewBox="0 0 24 24" fill="#ff5c8a"><circle cx="7.5" cy="8.5" r="2.2"/><circle cx="12" cy="6.5" r="2.2"/><circle cx="16.5" cy="8.5" r="2.2"/><path d="M12 11.2c-3 0-5.4 2.4-5.4 4.8 0 1.7 1.3 2.8 3 2.8 1 0 1.7-.4 2.4-.4s1.4.4 2.4.4c1.7 0 3-1.1 3-2.8 0-2.4-2.4-4.8-5.4-4.8z"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffb703" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2.8 19.5a1.2 1.2 0 001 1.8h16.4a1.2 1.2 0 001-1.8L12 3z" fill="rgba(255,183,3,0.18)"/><path d="M12 9.5v4.5"/><circle cx="12" cy="17.2" r="1" fill="#ffb703" stroke="none"/></svg>',
+  bulb: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.7.5 1 1.2 1 2.1h5c0-.9.3-1.6 1-2.1A6 6 0 0012 3z" fill="rgba(255,209,102,0.2)"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="#4cd9a4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5V5.5z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20"/></svg>',
+  clipboard: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffd166" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4.5h6V3a1 1 0 00-1-1h-4a1 1 0 00-1 1v1.5z" fill="#ffd166"/><path d="M9 11l1.5 1.5L14 9M9 16h6"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="#5ec2ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18h3"/></svg>',
   refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
   map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5V6.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.8L12 3.5l9 7.3"/><path d="M5.5 9.5V19a1.5 1.5 0 001.5 1.5h10a1.5 1.5 0 001.5-1.5V9.5"/></svg>',
@@ -6347,8 +6599,56 @@ function uiIcoSpan(key, px = 16, extraStyle = '') {
 }
 
 function getBoosterIco(id, px = 20) {
-  return uiIcoSpan(id in UI_ICO ? id : 'spark', px);
+  const extra = id === 'plus3' ? 'color:#1ea874;' : '';
+  return uiIcoSpan(id in UI_ICO ? id : 'spark', px, extra);
 }
+
+const EMOJI_TO_ICO = {
+  '🪙': ['coin', ''],
+  '🔒': ['lock', 'color:#ffd166;'],
+  '💡': ['bulb', ''],
+  '🎉': ['spark', ''],
+  '📋': ['clipboard', ''],
+  '⚠️': ['warn', ''],
+  '❤️': ['heart', ''],
+  '▶️': ['play', 'color:#4cd9a4;'],
+  '🔀': ['shuffle', ''],
+  '❄️': ['ice', ''],
+  '💧': ['drop', ''],
+  '⏱️': ['clock', ''],
+  '🎁': ['gift', ''],
+  '📖': ['book', ''],
+  '🐾': ['paw', ''],
+  '♾️': ['infinity', 'color:#c4a8ff;'],
+  '📲': ['phone', ''],
+  '🔨': ['hammer', ''],
+  '🌈': ['rainbow', ''],
+  '➕': ['plus3', 'color:#1ea874;'],
+  '🏆': ['trophy', ''],
+  '👑': ['crown', '']
+};
+
+function formatInlineIcons(text, px = 14) {
+  let html = String(text || '');
+  Object.entries(EMOJI_TO_ICO).forEach(([em, [key, st]]) => {
+    if (html.includes(em)) {
+      html = html.split(em).join(uiIcoSpan(key, px, st));
+    }
+  });
+  return html;
+}
+
+/* Crisp SVG Toasts */
+showToast = function(icon, msg) {
+  const box = document.getElementById('toastBox');
+  const item = document.createElement('div');
+  item.className = 'toast-item';
+  const mapped = EMOJI_TO_ICO[icon];
+  const icoHtml = mapped ? uiIcoSpan(mapped[0], 16, mapped[1]) : uiIcoSpan('spark', 15);
+  item.innerHTML = `<span class="toast-ico">${icoHtml}</span><span>${formatInlineIcons(msg, 14)}</span>`;
+  box.appendChild(item);
+  setTimeout(() => item.remove(), 1800);
+};
 
 function getLoginRewardMeta(r) {
   if (r.day === 1) return { ico: uiIcoSpan('coin', 18), short: '100' };
@@ -6366,45 +6666,26 @@ function getLoginRewardMeta(r) {
   if (profAv) profAv.innerHTML = getChibiSVG(7, null, false);
 })();
 
-/* Clean Home UI rendering with crisp SVGs and high-contrast Endless pill */
-const _origUpdateHomeUI = updateHomeUI;
-updateHomeUI = function() {
-  _origUpdateHomeUI();
-  const nextLv = Math.min(progressData.unlocked, LEVELS.length);
-  const hasSaved = progressData.activeSession && progressData.activeSession.lv === nextLv;
-  const playBtn = document.getElementById('btnHomePlay');
-  if (playBtn) {
-    playBtn.innerHTML = `${uiIcoSpan('play', 18)} ${hasSaved ? `CONTINUE LEVEL ${nextLv}` : `PLAY LEVEL ${nextLv}`}`;
-  }
-  const infLbl = document.getElementById('btnInfinityLabel');
-  if (infLbl) {
-    const unlockedInf = isEndlessUnlocked();
-    infLbl.innerHTML = unlockedInf
-      ? 'Endless Mode'
-      : `${uiIcoSpan('lock', 13, 'margin-right:5px;vertical-align:-2px;')}Endless · Clear Lv. 50`;
-  }
-  const today = getTodayStr();
-  const claimedToday = progressData.login.lastClaimDate === today;
-  const currentDayNum = claimedToday ? progressData.login.streak : ((progressData.login.streak % 7) + 1);
-  const grid = document.getElementById('loginDaysGrid');
-  if (grid) {
-    grid.innerHTML = '';
-    LOGIN_REWARDS.forEach(r => {
-      const meta = getLoginRewardMeta(r);
-      const div = document.createElement('div');
-      const isClaimed = r.day < currentDayNum || (r.day === currentDayNum && claimedToday);
-      const isToday = r.day === currentDayNum && !claimedToday;
-      div.className = 'login-day' + (isClaimed ? ' claimed' : '') + (isToday ? ' today' : '');
-      div.innerHTML =
-        `<div class="login-day-num">D${r.day}</div>` +
-        `<div class="login-day-ico">${meta.ico}</div>` +
-        (isClaimed
-          ? `<div style="color:var(--mint-dark);display:flex;align-items:center;">${uiIcoSpan('check', 13)}</div>`
-          : (isToday
-              ? `<button class="login-claim-btn" onclick="claimLoginReward()">Claim</button>`
-              : `<div class="login-day-lbl">${meta.short}</div>`));
-      grid.appendChild(div);
-    });
+/* Pre-Level Modal clean SVG icons (replaces raw OS emojis in title & goal) */
+const _origOpenPreLevel = openPreLevel;
+openPreLevel = function(lvNum) {
+  _origOpenPreLevel(lvNum);
+  if (!document.getElementById('preLevelModal').classList.contains('open')) return;
+  const titleEl = document.getElementById('preLvTitle');
+  const goalEl = document.getElementById('preLvGoal');
+  if (!titleEl || !goalEl) return;
+  if (lvNum === 0) {
+    titleEl.innerHTML = `${uiIcoSpan('infinity', 18, 'color:#8656eb;')} Endless Mode`;
+    goalEl.innerHTML = `${uiIcoSpan('infinity', 15, 'color:#8656eb;')} 30 moves · No hearts used · +3 moves (first 5 tier 6+), +8 moves (first 2 tier 9/10)!`;
+  } else {
+    const cfg = LEVELS[lvNum - 1];
+    const world = WORLDS[Math.ceil(lvNum / 10) - 1];
+    titleEl.innerHTML = `World ${world.id} · Level ${cfg.id}${cfg.boss ? ` ${uiIcoSpan('crown', 17)}` : ''}`;
+    if (cfg.goal.type === 'ice') {
+      goalEl.innerHTML = `${formatInlineIcons(formatGoalText(cfg), 15)}<div style="font-size:11.5px;color:#0277bd;margin-top:4px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:4px;">${uiIcoSpan('bulb', 14)} Only connect through matching ice (2 layers: ${uiIcoSpan('ice', 12)} → ${uiIcoSpan('drop', 12)} → break)</div>`;
+    } else {
+      goalEl.innerHTML = formatInlineIcons(formatGoalText(cfg), 15);
+    }
   }
 };
 
@@ -6461,6 +6742,7 @@ renderInGameBoosters = function() {
 
   if (pickedBoosters.length === 0) {
     bar.innerHTML = `<div class="no-boosters-pill">${uiIcoSpan('bag', 13)} No boosters equipped</div>`;
+    resizeCanvases();
     return;
   }
   pickedBoosters.forEach(id => {
@@ -6472,19 +6754,26 @@ renderInGameBoosters = function() {
     btn.onclick = () => { SFX.click(); useBoosterClick(id); };
     bar.appendChild(btn);
   });
+  resizeCanvases();
 };
 
-/* Crisp HUD Goal Icons & Mascot Stage Tip visibility */
+/* Crisp HUD Goal Icons, Level Badge SVGs & Mascot Stage Tip visibility */
 const _origUpdateHUD = updateHUD;
 updateHUD = function() {
   _origUpdateHUD();
   const gIcon = document.getElementById('goalIcon');
+  const lvBadge = document.getElementById('levelBadge');
   if (isEndlessMode) {
-    if (gIcon) gIcon.innerHTML = UI_ICO.infinity;
+    if (lvBadge) lvBadge.innerHTML = `${uiIcoSpan('infinity', 15, 'color:#fff;')} Endless`;
+    if (gIcon) { gIcon.style.color = '#8656eb'; gIcon.innerHTML = UI_ICO.infinity; }
     return;
   }
+  if (gIcon) gIcon.style.color = '';
   const cfg = LEVELS[currentLevel - 1];
   if (!cfg || !gIcon) return;
+  if (lvBadge) {
+    lvBadge.innerHTML = `Level ${cfg.id}${cfg.boss ? ` ${uiIcoSpan('crown', 14)}` : ''}`;
+  }
   if (cfg.goal.type === 'score') gIcon.innerHTML = UI_ICO.trophy;
   else if (cfg.goal.type === 'timed') gIcon.innerHTML = UI_ICO.clock;
   else if (cfg.goal.type === 'collect2') gIcon.innerHTML = UI_ICO.target;
@@ -6606,7 +6895,7 @@ openMap = function() {
     sec.style.background = w.bg;
     sec.innerHTML =
       `<div class="world-header">` +
-        `<span>${w.icon} World ${w.id}: ${w.name}</span>` +
+        `<span>World ${w.id}: ${w.name}</span>` +
         `<span class="world-range-pill">Lv. ${w.range[0]}–${w.range[1]}</span>` +
       `</div>`;
     const grid = document.createElement('div');
@@ -6634,7 +6923,7 @@ openMap = function() {
         `<div class="map-stars">${starsHtml}</div>`;
 
       if (unlocked) {
-        btn.onclick = () => { SFX.click(); closeModal('mapModal'); openPreLevel(lv.id); };
+        btn.onclick = () => { SFX.click(); closeModal('mapModal', true); openPreLevel(lv.id); };
       } else {
         btn.onclick = () => {
           SFX.locked();
@@ -6725,7 +7014,7 @@ openAchievements = function() {
 /* Celebratory SVG Result Screens */
 showEndlessResult = function(endlessCoins) {
   document.getElementById('resultTitle').textContent = 'Endless Run Complete!';
-  document.getElementById('resultStars').innerHTML = `<span class="res-star-svg mid">${UI_ICO.infinity}</span>`;
+  document.getElementById('resultStars').innerHTML = `<span class="res-star-svg mid" style="color:#8656eb;">${UI_ICO.infinity}</span>`;
   document.getElementById('resultDesc').textContent =
     `Run score: ${score.toLocaleString('en-US')} · Endless best: ${(progressData.endlessBest || 0).toLocaleString('en-US')}`;
   document.getElementById('resultRewardBox').innerHTML = `Reward: +${endlessCoins} ${uiIcoSpan('coin', 15)} (No hearts used)`;
@@ -6736,13 +7025,13 @@ showEndlessResult = function(endlessCoins) {
   const retry = document.createElement('button');
   retry.className = 'chibi-btn btn-primary btn-result-hero';
   retry.innerHTML = `${uiIcoSpan('refresh', 16)} Play Endless Again`;
-  retry.onclick = () => { SFX.click(); closeModal('resultModal'); openPreLevel(0); };
+  retry.onclick = () => { SFX.click(); closeModal('resultModal', true); openPreLevel(0); };
   btns.appendChild(retry);
 
   const homeBtn = document.createElement('button');
   homeBtn.className = 'chibi-btn btn-secondary';
   homeBtn.innerHTML = `${uiIcoSpan('home', 15)} Back to Home`;
-  homeBtn.onclick = () => { SFX.click(); closeModal('resultModal'); goHome(); };
+  homeBtn.onclick = () => { SFX.click(); closeModal('resultModal', true); goHome(); };
   btns.appendChild(homeBtn);
 
   openModal('resultModal');
@@ -6764,7 +7053,8 @@ showResult = function(won, stars, moveBonus = 0, rewardText = '') {
   document.getElementById('resultDesc').textContent = won
     ? `Total score: ${score.toLocaleString('en-US')}${moveBonus > 0 ? ` (+${moveBonus.toLocaleString('en-US')} move bonus)` : ''}`
     : `You scored ${score.toLocaleString('en-US')} points — so close to the goal!`;
-  document.getElementById('resultRewardBox').textContent = rewardText;
+  const rBox = document.getElementById('resultRewardBox');
+  rBox.innerHTML = rewardText ? formatInlineIcons(rewardText, 15) : '';
 
   const btns = document.getElementById('resultBtns');
   btns.innerHTML = '';
@@ -6783,26 +7073,26 @@ showResult = function(won, stars, moveBonus = 0, rewardText = '') {
     const next = document.createElement('button');
     next.className = 'chibi-btn btn-primary btn-result-hero';
     next.innerHTML = `Next Level ${uiIcoSpan('next', 16)}`;
-    next.onclick = () => { SFX.click(); closeModal('resultModal'); openPreLevel(currentLevel + 1); };
+    next.onclick = () => { SFX.click(); closeModal('resultModal', true); openPreLevel(currentLevel + 1); };
     btns.appendChild(next);
   }
 
   const retry = document.createElement('button');
   retry.className = 'chibi-btn ' + (won ? 'btn-gold' : 'btn-primary');
   retry.innerHTML = `${uiIcoSpan('refresh', 15)} Restart`;
-  retry.onclick = () => { SFX.click(); closeModal('resultModal'); openPreLevel(currentLevel); };
+  retry.onclick = () => { SFX.click(); closeModal('resultModal', true); openPreLevel(currentLevel); };
   btns.appendChild(retry);
 
   const mapBtn = document.createElement('button');
   mapBtn.className = 'chibi-btn btn-sky';
   mapBtn.innerHTML = `${uiIcoSpan('map', 15)} Map`;
-  mapBtn.onclick = () => { SFX.click(); closeModal('resultModal'); openMap(); };
+  mapBtn.onclick = () => { SFX.click(); closeModal('resultModal', true); openMap(); };
   btns.appendChild(mapBtn);
 
   const homeBtn = document.createElement('button');
   homeBtn.className = 'chibi-btn btn-secondary';
   homeBtn.innerHTML = `${uiIcoSpan('home', 15)} Home`;
-  homeBtn.onclick = () => { SFX.click(); closeModal('resultModal'); goHome(); };
+  homeBtn.onclick = () => { SFX.click(); closeModal('resultModal', true); goHome(); };
   btns.appendChild(homeBtn);
 
   openModal('resultModal');
@@ -6832,10 +7122,27 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* Clean Tutorial CTA button with vector icon */
+/* Enter key submits Rename / Name Modal */
+const nameInputEl = document.getElementById('playerNameInput');
+if (nameInputEl) {
+  nameInputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      SFX.click();
+      confirmPlayerName();
+    }
+  });
+}
+
+/* Clean Tutorial title & CTA button with vector icons */
 const _origRenderTutorialStep = renderTutorialStep;
 renderTutorialStep = function() {
   _origRenderTutorialStep();
+  const s = TUT_STEPS[tutStep];
+  const tutTitle = document.getElementById('tutTitle');
+  if (tutTitle && s) {
+    tutTitle.innerHTML = `${s.ico ? uiIcoSpan(s.ico, 18) : ''} ${s.title}`;
+  }
   const nextBtn = document.getElementById('btnTutNext');
   if (nextBtn) {
     nextBtn.innerHTML = tutStep === TUT_STEPS.length - 1
